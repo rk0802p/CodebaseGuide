@@ -49,7 +49,8 @@ jobs:
         run: pnpm --filter core build && pnpm --filter worker build
 
       - name: Enable pgvector extension in test DB
-        run: pnpm --filter core exec node -e "import('pg').then(async ({ default: pg }) => { const c = new pg.Client(process.env.TEST_DATABASE_URL); await c.connect(); await c.query('CREATE EXTENSION IF NOT EXISTS vector;'); await c.end(); })"
+        run: |
+          pnpm --filter core exec node -e "import('pg').then(async ({ default: pg }) => { const c = new pg.Client(process.env.TEST_DATABASE_URL); await c.connect(); await c.query('CREATE EXTENSION IF NOT EXISTS vector;'); await c.end(); })"
 
       - name: Typecheck, lint, and unit tests
         run: pnpm check
