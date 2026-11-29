@@ -9,7 +9,7 @@
 - Ollama: not installed (optional until Phase 3)
 
 ## Current position
-Phase: 1 — Step: Gate 1 — Status: awaiting gate approval
+Phase: 2 — Step: Gate 2 — Status: awaiting gate approval
 
 ## Completed steps
 | Step | Title | Date | Commit | Tests added | Notes |
@@ -19,14 +19,22 @@ Phase: 1 — Step: Gate 1 — Status: awaiting gate approval
 | 0.3 | Initialize the repository | 2026-11-30 | `bd83e5c` | n/a | `main` branch, `.gitignore`, `.editorconfig`, `README.md`, `DECISIONS.md`, `PROGRESS.md` |
 | 0.4 | Local Postgres + pgvector (no containers) | 2026-11-30 | `bd83e5c` | 4 (`tests/pg-boss.test.ts`) | `codetour` non-superuser role, `codetour_dev` & `codetour_test` with `vector` v0.8.7, `pg-boss` v12.40.0 verified |
 | 0.5 | Environment variables | 2026-11-30 | `bd83e5c` | n/a | `.env.example` committed with dummy/empty values; `.env` git-ignored |
-| 1.1 | Workspace and base TypeScript config | 2026-11-30 | pending | n/a | `pnpm-workspace.yaml`, `tsconfig.base.json` (`strict`, `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`, `noImplicitOverride`) |
-| 1.2 | `packages/core` skeleton + test runner | 2026-11-30 | pending | 1 (`packages/core/src/index.test.ts`) | Vitest configured and green |
-| 1.3 | `apps/worker` skeleton | 2026-11-30 | pending | 1 (`apps/worker/src/index.test.ts`) | Cross-package import from `core` built and executed |
-| 1.4 | `apps/web` skeleton | 2026-11-30 | pending | 1 (`apps/web/src/app/api/health/route.test.ts`) | Next.js 15 App Router, Tailwind v4, shadcn/ui config, `/api/health`, `next.config.mjs` |
-| 1.5 | Root scripts, lint, format | 2026-11-30 | pending | n/a | Biome (`biome check .`), `pnpm check` verified with deliberate lint & type errors |
-| 1.6 | CI workflow | 2026-11-30 | pending | n/a | `.github/workflows/ci.yml` with `pgvector/pgvector:pg17` service; `pnpm audit --audit-level=high` clean (`postcss` override) |
-| 1.7 | Typed configuration | 2026-11-30 | pending | 6 (`packages/core/src/config.test.ts`) | Zod-validated `loadConfig` + centralized limits + `ConfigError` |
-| 1.8 | Logger | 2026-11-30 | pending | 2 (`packages/core/src/logger.test.ts`) | Pino logger with secret redaction + child loggers (`jobId`, `repoId`) |
+| 1.1 | Workspace and base TypeScript config | 2026-11-30 | `e811cfb` | n/a | `pnpm-workspace.yaml`, `tsconfig.base.json` (`strict`, `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`, `noImplicitOverride`) |
+| 1.2 | `packages/core` skeleton + test runner | 2026-11-30 | `e811cfb` | 1 (`packages/core/src/index.test.ts`) | Vitest configured and green |
+| 1.3 | `apps/worker` skeleton | 2026-11-30 | `e811cfb` | 1 (`apps/worker/src/index.test.ts`) | Cross-package import from `core` built and executed |
+| 1.4 | `apps/web` skeleton | 2026-11-30 | `e811cfb` | 1 (`apps/web/src/app/api/health/route.test.ts`) | Next.js 15 App Router, Tailwind v4, shadcn/ui config, `/api/health`, `next.config.mjs` |
+| 1.5 | Root scripts, lint, format | 2026-11-30 | `e811cfb` | n/a | Biome (`biome check .`), `pnpm check` verified with deliberate lint & type errors |
+| 1.6 | CI workflow | 2026-11-30 | `e811cfb` | n/a | `.github/workflows/ci.yml` with `pgvector/pgvector:pg17` service; `pnpm audit --audit-level=high` clean (`postcss` override) |
+| 1.7 | Typed configuration | 2026-11-30 | `e811cfb` | 6 (`packages/core/src/config.test.ts`) | Zod-validated `loadConfig` + centralized limits + `ConfigError` |
+| 1.8 | Logger | 2026-11-30 | `e811cfb` | 2 (`packages/core/src/logger.test.ts`) | Pino logger with secret redaction + child loggers (`jobId`, `repoId`) |
+| 2.1 | Drizzle setup and migrations tooling | 2026-11-30 | pending | 2 (`packages/core/src/db/client.test.ts`) | `createDb`, `runMigrations`, `resetTestDatabase` on `codetour_test` |
+| 2.2 | Tables: `repos`, `files` | 2026-11-30 | pending | 3 (`packages/core/src/db/repos-files.test.ts`) | Unique `(repo_id, path)` + cascade delete |
+| 2.3 | Tables: `symbols`, `edges` | 2026-11-30 | pending | 3 (`packages/core/src/db/symbols-edges.test.ts`) | Line-range & confidence checks; indexes on `(repo_id, kind)`, `src_id`, `dst_id` |
+| 2.4 | Tables: `modules`, `chunks` | 2026-11-30 | pending | 1 (`packages/core/src/db/modules-chunks.test.ts`) | GIN index on `tsv`, HNSW index on `embedding` (`EXPLAIN` verified) |
+| 2.5 | Tables: `summaries`, `tours`, `flows`, `git_stats`, `jobs`, `llm_cache`, `progress` | 2026-11-30 | pending | 2 (`packages/core/src/db/pipeline-tables.test.ts`) | All 13 tables migrated cleanly from empty DB |
+| 2.6 | Repository (data-access) layer | 2026-11-30 | pending | 4 (`packages/core/src/db/repositories.test.ts`) | Zod-validated batched inserts (5,000+ rows), upserts, `neighbors`, `llm_cache` |
+| 2.7 | Migration safety | 2026-11-30 | pending | 1 (`packages/core/src/db/migration-safety.test.ts`) | Reset + migrate + smoke queries verified twice from scratch |
+| 2.8 | Domain types and zod schemas | 2026-11-30 | pending | 2 (`packages/core/src/domain/schemas.test.ts`) | Shared schemas imported in `core`, `worker`, and `web` |
 
 ## Gate reports
 ### Gate 0 — Preflight (2026-11-30)
@@ -40,6 +48,11 @@ Phase: 1 — Step: Gate 1 — Status: awaiting gate approval
 - `pnpm test:pg-boss` green (4/4 integration tests on `codetour_test`).
 - `pnpm audit --audit-level=high`: 0 vulnerabilities.
 - `tsconfig.base.json` strictness confirmed; `noExplicitAny: "error"` enforced by Biome.
+
+### Gate 2 — Database and Domain Model (2026-11-30)
+- All 13 tables (`repos`, `files`, `symbols`, `edges`, `modules`, `chunks`, `summaries`, `tours`, `flows`, `git_stats`, `jobs`, `llm_cache`, `progress`) migrated cleanly to `codetour_dev` and `codetour_test`.
+- Indexes (`edges_repo_id_kind_idx`, `edges_src_id_idx`, `edges_dst_id_idx`, `chunks_tsv_gin_idx`, `chunks_embedding_hnsw_idx`) verified.
+- `pnpm check` green (27 tests in `core`, 1 in `worker`, 1 in `web`) + `pnpm build` green.
 
 ## Metrics log
 (none yet)

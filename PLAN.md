@@ -118,49 +118,49 @@ Every step has the same fields:
 
 ## Phase 2 — Database and domain model
 
-- [ ] **2.1 Drizzle setup and migrations tooling**
+- [x] **2.1 Drizzle setup and migrations tooling**
   - Do: Install Drizzle + `drizzle-kit`; configure connection from config; add `pnpm db:migrate`, `pnpm db:generate`; configure the separate test database (`codetour_test`) with a test helper that truncates/recreates the schema cleanly.
   - Verify: Migrate an empty initial migration to dev and test DBs.
   - Test: Test helper resets and tears down `codetour_test` schema; a test confirms connectivity.
   - Done when: Migrations apply to both DBs and the helper is reliable across repeated runs.
 
-- [ ] **2.2 Tables: `repos`, `files`**
+- [x] **2.2 Tables: `repos`, `files`**
   - Do: `repos(id, url, owner, name, default_branch, indexed_sha, status, error_code, created_at, updated_at)`; `files(id, repo_id, path, language, size_bytes, line_count, content_hash, is_test, is_generated)` with a unique `(repo_id, path)`. Foreign keys with cascade delete.
   - Verify: Migration applies; `\d files` shows constraints.
   - Test: Insert/select; duplicate path rejected; cascade delete removes files.
   - Done when: Tests green.
 
-- [ ] **2.3 Tables: `symbols`, `edges`**
+- [x] **2.3 Tables: `symbols`, `edges`**
   - Do: `symbols(id, file_id, name, qualified_name, kind, start_line, end_line, signature, parent_symbol_id, exported)`; `edges(id, repo_id, src_type, src_id, dst_type, dst_id, kind, confidence, meta jsonb)`. Indexes on `(repo_id, kind)`, `src_id`, `dst_id`. Check constraint `start_line <= end_line`, `confidence` between 0 and 1.
   - Verify: Migration applies; invalid rows are rejected.
   - Test: Constraint violations throw; index exists (query plan check on a lookup).
   - Done when: Tests green.
 
-- [ ] **2.4 Tables: `modules`, `chunks`**
+- [x] **2.4 Tables: `modules`, `chunks`**
   - Do: `modules(id, repo_id, name, summary_id, centrality, member_file_ids)`; `chunks(id, repo_id, file_id, symbol_id, start_line, end_line, text, content_hash, embedding vector(<dim from config>), tsv tsvector)`. Add a GIN index on `tsv` and an HNSW (or IVFFlat) index on `embedding`.
   - Verify: Migration applies; `EXPLAIN` shows index usage on a sample vector and FTS query.
   - Test: Insert a chunk with an embedding; vector nearest-neighbor query returns it; FTS query returns it.
   - Done when: Both search types work in tests.
 
-- [ ] **2.5 Tables: `summaries`, `tours`, `flows`, `git_stats`, `jobs`, `llm_cache`, `progress`**
+- [x] **2.5 Tables: `summaries`, `tours`, `flows`, `git_stats`, `jobs`, `llm_cache`, `progress`**
   - Do: Define each with the columns needed by later phases (summaries keyed by `(target_type, target_id, prompt_version)` with `input_hash`; `jobs` with state machine fields; `llm_cache` keyed by hash; `tours` and `flows` store JSON validated by zod).
   - Verify: Migration applies cleanly on a fresh DB.
   - Test: Insert/select for each table; unique constraints on cache keys.
   - Done when: Full migration from empty DB succeeds.
 
-- [ ] **2.6 Repository (data-access) layer**
+- [x] **2.6 Repository (data-access) layer**
   - Do: Typed functions in `core` (e.g. `upsertFiles`, `getFilesByRepo`, `insertSymbols`, `neighbors`). No raw SQL scattered elsewhere. All inputs/outputs zod-validated.
   - Verify: Integration tests against the test DB.
   - Test: Each function: happy path, empty input, duplicate/upsert behavior, large batch (≥ 5,000 rows) inserted in batches.
   - Done when: Tests green; no direct DB access outside this layer.
 
-- [ ] **2.7 Migration safety**
+- [x] **2.7 Migration safety**
   - Do: Verify migrations apply on empty DB and are re-runnable (idempotent) and that a documented rollback/reset path exists for dev.
   - Verify: Drop DB → migrate → run tests; repeat twice.
   - Test: A CI-friendly script test that does reset + migrate + smoke queries.
   - Done when: Repeatable from scratch.
 
-- [ ] **2.8 Domain types and zod schemas**
+- [x] **2.8 Domain types and zod schemas**
   - Do: In `core`, define shared types/schemas: `Symbol`, `Edge`, `Citation`, `TourStep`, `Flow`, `Claim`, error codes enum.
   - Verify: Types import cleanly in `web` and `worker`.
   - Test: Parse/serialize round-trips; invalid inputs rejected with useful messages.
