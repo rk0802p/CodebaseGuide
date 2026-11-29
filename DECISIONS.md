@@ -25,3 +25,10 @@ Options considered: A) Per-phase feature branches (`phase-N-name`). B) Direct co
 Decision: Work directly on `main` with clear, descriptive Conventional Commits after each step/phase.
 Consequences: Simpler linear history on `main`.
 Revisit when: Multiple contributors work concurrently on the repo.
+
+## D-004 — Use Biome for linting and formatting (Step 1.5, 2026-11-30)
+Context: Needed fast, unified lint + format across the monorepo (`pnpm check` runs after every step).
+Options considered: A) ESLint + Prettier. B) Biome (`@biomejs/biome`).
+Decision: Chose Biome (`biome check .` for lint + format, `tsc --noEmit` for typechecking), with `noExplicitAny: "error"` enforced.
+Consequences: Single Rust binary (~sub-second checks) and zero ESLint/Prettier config conflicts. Fallback: if React hooks or JSX accessibility gaps appear later in `apps/web`, add ESLint (`eslint-plugin-react-hooks`, `jsx-a11y`) only in `apps/web` while keeping `core` and `worker` Biome-only.
+Revisit when: Phase 12 UI work reveals a rule gap not caught by Biome or Playwright axe checks.

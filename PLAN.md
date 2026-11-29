@@ -64,49 +64,49 @@ Every step has the same fields:
 
 ## Phase 1 — Monorepo scaffold
 
-- [ ] **1.1 Workspace and base TypeScript config**
+- [x] **1.1 Workspace and base TypeScript config**
   - Do: `pnpm-workspace.yaml`; root `package.json`; `tsconfig.base.json` with `strict`, `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`, `noImplicitOverride`.
   - Verify: `pnpm install` succeeds; `pnpm -r exec tsc --version` runs.
   - Test: n/a.
   - Done when: Workspace resolves with zero packages erroring.
 
-- [ ] **1.2 `packages/core` skeleton + test runner**
+- [x] **1.2 `packages/core` skeleton + test runner**
   - Do: Create `packages/core` with `src/index.ts`, its tsconfig, and Vitest config. Add one trivial exported function.
   - Verify: `pnpm --filter core test` runs and passes.
   - Test: One trivial unit test (proves the harness works).
   - Done when: Test run is green.
 
-- [ ] **1.3 `apps/worker` skeleton**
+- [x] **1.3 `apps/worker` skeleton**
   - Do: Create `apps/worker` (Node/TS) that imports from `core` and logs "worker started" then exits (placeholder).
   - Verify: `pnpm --filter worker build` and run succeed; cross-package import resolves.
   - Test: Smoke test that the entry module imports without error.
   - Done when: Build + smoke test green.
 
-- [ ] **1.4 `apps/web` skeleton**
+- [x] **1.4 `apps/web` skeleton**
   - Do: Create Next.js (App Router, TS, Tailwind) in `apps/web`; add shadcn/ui init; a placeholder home page; a `/api/health` route returning `{ok:true}`.
   - Verify: `pnpm --filter web dev` serves the page; `curl /api/health` returns ok; `pnpm --filter web build` passes.
   - Test: A Vitest test for the health handler.
   - Done when: Dev server, build, and health test all work.
 
-- [ ] **1.5 Root scripts, lint, format**
+- [x] **1.5 Root scripts, lint, format**
   - Do: Install Biome (`biome check` for lint+format, `biome check --write` for fixes). Add root scripts: `typecheck` (`tsc --noEmit`), `lint` (`biome check .`), `test`, `build`, `check` (= typecheck + lint + test). Log the choice in `DECISIONS.md`, including the "add ESLint only in `apps/web` if hooks/a11y gaps appear" fallback.
   - Verify: `pnpm check` runs the whole workspace and passes. Introduce a deliberate lint error and a deliberate type error, confirm `pnpm check` fails, then revert.
   - Test: n/a (the deliberate-failure check is the test).
   - Done when: `pnpm check` is green and demonstrably catches errors.
 
-- [ ] **1.6 CI workflow**
+- [x] **1.6 CI workflow**
   - Do: Add a GitHub Actions workflow: install, `pnpm check`, `pnpm audit --audit-level=high`, with a Postgres + `pgvector` service (`pgvector/pgvector:pg17` in CI) for integration tests.
   - Verify: Workflow file lints (e.g. `actionlint` if available) and the same commands pass locally.
   - Test: n/a.
   - Done when: Workflow committed; local equivalent green.
 
-- [ ] **1.7 Typed configuration**
+- [x] **1.7 Typed configuration**
   - Do: In `core`, add a config module that parses `process.env` with zod, applies defaults, and **fails fast** with a readable message listing missing/invalid vars. Centralize limits (max repo size, max files, max file bytes, clone timeout, parse timeout, per-job LLM budget).
   - Verify: Run with a missing required var and confirm a clear error.
   - Test: Valid env parses; each invalid/missing case throws a typed error; defaults apply; limits are numbers.
   - Done when: All config paths covered by tests.
 
-- [ ] **1.8 Logger**
+- [x] **1.8 Logger**
   - Do: Add a pino logger factory with child loggers carrying `jobId`/`repoId`, and redaction for keys named like `apiKey`, `token`, `authorization`, `password`.
   - Verify: Log an object containing a fake token; confirm output shows `[REDACTED]`.
   - Test: Redaction test; child logger includes bound fields.

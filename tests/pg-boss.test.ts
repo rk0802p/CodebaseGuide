@@ -4,7 +4,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 const TEST_SCHEMA = 'pgboss_vitest';
 
 function getTestDatabaseUrl(): string {
-  const url = process.env['TEST_DATABASE_URL'];
+  const url = process.env.TEST_DATABASE_URL;
   if (!url) {
     throw new Error('TEST_DATABASE_URL must be set in environment / .env');
   }
@@ -61,8 +61,9 @@ describe('pg-boss integration on codetour_test', () => {
 
     const jobId = await boss.send(queue, { task: 'index-repo' });
     expect(jobId).toBeTruthy();
+    if (!jobId) throw new Error('Expected jobId');
 
-    const job = await waitForJobState(boss, queue, jobId!, 'completed');
+    const job = await waitForJobState(boss, queue, jobId, 'completed');
     expect(job.state).toBe('completed');
     expect(seen).toEqual([{ task: 'index-repo' }]);
 
@@ -84,8 +85,9 @@ describe('pg-boss integration on codetour_test', () => {
 
     const jobId = await boss.send(queue, { step: 'retry-test' });
     expect(jobId).toBeTruthy();
+    if (!jobId) throw new Error('Expected jobId');
 
-    const job = await waitForJobState(boss, queue, jobId!, 'completed');
+    const job = await waitForJobState(boss, queue, jobId, 'completed');
     expect(job.state).toBe('completed');
     expect(attempts).toBe(2);
     expect(job.retryCount).toBe(1);
@@ -108,6 +110,7 @@ describe('pg-boss integration on codetour_test', () => {
 
     const jobId = await worker1.send(queue, { persisted: true });
     expect(jobId).toBeTruthy();
+    if (!jobId) throw new Error('Expected jobId');
 
     // Stop worker1 before any work() handler is attached
     await worker1.stop({ graceful: true, timeout: 5000 });
@@ -126,7 +129,7 @@ describe('pg-boss integration on codetour_test', () => {
       handled = true;
     });
 
-    const job = await waitForJobState(worker2, queue, jobId!, 'completed');
+    const job = await waitForJobState(worker2, queue, jobId, 'completed');
     expect(job.state).toBe('completed');
     expect(handled).toBe(true);
 
@@ -159,11 +162,12 @@ describe('pg-boss integration on codetour_test', () => {
 
     const jobId = await worker.send(queue, { graceful: true });
     expect(jobId).toBeTruthy();
+    if (!jobId) throw new Error('Expected jobId');
 
     await started;
     await worker.stop({ graceful: true, timeout: 5000 });
 
-    const [job] = await boss.findJobs(queue, { id: jobId! });
+    const [job] = await boss.findJobs(queue, { id: jobId });
     expect(job?.state).toBe('completed');
 
     await boss.deleteQueue(queue);

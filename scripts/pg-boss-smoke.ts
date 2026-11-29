@@ -1,7 +1,7 @@
 import { PgBoss } from 'pg-boss';
 
 function getTestDatabaseUrl(): string {
-  const url = process.env['TEST_DATABASE_URL'];
+  const url = process.env.TEST_DATABASE_URL;
   if (!url) {
     throw new Error('TEST_DATABASE_URL is not set. Run with --env-file=.env');
   }
@@ -28,15 +28,11 @@ async function main(): Promise<void> {
   }
 
   let processedId: string | undefined;
-  await boss.work<{ hello: string }>(
-    queueName,
-    { pollingIntervalSeconds: 0.5 },
-    async (jobs) => {
-      for (const job of jobs) {
-        processedId = job.id;
-      }
-    },
-  );
+  await boss.work<{ hello: string }>(queueName, { pollingIntervalSeconds: 0.5 }, async (jobs) => {
+    for (const job of jobs) {
+      processedId = job.id;
+    }
+  });
 
   const deadline = Date.now() + 10_000;
   let state: string | undefined;
@@ -53,7 +49,9 @@ async function main(): Promise<void> {
   await boss.stop({ graceful: true, timeout: 5000 });
 
   if (state !== 'completed' || processedId !== jobId) {
-    throw new Error(`Expected completed job ${jobId}, got state=${state}, processedId=${processedId}`);
+    throw new Error(
+      `Expected completed job ${jobId}, got state=${state}, processedId=${processedId}`,
+    );
   }
 
   console.log(`pg-boss smoke passed: job ${jobId} reached state=${state}`);
