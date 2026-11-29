@@ -19,7 +19,7 @@ jobs:
         ports:
           - 5432:5432
         options: >-
-          --health-cmd pg_isready
+          --health-cmd "pg_isready -U codetour -d codetour_test"
           --health-interval 10s
           --health-timeout 5s
           --health-retries 5
@@ -47,6 +47,9 @@ jobs:
 
       - name: Build core and worker
         run: pnpm --filter core build && pnpm --filter worker build
+
+      - name: Enable pgvector extension in test DB
+        run: pnpm --filter core exec node -e "import('pg').then(async ({ default: pg }) => { const c = new pg.Client(process.env.TEST_DATABASE_URL); await c.connect(); await c.query('CREATE EXTENSION IF NOT EXISTS vector;'); await c.end(); })"
 
       - name: Typecheck, lint, and unit tests
         run: pnpm check
