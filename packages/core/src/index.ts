@@ -56,6 +56,95 @@ export {
 } from './domain/schemas.js';
 export { AppError, ConfigError } from './errors.js';
 export {
+  CachedLlmClient,
+  type CachedLlmClientOptions,
+  computeLlmCacheKey,
+  type LlmCacheKeyInput,
+} from './llm/cache.js';
+export {
+  CachedEmbedder,
+  type Embedder,
+  EmbeddingError,
+  OpenAiCompatEmbedder,
+  type OpenAiCompatEmbedderOptions,
+} from './llm/embedder.js';
+export {
+  FakeEmbedder,
+  FakeLlm,
+  type FakeLlmOptions,
+  type FakeLlmScriptedStep,
+} from './llm/fake.js';
+export {
+  AllProvidersFailedError,
+  type FallbackChainOptions,
+  FallbackLlmChain,
+  type FallbackProviderTarget,
+} from './llm/fallback.js';
+export {
+  type CheckProvidersOptions,
+  checkProviders,
+  formatHealthCheckReport,
+  type ProviderCheckStatus,
+  type ProviderHealthResult,
+} from './llm/health-check.js';
+export {
+  type ChatJsonResult,
+  chatJson,
+  extractJsonBlock,
+  InvalidLlmOutputError,
+} from './llm/json.js';
+export {
+  OpenAiCompatClient,
+  type OpenAiCompatClientOptions,
+  parseRetryAfterMs,
+} from './llm/openai-compat.js';
+export {
+  CircuitBreaker,
+  type CircuitBreakerOptions,
+  type CircuitState,
+  PooledLlmRouter,
+  type PooledLlmRouterOptions,
+  type PooledTarget,
+} from './llm/pool.js';
+export {
+  type Clock,
+  DailyCapExceededError,
+  ProviderRateLimiter,
+  type RateLimitBudget,
+  type RateLimitConfig,
+  systemClock,
+} from './llm/rate-limiter.js';
+export {
+  loadPrompt,
+  PromptError,
+  type PromptTemplate,
+  parsePromptTemplate,
+} from './llm/prompts.js';
+export {
+  DEFAULT_PROVIDER_ENTRIES,
+  estimateRequestTokens,
+  type ModelPool,
+  ModelPoolSchema,
+  type PrivacyClass,
+  PrivacyClassSchema,
+  type ProviderEntry,
+  ProviderEntrySchema,
+  ProviderRegistry,
+  ProviderRegistrySchema,
+} from './llm/registry.js';
+export { RetryingLlmClient, type RetryPolicyOptions } from './llm/retry.js';
+export {
+  type LlmChatRequest,
+  type LlmChatResponse,
+  type LlmClient,
+  LlmError,
+  type LlmErrorKind,
+  type LlmErrorOptions,
+  type LlmMessage,
+  type LlmRole,
+  type LlmUsage,
+} from './llm/types.js';
+export {
   type CreateLoggerOptions,
   createChildLogger,
   createLogger,

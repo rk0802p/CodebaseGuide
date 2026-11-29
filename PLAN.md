@@ -172,76 +172,76 @@ Every step has the same fields:
 
 ## Phase 3 — LLM and embedding provider layer
 
-- [ ] **3.1 LLM interface**
+- [x] **3.1 LLM interface**
   - Do: Define `LlmClient.chat({system, messages, json?, maxTokens, temperature, signal})` returning `{text, usage:{inputTokens, outputTokens}, provider, model}`. Define typed `LlmError` with `kind` (`rate_limit`, `server`, `auth`, `bad_request`, `timeout`).
   - Verify: Types compile; docs written.
   - Test: Type-level tests (compile-only) and error class tests.
   - Done when: Interface documented and reviewed.
 
-- [ ] **3.2 OpenAI-compatible client**
+- [x] **3.2 OpenAI-compatible client**
   - Do: Implement one client usable by Gemini-compat, Groq, OpenRouter, Cerebras, Mistral, and Ollama via `baseURL`, `apiKey`, `model`. Map HTTP errors to `LlmError.kind`. Respect an `AbortSignal` and a timeout.
   - Verify: Run against a **local mock HTTP server** (in tests) returning success, 429, 500, 401, malformed JSON, and a hang.
   - Test: One test per scenario above; timeout aborts; usage parsed.
   - Done when: All scenarios behave correctly offline.
 
-- [ ] **3.3 Fake provider for tests**
+- [x] **3.3 Fake provider for tests**
   - Do: `FakeLlm` returning deterministic output keyed by a hash of the input, with configurable scripted responses and failure injection; `FakeEmbedder` returning deterministic vectors.
   - Verify: Same input → same output across runs.
   - Test: Determinism; scripted failure sequences work.
   - Done when: Fakes are used by later phases' tests (confirmed by grep at gate).
 
-- [ ] **3.4 Rate limiter**
+- [x] **3.4 Rate limiter**
   - Do: Token-bucket limiter per provider supporting requests/min, requests/day, and tokens/day. Use an injectable clock.
   - Verify: Simulated bursts respect limits.
   - Test (fake timers): burst gets queued not dropped; daily cap blocks until reset; two providers limited independently; no drift over 1,000 simulated calls.
   - Done when: Tests green.
 
-- [ ] **3.5 Retry and backoff**
+- [x] **3.5 Retry and backoff**
   - Do: Exponential backoff with jitter for `rate_limit`/`server`/`timeout`; no retry for `auth`/`bad_request`; honor `Retry-After`. Max attempts from config.
   - Verify: With the mock server, confirm attempt counts.
   - Test: Retries on 429/500; stops on 401/400; `Retry-After` honored; max attempts enforced.
   - Done when: Tests green.
 
-- [ ] **3.6 Provider registry and capability metadata**
+- [x] **3.6 Provider registry and capability metadata**
   - Do: Config-driven registry: per provider name, baseURL, key env var, pools (bulk|long), rpm, rpd, tpd, maxContext, jsonMode, privacy class. Validate with zod; unknown fields rejected. Include NVIDIA (`https://integrate.api.nvidia.com/v1`) as an OpenAI-compatible provider entry.
   - Verify/Test: Invalid config fails fast; a prompt larger than maxContext is never routed to that provider; `LOCAL_ONLY` filters out every non-local provider.
   - Done when: Tests green.
 
-- [ ] **3.7 Ordered fallback chain**
+- [x] **3.7 Ordered fallback chain**
   - Do: Per pool, try providers in order; on exhausted retries or exhausted daily cap move to the next; log each hop; throw `ALL_PROVIDERS_FAILED` if none succeed. An auth error on one model marks that model unavailable, not the whole provider.
   - Verify/Test: Three mock providers with different failures; hop logged; cap-exhausted provider skipped; model-level auth failure skips only that model.
   - Done when: Tests green.
 
-- [ ] **3.8 Capacity-aware selection and circuit breaker**
+- [x] **3.8 Capacity-aware selection and circuit breaker**
   - Do: Among healthy providers in a pool, choose the one with the most remaining budget (weighted by rpm). Open the circuit after N consecutive failures; half-open probe after a cooldown (injectable clock).
   - Verify/Test: Load is spread across providers in a 1,000-call simulation; a failing provider receives no traffic while open and is probed after cooldown; recovery closes it.
   - Done when: Tests green and the simulation shows no provider exceeding its limits.
 
-- [ ] **3.9 LLM cache**
+- [x] **3.9 LLM cache**
   - Do: Cache keyed by `sha256(promptVersion + model-class + system + messages + params)`. Store in `llm_cache` (recording which provider and model produced it). Cache **hits skip the rate limiter and network**.
   - Verify: Call twice; second call has zero provider calls.
   - Test: Hit/miss; changed prompt version misses; changed input misses; concurrent identical calls coalesce into one provider call.
   - Done when: Tests green.
 
-- [ ] **3.10 Structured (JSON) output**
+- [x] **3.10 Structured (JSON) output**
   - Do: `chatJson(schema, ...)`: request JSON, parse, validate with zod; on failure do one **repair retry** that includes the validation error; then throw `INVALID_LLM_OUTPUT`.
   - Verify: Fake provider returns bad JSON then good JSON.
   - Test: Valid first try; repaired second try; fails twice → typed error; extra prose around JSON is tolerated (extract the JSON block).
   - Done when: Tests green.
 
-- [ ] **3.11 Embedding interface and local implementation**
+- [x] **3.11 Embedding interface and local implementation**
   - Do: `Embedder.embed(texts[]) → number[][]` with batching and dimension check against config. Implement Ollama embedder. Cache by content hash.
   - Verify: Dimension mismatch is caught at startup. (Manual, human-run: with Ollama running, embed two sentences and confirm similar texts score closer.)
   - Test: Batch splitting; dimension mismatch throws; cache hit avoids calls (using fake).
   - Done when: Tests green; manual check recorded.
 
-- [ ] **3.12 Prompt registry**
+- [x] **3.12 Prompt registry**
   - Do: Load prompts from `packages/core/prompts/*.md` with a `version` header and `{{variables}}`; fail on missing variables; expose `promptVersion`.
   - Verify: Render a sample prompt.
   - Test: Variables substituted; missing variable throws; snapshot test of rendered prompt; version bump changes the cache key.
   - Done when: Tests green.
 
-- [ ] **3.13 Provider health-check CLI**
+- [x] **3.13 Provider health-check CLI**
   - Do: `pnpm llm:check` pings each configured provider with a tiny prompt and prints status, latency, and which keys are missing. Never prints keys.
   - Verify: Run with zero keys (reports "not configured"), then (human-run) with a real key.
   - Test: CLI logic unit-tested with mock server.

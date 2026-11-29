@@ -9,7 +9,7 @@
 - Ollama: not installed (optional until Phase 3)
 
 ## Current position
-Phase: 2 — Step: Gate 2 — Status: awaiting gate approval
+Phase: 3 — Step: Gate 3 — Status: awaiting gate approval
 
 ## Completed steps
 | Step | Title | Date | Commit | Tests added | Notes |
@@ -34,7 +34,20 @@ Phase: 2 — Step: Gate 2 — Status: awaiting gate approval
 | 2.5 | Tables: `summaries`, `tours`, `flows`, `git_stats`, `jobs`, `llm_cache`, `progress` | 2026-11-30 | pending | 2 (`packages/core/src/db/pipeline-tables.test.ts`) | All 13 tables migrated cleanly from empty DB |
 | 2.6 | Repository (data-access) layer | 2026-11-30 | pending | 4 (`packages/core/src/db/repositories.test.ts`) | Zod-validated batched inserts (5,000+ rows), upserts, `neighbors`, `llm_cache` |
 | 2.7 | Migration safety | 2026-11-30 | pending | 1 (`packages/core/src/db/migration-safety.test.ts`) | Reset + migrate + smoke queries verified twice from scratch |
-| 2.8 | Domain types and zod schemas | 2026-11-30 | pending | 2 (`packages/core/src/domain/schemas.test.ts`) | Shared schemas imported in `core`, `worker`, and `web` |
+| 2.8 | Domain types and zod schemas | 2026-11-30 | `ab95b35` | 2 (`packages/core/src/domain/schemas.test.ts`) | Shared schemas imported in `core`, `worker`, and `web` |
+| 3.1 | LLM interface | 2026-11-30 | pending | 2 (`packages/core/src/llm/types.test.ts`) | `LlmClient`, `LlmError` with `kind` and `isRetryable()` |
+| 3.2 | OpenAI-compatible client | 2026-11-30 | pending | 6 (`packages/core/src/llm/openai-compat.test.ts`) | Local mock HTTP server tests for 200, 429, 500, 401, bad JSON, timeout |
+| 3.3 | Fake provider for tests | 2026-11-30 | pending | 3 (`packages/core/src/llm/fake.test.ts`) | Deterministic `FakeLlm` + `FakeEmbedder` |
+| 3.4 | Rate limiter | 2026-11-30 | pending | 4 (`packages/core/src/llm/rate-limiter.test.ts`) | Token-bucket + daily RPD/TPD caps, zero drift over 1,000 calls |
+| 3.5 | Retry and backoff | 2026-11-30 | pending | 3 (`packages/core/src/llm/retry.test.ts`) | Exponential backoff + jitter + `Retry-After`, no retry on 401/400 |
+| 3.6 | Provider registry and capability metadata | 2026-11-30 | pending | 3 (`packages/core/src/llm/registry.test.ts`) | Zod-strict registry (`nvidia`, `gemini`, `groq`, `openrouter`, `ollama`), `LOCAL_ONLY`, `maxContext` |
+| 3.7 | Ordered fallback chain | 2026-11-30 | pending | 3 (`packages/core/src/llm/fallback.test.ts`) | Hops logged, cap-exhausted skipped, model-level auth isolation |
+| 3.8 | Capacity-aware selection and circuit breaker | 2026-11-30 | pending | 3 (`packages/core/src/llm/pool.test.ts`) | 1,000-call load spread + circuit breaker + 2,000-call 429 simulation |
+| 3.9 | LLM cache | 2026-11-30 | pending | 2 (`packages/core/src/llm/cache.test.ts`) | Postgres `llm_cache` hit/miss, promptVersion key, in-flight coalescing |
+| 3.10 | Structured (JSON) output | 2026-11-30 | pending | 4 (`packages/core/src/llm/json.test.ts`) | `chatJson` with fence/prose extraction + 1 repair retry |
+| 3.11 | Embedding interface and local implementation | 2026-11-30 | pending | 3 (`packages/core/src/llm/embedder.test.ts`) | `OpenAiCompatEmbedder` batching + dim check + `CachedEmbedder` |
+| 3.12 | Prompt registry | 2026-11-30 | pending | 3 (`packages/core/src/llm/prompts.test.ts`) | `packages/core/prompts/*.md` with `version` header + `{{variables}}` |
+| 3.13 | Provider health-check CLI | 2026-11-30 | pending | 1 (`packages/core/src/llm/health-check.test.ts`) | `pnpm llm:check` (`scripts/llm-check.ts`), secret-safe output |
 
 ## Gate reports
 ### Gate 0 — Preflight (2026-11-30)
@@ -53,6 +66,12 @@ Phase: 2 — Step: Gate 2 — Status: awaiting gate approval
 - All 13 tables (`repos`, `files`, `symbols`, `edges`, `modules`, `chunks`, `summaries`, `tours`, `flows`, `git_stats`, `jobs`, `llm_cache`, `progress`) migrated cleanly to `codetour_dev` and `codetour_test`.
 - Indexes (`edges_repo_id_kind_idx`, `edges_src_id_idx`, `edges_dst_id_idx`, `chunks_tsv_gin_idx`, `chunks_embedding_hnsw_idx`) verified.
 - `pnpm check` green (27 tests in `core`, 1 in `worker`, 1 in `web`) + `pnpm build` green.
+
+### Gate 3 — LLM and Embedding Provider Layer (2026-11-30)
+- All 40 new LLM/embedding/prompt/health-check unit & integration tests passing offline (no external network calls).
+- 2,000-call bulk pool simulation with injected 429s verified: `nvidia <= 800`, `groq <= 700`, `ollama` handled overflow; zero limits exceeded.
+- `pnpm llm:check` verified with zero API keys (reports `not configured`, leaks zero secrets).
+- Manual Ollama embedding check (`3.11`) and live-key `pnpm llm:check` (`3.13`) pending user adding keys / installing Ollama.
 
 ## Metrics log
 (none yet)
