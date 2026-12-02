@@ -9,7 +9,7 @@
 - Ollama: not installed (optional until Phase 3)
 
 ## Current position
-Phase: 5 — Step: Gate 5 — Status: awaiting gate approval
+Phase: 6 — Step: 6.1 — Status: completed
 
 ## Completed steps
 | Step | Title | Date | Commit | Tests added | Notes |
@@ -68,7 +68,8 @@ Phase: 5 — Step: Gate 5 — Status: awaiting gate approval
 | 5.9 | Python call sites | 2026-12-03 | `ade8c10` | 2 (`packages/core/src/parsing/py-calls.test.ts`) | `extractPyCalls`: calls, attributes, decorators, comprehensions & lambdas; goldens exact |
 | 5.10 | Parse orchestrator | 2026-12-03 | `9856f7f` | 2 (`packages/core/src/parsing/orchestrator.test.ts`) | `parseFilesBatch`: bounded concurrency, per-file timeout, isolated failure capture, path-sorted determinism |
 | 5.11 | Persist symbols; invariants | 2026-12-03 | `6cd30bf` | 2 (`packages/core/src/parsing/persist-symbols.test.ts`) | Migration `0005` (`parse_status`, `parse_error`, `parsed_content_hash`), `persistParsedRepoFiles` hash-skip idempotency, `checkSymbolInvariants` |
-| 5.12 | Parser audit on a real repo | 2026-12-03 | pending | n/a (audit) | Audited `sindresorhus/p-limit` (6 files, 47 symbols, 0% failed) and `pallets/itsdangerous` (15 files, 169 symbols, 0% failed); 20/20 (100%) sampled symbols accurate |
+| 5.12 | Parser audit on a real repo | 2026-12-03 | `921b1ca` | n/a (audit) | Audited `sindresorhus/p-limit` (6 files, 47 symbols, 0% failed) and `pallets/itsdangerous` (15 files, 169 symbols, 0% failed); 20/20 (100%) sampled symbols accurate |
+| 6.1 | Import resolution | 2026-12-03 | pending | 6 (`packages/core/src/graph/import-resolver.test.ts`) | `ImportResolver`: relative, ext/`index`, TS-ESM `.js` remap, `tsconfig` `paths`/`baseUrl`, workspace packages, Python relative/absolute, external/unresolved, ambiguity logging |
 
 ## Gate reports
 ### Gate 0 — Preflight (2026-11-30)

@@ -388,7 +388,7 @@ Every step has the same fields:
 
 ## Phase 6 — Graph, entrypoints, modules, git analytics
 
-- [ ] **6.1 Import resolution**
+- [x] **6.1 Import resolution**
   - Do: Resolve import specifiers to files: relative paths, extension/`index` resolution, `tsconfig` `paths`/`baseUrl`, workspace package names, Python absolute/relative module paths. Unresolvable → `external` or `unresolved` (never guess).
   - Verify/Test: Fixture cases for each rule; npm packages marked external; ambiguous resolution picks the documented priority and logs it.
   - Done when: Tests green.
