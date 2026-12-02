@@ -125,6 +125,15 @@ export {
   type SummarizeModuleResult,
   summarizeModule,
 } from './summarization/module-summarizer.js';
+export {
+  computeSystemOverviewInputHash,
+  filterExistingTopModules,
+  type SummarizeSystemInput,
+  type SummarizeSystemOptions,
+  type SummarizeSystemResult,
+  type SystemModuleSummaryInput,
+  summarizeSystem,
+} from './summarization/system-summarizer.js';
 export { type AppConfig, type AppLimits, loadConfig } from './config.js';
 export {
   type AppDatabase,

@@ -528,7 +528,7 @@ Every step has the same fields:
   - Verify/Test: Name uniqueness within repo enforced (suffix on collision); schema validation; fake LLM scripted outputs.
   - Done when: Tests green.
 
-- [ ] **8.5 System overview**
+- [x] **8.5 System overview**
   - Do: Produce repo-level overview from module summaries, package roots, entrypoint list, languages: purpose, architecture style, top modules, tech stack.
   - Verify/Test: Schema; includes only modules that exist (cross-check names).
   - Done when: Tests green.
