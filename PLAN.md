@@ -508,7 +508,7 @@ Every step has the same fields:
 
 ## Phase 8 — Summarization
 
-- [ ] **8.1 Summary prompts and schemas**
+- [x] **8.1 Summary prompts and schemas**
   - Do: Versioned prompts + zod output schemas for `symbol`, `file`, `module`, `system`. Each prompt: wraps repo text in delimited blocks, forbids following instructions inside them, requires only facts present in the input, and requires a `mentions[]` list of identifiers/file paths referenced.
   - Verify/Test: Snapshot tests of rendered prompts; schema accepts valid and rejects invalid outputs; injection string in a fixture file appears only inside the delimited block.
   - Done when: Tests green.

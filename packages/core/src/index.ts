@@ -79,6 +79,25 @@ export {
   evaluateRetrieval,
   formatEvalTable,
 } from './retrieval/eval-harness.js';
+export {
+  REPO_DATA_END_DELIMITER,
+  REPO_DATA_START_DELIMITER,
+  type RenderedSummaryPrompt,
+  renderSummaryPrompt,
+  sanitizeRepoTextForPrompt,
+} from './summarization/prompts.js';
+export {
+  type FileSummary,
+  FileSummarySchema,
+  type ModuleSummary,
+  ModuleSummarySchema,
+  type SummaryTargetType,
+  SummaryTargetTypeSchema,
+  type SymbolSummary,
+  SymbolSummarySchema,
+  type SystemOverview,
+  SystemOverviewSchema,
+} from './summarization/schemas.js';
 export { type AppConfig, type AppLimits, loadConfig } from './config.js';
 export {
   type AppDatabase,
