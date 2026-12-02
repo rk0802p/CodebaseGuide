@@ -9,7 +9,7 @@
 - Ollama: not installed (optional until Phase 3)
 
 ## Current position
-Phase: 4 — Step: Gate 4 — Status: awaiting gate approval
+Phase: 5 — Step: 5.1 — Status: completed
 
 ## Completed steps
 | Step | Title | Date | Commit | Tests added | Notes |
@@ -56,7 +56,8 @@ Phase: 4 — Step: Gate 4 — Status: awaiting gate approval
 | 4.6 | Monorepo and workspace detection | 2026-12-03 | `bf6b6f2` | 3 (`packages/core/src/ingestion/workspace-detect.test.ts`) | `detectWorkspaces` for pnpm/npm/yarn/Turbo/Nx/Python + single-root fallback |
 | 4.7 | Persist files idempotently | 2026-12-03 | `8077685` | 2 (`packages/core/src/ingestion/persist-files.test.ts`) | `persistIngestedFiles`, `deleteFilesByPaths`, SHA-256 disk content store |
 | 4.8 | Limits and error taxonomy | 2026-12-03 | `8081fce` | 4 (`packages/core/src/ingestion/limits.test.ts`) | `maxFileCount`, `maxTotalBytes` (`REPO_TOO_LARGE`), and `subpath` confinement |
-| 4.9 | Ingest CLI and E2E | 2026-12-03 | pending | 2 (`packages/core/src/ingestion/ingest-repo.test.ts`) | `ingestRepository`, `scripts/ingest.ts` (`pnpm ingest`), E2E fixture + manual `octocat/Hello-World` run (`7fd1a60`) |
+| 4.9 | Ingest CLI and E2E | 2026-12-03 | `141b56c` | 2 (`packages/core/src/ingestion/ingest-repo.test.ts`) | `ingestRepository`, `scripts/ingest.ts` (`pnpm ingest`), E2E fixture + manual `octocat/Hello-World` run (`7fd1a60`) |
+| 5.1 | Spike: choose the tree-sitter binding | 2026-12-03 | pending | n/a | Compared `web-tree-sitter@0.22.6` + `tree-sitter-wasms@0.1.13` (150 ms / 500 files, 0 build scripts) vs native `tree-sitter` (101 ms, `ERESOLVE`/4 `node-gyp-build` scripts); recorded `D-005` |
 
 ## Gate reports
 ### Gate 0 — Preflight (2026-11-30)

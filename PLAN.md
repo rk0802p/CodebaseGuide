@@ -313,7 +313,7 @@ Every step has the same fields:
 
 ## Phase 5 — Parsing (tree-sitter)
 
-- [ ] **5.1 Spike: choose the tree-sitter binding**
+- [x] **5.1 Spike: choose the tree-sitter binding**
   - Do: Time-boxed comparison of native Node bindings vs `web-tree-sitter` (WASM) for install reliability, speed, and grammar availability for TS/TSX/JS/Python. Parse the same sample files with each.
   - Verify: Table of results (install friction, parse time on a 500-file sample, memory).
   - Test: n/a (decision step).
