@@ -433,7 +433,7 @@ Every step has the same fields:
   - Verify/Test: On a synthetic hub-and-spoke graph the hub ranks highest; deterministic across runs; disconnected nodes get baseline score.
   - Done when: Tests green.
 
-- [ ] **6.10 Module clustering**
+- [x] **6.10 Module clustering**
   - Do: Community detection (Louvain/Leiden or documented equivalent) with a deterministic seed, blended with directory structure (prefer clusters aligned to directories; split/merge by size limits). Stable `module` ids derived from member sets. Names are **placeholders** (LLM names come in Phase 8).
   - Verify/Test: Determinism (two runs identical); on a fixture with two clear subsystems, they separate; clusters within size bounds; every file in exactly one module.
   - Done when: Tests green.
