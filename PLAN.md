@@ -523,7 +523,7 @@ Every step has the same fields:
   - Verify/Test: Skip rules; cache; input hash includes dependencies' hashes appropriately.
   - Done when: Tests green.
 
-- [ ] **8.4 Module summarizer and naming**
+- [x] **8.4 Module summarizer and naming**
   - Do: From member file summaries + top-centrality files, produce module name (≤ 3 words) + summary + responsibilities list.
   - Verify/Test: Name uniqueness within repo enforced (suffix on collision); schema validation; fake LLM scripted outputs.
   - Done when: Tests green.

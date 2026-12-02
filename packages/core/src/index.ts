@@ -116,6 +116,15 @@ export {
   type SummarizeFileResult,
   summarizeFile,
 } from './summarization/file-summarizer.js';
+export {
+  computeModuleSummaryInputHash,
+  ensureUniqueModuleName,
+  type ModuleMemberFileInput,
+  type SummarizeModuleInput,
+  type SummarizeModuleOptions,
+  type SummarizeModuleResult,
+  summarizeModule,
+} from './summarization/module-summarizer.js';
 export { type AppConfig, type AppLimits, loadConfig } from './config.js';
 export {
   type AppDatabase,
