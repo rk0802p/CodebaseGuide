@@ -408,7 +408,7 @@ Every step has the same fields:
   - Verify/Test: Re-run is idempotent; counts per fixture match goldens.
   - Done when: Tests green.
 
-- [ ] **6.5 Inheritance edges**
+- [x] **6.5 Inheritance edges**
   - Do: `extends`/`implements` (TS) and base classes (Python) → edges.
   - Verify/Test: Golden edges; unresolved bases recorded; multiple inheritance handled.
   - Done when: Tests green.
