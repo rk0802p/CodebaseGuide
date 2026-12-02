@@ -72,6 +72,12 @@ export {
   resolveCloneRefInfo,
 } from './ingestion/git-ref.js';
 export {
+  detectWorkspaces,
+  type PackageEcosystem,
+  type PackageRoot,
+  type WorkspaceDetectionResult,
+} from './ingestion/workspace-detect.js';
+export {
   type DetectedLanguage,
   detectLanguage,
   isTestFile,

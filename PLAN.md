@@ -283,7 +283,7 @@ Every step has the same fields:
   - Test: Extension map; shebang detection; test-file heuristics (`*.test.ts`, `test_*.py`, `__tests__/`).
   - Done when: Tests green.
 
-- [ ] **4.6 Monorepo and workspace detection**
+- [x] **4.6 Monorepo and workspace detection**
   - Do: Detect pnpm/npm/yarn workspaces, Nx/Turborepo, Python package roots (`pyproject.toml`, `setup.py`), and record package roots with names.
   - Verify: Fixture monorepo with 2 packages.
   - Test: Roots found; nested package names resolved; non-monorepo returns a single root.
