@@ -9,7 +9,7 @@
 - Ollama: not installed (optional until Phase 3)
 
 ## Current position
-Phase: 5 — Step: 5.9 — Status: completed
+Phase: 5 — Step: 5.10 — Status: completed
 
 ## Completed steps
 | Step | Title | Date | Commit | Tests added | Notes |
@@ -63,9 +63,10 @@ Phase: 5 — Step: 5.9 — Status: completed
 | 5.4 | TS/JS symbol extraction | 2026-12-03 | `72f01c1` | 2 (`packages/core/src/parsing/ts-symbols.test.ts`) | `extractTsSymbols`: functions, arrow consts, classes, methods, interfaces, type aliases, enums, exported consts; goldens exact |
 | 5.5 | TS/JS imports and exports | 2026-12-03 | `72f01c1` | 2 (`packages/core/src/parsing/ts-imports.test.ts`) | `extractTsImports`: ESM, `import type`, re-exports, `require()`, literal & unresolved dynamic `import()`; goldens exact |
 | 5.6 | TS/JS call sites | 2026-12-03 | `72f01c1` | 2 (`packages/core/src/parsing/ts-calls.test.ts`) | `extractTsCalls`: plain, member, chained, `new`, tagged templates, JSX, callback enclosure; goldens exact |
-| 5.7 | Python symbol extraction | 2026-12-03 | pending | 2 (`packages/core/src/parsing/py-symbols.test.ts`) | `extractPySymbols`: defs, async defs, classes, methods, constants, docstrings, lambdas ignored; goldens exact |
-| 5.8 | Python imports | 2026-12-03 | pending | 2 (`packages/core/src/parsing/py-imports.test.ts`) | `extractPyImports`: `import`, `from ... import`, relative levels, star unresolved, conditional flags; goldens exact |
-| 5.9 | Python call sites | 2026-12-03 | pending | 2 (`packages/core/src/parsing/py-calls.test.ts`) | `extractPyCalls`: calls, attributes, decorators, comprehensions & lambdas; goldens exact |
+| 5.7 | Python symbol extraction | 2026-12-03 | `ade8c10` | 2 (`packages/core/src/parsing/py-symbols.test.ts`) | `extractPySymbols`: defs, async defs, classes, methods, constants, docstrings, lambdas ignored; goldens exact |
+| 5.8 | Python imports | 2026-12-03 | `ade8c10` | 2 (`packages/core/src/parsing/py-imports.test.ts`) | `extractPyImports`: `import`, `from ... import`, relative levels, star unresolved, conditional flags; goldens exact |
+| 5.9 | Python call sites | 2026-12-03 | `ade8c10` | 2 (`packages/core/src/parsing/py-calls.test.ts`) | `extractPyCalls`: calls, attributes, decorators, comprehensions & lambdas; goldens exact |
+| 5.10 | Parse orchestrator | 2026-12-03 | pending | 2 (`packages/core/src/parsing/orchestrator.test.ts`) | `parseFilesBatch`: bounded concurrency, per-file timeout, isolated failure capture, path-sorted determinism |
 
 ## Gate reports
 ### Gate 0 — Preflight (2026-11-30)

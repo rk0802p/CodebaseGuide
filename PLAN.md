@@ -364,7 +364,7 @@ Every step has the same fields:
   - Verify/Test: Golden match; calls inside comprehensions and lambdas attributed correctly.
   - Done when: Goldens match.
 
-- [ ] **5.10 Parse orchestrator**
+- [x] **5.10 Parse orchestrator**
   - Do: Parse all kept files with a bounded worker pool, a **per-file timeout**, and error capture; failures are recorded (`parse_status`, `parse_error`) and never abort the run.
   - Verify: Include a pathological file (huge/deeply nested) in a fixture.
   - Test: Timeout enforced; failure isolated; concurrency limit respected; output deterministic regardless of completion order (sort before persist).
