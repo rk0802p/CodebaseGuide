@@ -98,6 +98,14 @@ export {
   type SystemOverview,
   SystemOverviewSchema,
 } from './summarization/schemas.js';
+export {
+  computeSymbolSummaryInputHash,
+  type SummarizeSymbolInput,
+  type SummarizeSymbolOptions,
+  type SummarizeSymbolResult,
+  type SummaryBudgetGuard,
+  summarizeSymbol,
+} from './summarization/symbol-summarizer.js';
 export { type AppConfig, type AppLimits, loadConfig } from './config.js';
 export {
   type AppDatabase,

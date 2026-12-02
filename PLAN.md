@@ -513,7 +513,7 @@ Every step has the same fields:
   - Verify/Test: Snapshot tests of rendered prompts; schema accepts valid and rejects invalid outputs; injection string in a fixture file appears only inside the delimited block.
   - Done when: Tests green.
 
-- [ ] **8.2 Symbol summarizer (lazy)**
+- [x] **8.2 Symbol summarizer (lazy)**
   - Do: Summarize a symbol on demand using its code + signature + neighbor names; cache by `input_hash + prompt_version`.
   - Verify/Test: Fake LLM: second call = cache hit; changed code → new summary; budget guard consulted.
   - Done when: Tests green.

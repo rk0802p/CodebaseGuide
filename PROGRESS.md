@@ -9,7 +9,7 @@
 - Ollama: not installed (optional until Phase 3)
 
 ## Current position
-Phase: 8 — Step: 8.1 — Status: complete
+Phase: 8 — Step: 8.2 — Status: complete
 
 ## Completed steps
 | Step | Title | Date | Commit | Tests added | Notes |
@@ -90,7 +90,8 @@ Phase: 8 — Step: 8.1 — Status: complete
 | 7.7 | Graph expansion | 2026-12-03 | `cabda97` | 1 (`packages/core/src/retrieval/graph-expansion.test.ts`) | `expandHitsWithGraph` adding callers/callees/tests with confidence filter, deduplication, cycle safety, and token budget |
 | 7.8 | Retrieval evaluation harness | 2026-12-03 | `ecab7e0` | 2 (`packages/core/src/retrieval/eval-harness.test.ts`) | `eval/repos/shop-api`, `eval/golden/shop-api.json` (22 questions), `eval/run-retrieval.ts`, `eval/baseline.json`, `pnpm eval:retrieval` |
 | 7.9 | Retrieval quality bar | 2026-12-03 | `e818bd1` | CI check (`pnpm eval:retrieval -- --enforce-bar`) | FTS stopword filtering + multi-word OR query + deterministic tie-breaking raised `Recall@5` 0.409→0.909, `Recall@10` 0.773→1.000, `MRR` 0.293→0.549; CI regression gate added |
-| 8.1 | Summary prompts and schemas | 2026-12-03 | pending | 3 (`packages/core/src/summarization/prompts.test.ts`) | Versioned `v1` prompts (`summary-{symbol,file,module,system}.md`) with delimited untrusted data blocks, sanitizer, Zod schemas, snapshots |
+| 8.1 | Summary prompts and schemas | 2026-12-03 | `8688773` | 3 (`packages/core/src/summarization/prompts.test.ts`) | Versioned `v1` prompts (`summary-{symbol,file,module,system}.md`) with delimited untrusted data blocks, sanitizer, Zod schemas, snapshots |
+| 8.2 | Symbol summarizer (lazy) | 2026-12-03 | pending | 1 (`packages/core/src/summarization/symbol-summarizer.test.ts`) | `summarizeSymbol` lazy on-demand summarizer with `input_hash + prompt_version` caching, invalidation on code change, and budget guard degradation |
 
 ## Gate reports
 ### Gate 0 — Preflight (2026-11-30)
