@@ -393,7 +393,7 @@ Every step has the same fields:
   - Verify/Test: Fixture cases for each rule; npm packages marked external; ambiguous resolution picks the documented priority and logs it.
   - Done when: Tests green.
 
-- [ ] **6.2 Import edges**
+- [x] **6.2 Import edges**
   - Do: Create `imports` edges file→file (confidence 1.0 when exact) and file→external records.
   - Verify/Test: Golden edge sets for fixtures; type-only imports flagged in `meta`; cyclic imports are represented without infinite loops.
   - Done when: Goldens match.
