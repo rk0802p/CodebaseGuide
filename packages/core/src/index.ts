@@ -59,6 +59,14 @@ export {
 } from './domain/schemas.js';
 export { AppError, ConfigError } from './errors.js';
 export {
+  PathConfinementError,
+  type SkipReason,
+  type WalkedFile,
+  type WalkRepoOptions,
+  type WalkReport,
+  walkRepoFiles,
+} from './ingestion/file-walker.js';
+export {
   type CloneRefInfo,
   GitRefResolutionError,
   resolveCloneRefInfo,

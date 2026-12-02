@@ -271,7 +271,7 @@ Every step has the same fields:
   - Test: SHA matches the fixture's known commit; specific branch/ref honored.
   - Done when: Tests green.
 
-- [ ] **4.4 File walker and ignore rules**
+- [x] **4.4 File walker and ignore rules**
   - Do: Walk the tree, skipping: `.git`, `node_modules`, `vendor`, `dist`, `build`, `.next`, lockfiles, minified files (`*.min.js`, long-line heuristic), source maps, binaries (null-byte/extension check), generated-file markers (`@generated`, `DO NOT EDIT`), files over max size. Respect `.gitignore`. Block symlinks that escape the root; reject paths with `..`.
   - Verify: Run on a fixture containing every skip category and a malicious symlink.
   - Test: Each category skipped; symlink escape blocked; normal files kept; counts by reason reported.

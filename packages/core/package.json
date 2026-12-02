@@ -21,6 +21,7 @@
   },
   "dependencies": {
     "drizzle-orm": "^0.45.2",
+    "ignore": "^7.0.17",
     "pg": "^8.14.1",
     "pino": "^9.6.0",
     "zod": "^4.6.6"
