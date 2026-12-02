@@ -496,7 +496,7 @@ Every step has the same fields:
   - Test: Harness unit-tested with a stub retriever.
   - Done when: Baseline recorded.
 
-- [ ] **7.9 Retrieval quality bar**
+- [x] **7.9 Retrieval quality bar**
   - Do: Iterate (tokenization, chunk size, fusion weights, expansion) until targets are met; log each change and its metric effect.
   - Verify: **recall@10 ≥ 0.70** on the golden set (adjust only with human approval).
   - Test: Eval is a CI check against the stored baseline (no regression > 3 points).

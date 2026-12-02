@@ -80,7 +80,7 @@ export async function searchChunksVector(
     .from(chunks)
     .innerJoin(files, eq(chunks.fileId, files.id))
     .where(and(eq(chunks.repoId, options.repoId), isNotNull(chunks.embedding)))
-    .orderBy(asc(distanceExpr), chunks.id)
+    .orderBy(asc(distanceExpr), asc(files.path), asc(chunks.startLine), chunks.id)
     .limit(limit);
 
   return rows.map((row) => ({

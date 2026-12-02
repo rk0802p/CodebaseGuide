@@ -130,6 +130,13 @@ export function fuseRrf(
     if (aMinRank !== bMinRank) {
       return aMinRank - bMinRank;
     }
+    const pathCmp = a.filePath.localeCompare(b.filePath);
+    if (pathCmp !== 0) {
+      return pathCmp;
+    }
+    if (a.startLine !== b.startLine) {
+      return a.startLine - b.startLine;
+    }
     return a.chunkId.localeCompare(b.chunkId);
   });
 

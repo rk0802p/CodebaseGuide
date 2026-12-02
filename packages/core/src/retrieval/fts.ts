@@ -1,4 +1,4 @@
-import { and, desc, eq, isNull, sql } from 'drizzle-orm';
+import { and, asc, desc, eq, isNull, sql } from 'drizzle-orm';
 import type { DatabaseClient } from '../db/client.js';
 import { chunks, files } from '../db/schema.js';
 
@@ -102,6 +102,82 @@ export async function populateChunkTsvectors(
   return rows.length;
 }
 
+const SEARCH_STOPWORDS = new Set([
+  'a',
+  'an',
+  'and',
+  'are',
+  'as',
+  'at',
+  'be',
+  'by',
+  'can',
+  'could',
+  'do',
+  'does',
+  'for',
+  'from',
+  'how',
+  'in',
+  'is',
+  'it',
+  'of',
+  'on',
+  'or',
+  'should',
+  'that',
+  'the',
+  'this',
+  'to',
+  'was',
+  'were',
+  'what',
+  'when',
+  'where',
+  'which',
+  'who',
+  'why',
+  'with',
+  'would',
+]);
+
+function buildFtsQuery(query: string): { isOrQuery: boolean; value: string } | null {
+  const rawMatches = query.match(/[A-Za-z0-9_]+/g);
+  if (!rawMatches || rawMatches.length === 0) {
+    return null;
+  }
+
+  // Single-identifier query: require all split sub-tokens via plainto_tsquery
+  if (rawMatches.length === 1) {
+    const tokenized = tokenizeForSearch(query);
+    return tokenized.length > 0 ? { isOrQuery: false, value: tokenized } : null;
+  }
+
+  // Multi-word natural-language query: filter stopwords, expand code identifiers, and OR-match
+  const contentTerms = new Set<string>();
+  for (const raw of rawMatches) {
+    const lower = raw.toLowerCase();
+    if (SEARCH_STOPWORDS.has(lower)) {
+      continue;
+    }
+    for (const sub of splitCodeIdentifier(raw)) {
+      if (/^[a-z0-9_]+$/.test(sub) && !SEARCH_STOPWORDS.has(sub)) {
+        contentTerms.add(sub);
+      }
+    }
+  }
+
+  if (contentTerms.size === 0) {
+    const fallback = tokenizeForSearch(query);
+    return fallback.length > 0 ? { isOrQuery: false, value: fallback } : null;
+  }
+
+  return {
+    isOrQuery: true,
+    value: Array.from(contentTerms).join(' | '),
+  };
+}
+
 /**
  * Performs parameterized, SQL-injection-safe full-text search over a repository's chunks.
  */
@@ -109,13 +185,15 @@ export async function searchChunksFts(
   db: DatabaseClient['db'],
   options: FtsSearchOptions,
 ): Promise<FtsSearchHit[]> {
-  const tokenizedQuery = tokenizeForSearch(options.query);
-  if (tokenizedQuery.length === 0) {
+  const built = buildFtsQuery(options.query);
+  if (!built) {
     return [];
   }
 
   const limit = Math.max(1, Math.min(200, options.limit ?? DEFAULT_FTS_LIMIT));
-  const tsQuery = sql`plainto_tsquery('simple', ${tokenizedQuery})`;
+  const tsQuery = built.isOrQuery
+    ? sql`to_tsquery('simple', ${built.value})`
+    : sql`plainto_tsquery('simple', ${built.value})`;
   const rankExpr = sql<number>`ts_rank_cd(${chunks.tsv}, ${tsQuery})::double precision`;
 
   const rows = await db
@@ -133,7 +211,7 @@ export async function searchChunksFts(
     .from(chunks)
     .innerJoin(files, eq(chunks.fileId, files.id))
     .where(and(eq(chunks.repoId, options.repoId), sql`${chunks.tsv} @@ ${tsQuery}`))
-    .orderBy(desc(rankExpr), chunks.id)
+    .orderBy(desc(rankExpr), asc(files.path), asc(chunks.startLine), chunks.id)
     .limit(limit);
 
   return rows;

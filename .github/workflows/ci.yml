@@ -58,6 +58,9 @@ jobs:
       - name: Integration tests (pg-boss)
         run: pnpm exec vitest run tests/pg-boss.test.ts
 
+      - name: Retrieval evaluation (regression + quality bar)
+        run: pnpm eval:retrieval -- --enforce-bar
+
       - name: Build web
         run: pnpm --filter web build
 

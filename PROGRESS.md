@@ -9,7 +9,7 @@
 - Ollama: not installed (optional until Phase 3)
 
 ## Current position
-Phase: 7 — Step: 7.8 — Status: complete
+Phase: 7 — Step: Gate 7 — Status: awaiting gate approval
 
 ## Completed steps
 | Step | Title | Date | Commit | Tests added | Notes |
@@ -88,7 +88,8 @@ Phase: 7 — Step: 7.8 — Status: complete
 | 7.5 | Vector search | 2026-12-03 | `f094ef1` | 1 (`packages/core/src/retrieval/vector-search.test.ts`) | `searchChunksVector` & `searchChunksByTextVector` with pgvector cosine distance, repo isolation, top-k limit, empty-repo safety |
 | 7.6 | Hybrid fusion (RRF) | 2026-12-03 | `e43dd23` | 3 (`packages/core/src/retrieval/hybrid-rrf.test.ts`) | `fuseRrf` & `searchChunksHybrid` with weighted Reciprocal Rank Fusion, chunk deduplication, empty-source handling |
 | 7.7 | Graph expansion | 2026-12-03 | `cabda97` | 1 (`packages/core/src/retrieval/graph-expansion.test.ts`) | `expandHitsWithGraph` adding callers/callees/tests with confidence filter, deduplication, cycle safety, and token budget |
-| 7.8 | Retrieval evaluation harness | 2026-12-03 | pending | 2 (`packages/core/src/retrieval/eval-harness.test.ts`) | `eval/repos/shop-api`, `eval/golden/shop-api.json` (22 questions), `eval/run-retrieval.ts`, `eval/baseline.json`, `pnpm eval:retrieval` |
+| 7.8 | Retrieval evaluation harness | 2026-12-03 | `ecab7e0` | 2 (`packages/core/src/retrieval/eval-harness.test.ts`) | `eval/repos/shop-api`, `eval/golden/shop-api.json` (22 questions), `eval/run-retrieval.ts`, `eval/baseline.json`, `pnpm eval:retrieval` |
+| 7.9 | Retrieval quality bar | 2026-12-03 | pending | CI check (`pnpm eval:retrieval -- --enforce-bar`) | FTS stopword filtering + multi-word OR query + deterministic tie-breaking raised `Recall@5` 0.409→0.909, `Recall@10` 0.773→1.000, `MRR` 0.293→0.549; CI regression gate added |
 
 ## Gate reports
 ### Gate 0 — Preflight (2026-11-30)
@@ -137,8 +138,15 @@ Phase: 7 — Step: 7.8 — Status: complete
 - Real-repo audit (`pallets/itsdangerous`, Step 6.12): 15 file nodes, 169 symbol nodes, 73 import edges (0 unresolved), 241 call edges (94 / 39.0% with confidence >= 0.8), 18 inheritance edges, 34 test edges, 5 modules, 15/15 (100%) sampled high-confidence edges verified.
 - Entrypoint false-positive review on 2 real library repos (`pallets/itsdangerous`, `sindresorhus/p-limit`): 0 false-positive entrypoints detected (`[]` on both).
 
+### Gate 7 — Chunking, Indexing, and Retrieval (2026-12-03)
+- `pnpm check` & `pnpm build` green across `core`, `worker`, and `web`.
+- Repo isolation verified in `vector-search.test.ts` and `fts.test.ts`: cross-repo chunks never leak; empty repo returns `[]`.
+- Embedding cost check verified in `embed-chunks.test.ts` and `persist-chunks.test.ts`: only missing/changed chunks are embedded (`FakeEmbedder` call count = 0 on re-run; mid-way crash resumes without duplicating completed batches; editing one function preserves unchanged chunks' embeddings).
+- Retrieval evaluation reproducible from clean DB (`pnpm eval:retrieval -- --enforce-bar` on `codetour_test`): `shop-api` (22 questions) -> `Recall@5 = 0.909`, `Recall@10 = 1.000`, `MRR = 0.549` (exceeds `Recall@10 >= 0.70` bar, 0.000 regression across repeated runs).
+
 ## Metrics log
 - **Retrieval Baseline (Step 7.8, `shop-api`, 22 questions)**: `Recall@5 = 0.409`, `Recall@10 = 0.773`, `MRR = 0.293` (default `plainto_tsquery` + `FakeEmbedder`, `ftsWeight = 1`, `vectorWeight = 1`)
+- **Retrieval Iteration 1 (Step 7.9, `shop-api`, 22 questions)**: `Recall@5 = 0.909` (+0.500), `Recall@10 = 1.000` (+0.227), `MRR = 0.549` (+0.256) — added `SEARCH_STOPWORDS` filtering, sanitized multi-word `to_tsquery` OR-matching in `searchChunksFts`, and deterministic `(filePath, startLine)` tie-breaking; updated `eval/baseline.json` and wired `pnpm eval:retrieval -- --enforce-bar` into CI.
 
 ## Ideas parked (not in scope yet)
 - Multi-provider capacity-aware pooling + circuit breaker + NVIDIA NIM endpoints (integrated into PLAN.md Steps 3.6–3.8)
