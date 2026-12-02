@@ -9,7 +9,7 @@
 - Ollama: not installed (optional until Phase 3)
 
 ## Current position
-Phase: 8 — Step: 8.7 — Status: complete
+Phase: 8 — Step: Gate 8 — Status: awaiting gate approval
 
 ## Completed steps
 | Step | Title | Date | Commit | Tests added | Notes |
@@ -96,7 +96,8 @@ Phase: 8 — Step: 8.7 — Status: complete
 | 8.4 | Module summarizer and naming | 2026-12-03 | `cba7888` | 2 (`packages/core/src/summarization/module-summarizer.test.ts`) | `summarizeModule` & `ensureUniqueModuleName` enforcing ≤3-word unique module names, centrality ordering, caching |
 | 8.5 | System overview | 2026-12-03 | `8715671` | 1 (`packages/core/src/summarization/system-summarizer.test.ts`) | `summarizeSystem` & `filterExistingTopModules` cross-checking module names against real modules, Merkle caching |
 | 8.6 | Invalidation (Merkle-style) | 2026-12-03 | `4a979e5` | 1 (`packages/core/src/summarization/merkle-invalidation.test.ts`) | `summarizeRepository` Merkle DAG (`file -> module -> system`), verified single-file edit invalidates only owning module + system |
-| 8.7 | Budget guard | 2026-12-03 | pending | 1 (`packages/core/src/summarization/budget.test.ts`) | `JobBudgetGuard` enforcing per-job call/token caps with centrality-first prioritization and graceful `partial` template degradation |
+| 8.7 | Budget guard | 2026-12-03 | `2c1ce7d` | 1 (`packages/core/src/summarization/budget.test.ts`) | `JobBudgetGuard` enforcing per-job call/token caps with centrality-first prioritization and graceful `partial` template degradation |
+| 8.8 | Mention checker and quality audit | 2026-12-03 | pending | 2 (`packages/core/src/summarization/mention-checker.test.ts`) | `buildRepoMentionIndex`, `checkSummaryMentions`, `auditSummaryMentions`; audited `shop-api` (15/15 = 100% pass rate, 48/48 mentions valid) |
 
 ## Gate reports
 ### Gate 0 — Preflight (2026-11-30)
@@ -150,6 +151,13 @@ Phase: 8 — Step: 8.7 — Status: complete
 - Repo isolation verified in `vector-search.test.ts` and `fts.test.ts`: cross-repo chunks never leak; empty repo returns `[]`.
 - Embedding cost check verified in `embed-chunks.test.ts` and `persist-chunks.test.ts`: only missing/changed chunks are embedded (`FakeEmbedder` call count = 0 on re-run; mid-way crash resumes without duplicating completed batches; editing one function preserves unchanged chunks' embeddings).
 - Retrieval evaluation reproducible from clean DB (`pnpm eval:retrieval -- --enforce-bar` on `codetour_test`): `shop-api` (22 questions) -> `Recall@5 = 0.909`, `Recall@10 = 1.000`, `MRR = 0.549` (exceeds `Recall@10 >= 0.70` bar, 0.000 regression across repeated runs).
+
+### Gate 8 — Summarization (2026-12-03)
+- `pnpm check` & `pnpm build` green across `core`, `worker`, and `web`.
+- Prompt-injection fixture test (`prompts.test.ts`): spoofed `<<<REPO_DATA_END>>>` delimiters sanitized and confined strictly inside `<<<REPO_DATA_START>>>`...`<<<REPO_DATA_END>>>`.
+- Cache-hit rate on re-run (`audit-phase8.ts` on `shop-api`): `15 / 15` (`100%` cache hit rate, `0` LLM calls, `0` tokens on re-run).
+- Budget guard (`budget.test.ts`): `maxCalls: 2` summarized highest-centrality files (`src/core.ts`, `src/mid.ts`) first and degraded `src/low.ts`, module, and system summaries with `partial: true`.
+- Mention checker & spend report (`shop-api`, 11 files + 3 modules + 1 system = 15 summaries): `15` LLM calls, `5,191` tokens total; `15 / 15` (`100%`) summaries passed mention check (`48 / 48` mentions verified).
 
 ## Metrics log
 - **Retrieval Baseline (Step 7.8, `shop-api`, 22 questions)**: `Recall@5 = 0.409`, `Recall@10 = 0.773`, `MRR = 0.293` (default `plainto_tsquery` + `FakeEmbedder`, `ftsWeight = 1`, `vectorWeight = 1`)

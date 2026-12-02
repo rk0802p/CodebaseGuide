@@ -543,7 +543,7 @@ Every step has the same fields:
   - Verify/Test: Low budget → partial result with flag; importance ordering respected (high-centrality summarized first).
   - Done when: Tests green.
 
-- [ ] **8.8 Mention checker and quality audit**
+- [x] **8.8 Mention checker and quality audit**
   - Do: Pure-code checker: every identifier/path in a summary's `mentions[]` must exist in the repo; failures are stripped/flagged. Then read 10 real summaries from a real repo manually.
   - Verify: Report % of summaries passing the mention check; human-style review notes.
   - Test: Checker catches a fabricated symbol; passes real ones; case/qualified-name handling.

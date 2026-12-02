@@ -147,6 +147,16 @@ export {
   JobBudgetGuard,
   type JobBudgetSnapshot,
 } from './summarization/budget.js';
+export {
+  auditSummaryMentions,
+  buildRepoMentionIndex,
+  checkSummaryMentions,
+  isMentionInRepo,
+  type MentionAuditReport,
+  type MentionCheckResult,
+  type RepoMentionCorpus,
+  type RepoMentionIndex,
+} from './summarization/mention-checker.js';
 export { type AppConfig, type AppLimits, loadConfig } from './config.js';
 export {
   type AppDatabase,
