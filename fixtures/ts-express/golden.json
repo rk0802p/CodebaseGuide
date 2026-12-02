@@ -1,0 +1,87 @@
+{
+  "fixture": "ts-express",
+  "entrypoints": ["src/app.ts"],
+  "files": {
+    "src/routes/health.ts": {
+      "language": "ts",
+      "symbols": [
+        {
+          "name": "healthHandler",
+          "qualifiedName": "healthHandler",
+          "kind": "function",
+          "signature": "export function healthHandler(): { ok: boolean } {",
+          "startLine": 1,
+          "endLine": 3,
+          "exported": true
+        }
+      ],
+      "imports": [],
+      "calls": []
+    },
+    "src/app.ts": {
+      "language": "ts",
+      "symbols": [
+        {
+          "name": "createApp",
+          "qualifiedName": "createApp",
+          "kind": "function",
+          "signature": "export function createApp() {",
+          "startLine": 4,
+          "endLine": 8,
+          "exported": true
+        },
+        {
+          "name": "startServer",
+          "qualifiedName": "startServer",
+          "kind": "function",
+          "signature": "export function startServer(port: number) {",
+          "startLine": 10,
+          "endLine": 13,
+          "exported": true
+        }
+      ],
+      "imports": [
+        {
+          "specifier": "express",
+          "importedNames": ["express"],
+          "typeOnly": false,
+          "kind": "esm",
+          "line": 1
+        },
+        {
+          "specifier": "./routes/health.js",
+          "importedNames": ["healthHandler"],
+          "typeOnly": false,
+          "kind": "esm",
+          "line": 2
+        }
+      ],
+      "calls": [
+        {
+          "callee": "express",
+          "enclosingQualifiedName": "createApp",
+          "line": 5,
+          "callKind": "call"
+        },
+        {
+          "callee": "app.get",
+          "enclosingQualifiedName": "createApp",
+          "line": 6,
+          "callKind": "member"
+        },
+        {
+          "callee": "createApp",
+          "enclosingQualifiedName": "startServer",
+          "line": 11,
+          "callKind": "call"
+        },
+        {
+          "callee": "app.listen",
+          "enclosingQualifiedName": "startServer",
+          "line": 12,
+          "callKind": "member"
+        }
+      ]
+    }
+  }
+}

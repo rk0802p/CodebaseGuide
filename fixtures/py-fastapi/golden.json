@@ -1,0 +1,53 @@
+{
+  "fixture": "py-fastapi",
+  "entrypoints": ["app/main.py"],
+  "files": {
+    "app/main.py": {
+      "language": "python",
+      "symbols": [
+        {
+          "name": "app",
+          "qualifiedName": "app",
+          "kind": "const",
+          "signature": "app = FastAPI()",
+          "startLine": 3,
+          "endLine": 3,
+          "exported": true
+        },
+        {
+          "name": "list_items",
+          "qualifiedName": "list_items",
+          "kind": "function",
+          "signature": "async def list_items():",
+          "startLine": 7,
+          "endLine": 9,
+          "exported": true,
+          "docHint": "List available items."
+        }
+      ],
+      "imports": [
+        {
+          "specifier": "fastapi",
+          "importedNames": ["FastAPI"],
+          "typeOnly": false,
+          "kind": "python",
+          "relativeLevel": 0,
+          "line": 1
+        }
+      ],
+      "calls": [
+        {
+          "callee": "FastAPI",
+          "line": 3,
+          "callKind": "call"
+        },
+        {
+          "callee": "app.get",
+          "enclosingQualifiedName": "list_items",
+          "line": 6,
+          "callKind": "decorator"
+        }
+      ]
+    }
+  }
+}

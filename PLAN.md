@@ -325,7 +325,7 @@ Every step has the same fields:
   - Test: Unsupported language returns a typed skip; syntax-error file yields a flagged partial result; grammar loads once (cached).
   - Done when: Tests green.
 
-- [ ] **5.3 Fixture corpus with golden outputs**
+- [x] **5.3 Fixture corpus with golden outputs**
   - Do: Hand-write tiny fixture projects in `fixtures/`: `ts-basic`, `ts-express`, `next-app`, `py-basic`, `py-fastapi`. Hand-author the **expected** symbols/imports/calls/entrypoints as golden JSON *before* writing extractors.
   - Verify: A reviewer (you) re-reads the goldens against the source for correctness.
   - Test: A fixture sanity test ensures every golden file path exists.

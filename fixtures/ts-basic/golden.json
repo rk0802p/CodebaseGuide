@@ -1,0 +1,179 @@
+{
+  "fixture": "ts-basic",
+  "entrypoints": ["src/index.ts"],
+  "files": {
+    "src/types.ts": {
+      "language": "ts",
+      "symbols": [
+        {
+          "name": "Role",
+          "qualifiedName": "Role",
+          "kind": "enum",
+          "signature": "export enum Role {",
+          "startLine": 1,
+          "endLine": 4,
+          "exported": true
+        },
+        {
+          "name": "UserId",
+          "qualifiedName": "UserId",
+          "kind": "type",
+          "signature": "export type UserId = string;",
+          "startLine": 6,
+          "endLine": 6,
+          "exported": true
+        },
+        {
+          "name": "User",
+          "qualifiedName": "User",
+          "kind": "interface",
+          "signature": "export interface User {",
+          "startLine": 8,
+          "endLine": 12,
+          "exported": true
+        },
+        {
+          "name": "DEFAULT_ROLE",
+          "qualifiedName": "DEFAULT_ROLE",
+          "kind": "const",
+          "signature": "export const DEFAULT_ROLE = Role.Member;",
+          "startLine": 14,
+          "endLine": 14,
+          "exported": true
+        }
+      ],
+      "imports": [],
+      "calls": []
+    },
+    "src/user-service.ts": {
+      "language": "ts",
+      "symbols": [
+        {
+          "name": "formatUser",
+          "qualifiedName": "formatUser",
+          "kind": "function",
+          "signature": "export const formatUser = (user: User): string => {",
+          "startLine": 3,
+          "endLine": 5,
+          "exported": true
+        },
+        {
+          "name": "UserService",
+          "qualifiedName": "UserService",
+          "kind": "class",
+          "signature": "export class UserService {",
+          "startLine": 7,
+          "endLine": 19,
+          "exported": true
+        },
+        {
+          "name": "addUser",
+          "qualifiedName": "UserService.addUser",
+          "kind": "method",
+          "signature": "addUser(id: UserId, name: string): User {",
+          "startLine": 10,
+          "endLine": 14,
+          "exported": false,
+          "parentQualifiedName": "UserService"
+        },
+        {
+          "name": "getUser",
+          "qualifiedName": "UserService.getUser",
+          "kind": "method",
+          "signature": "getUser(id: UserId): User | undefined {",
+          "startLine": 16,
+          "endLine": 18,
+          "exported": false,
+          "parentQualifiedName": "UserService"
+        }
+      ],
+      "imports": [
+        {
+          "specifier": "./types.js",
+          "importedNames": ["DEFAULT_ROLE", "User", "UserId"],
+          "typeOnly": false,
+          "kind": "esm",
+          "line": 1
+        }
+      ],
+      "calls": [
+        {
+          "callee": "Map",
+          "enclosingQualifiedName": "UserService",
+          "line": 8,
+          "callKind": "new"
+        },
+        {
+          "callee": "this.users.set",
+          "enclosingQualifiedName": "UserService.addUser",
+          "line": 12,
+          "callKind": "member"
+        },
+        {
+          "callee": "this.users.get",
+          "enclosingQualifiedName": "UserService.getUser",
+          "line": 17,
+          "callKind": "member"
+        }
+      ]
+    },
+    "src/index.ts": {
+      "language": "ts",
+      "symbols": [
+        {
+          "name": "bootstrap",
+          "qualifiedName": "bootstrap",
+          "kind": "function",
+          "signature": "export function bootstrap(): string {",
+          "startLine": 5,
+          "endLine": 9,
+          "exported": true
+        }
+      ],
+      "imports": [
+        {
+          "specifier": "./types.js",
+          "importedNames": [],
+          "typeOnly": false,
+          "kind": "reexport",
+          "isStar": true,
+          "line": 1
+        },
+        {
+          "specifier": "./user-service.js",
+          "importedNames": ["UserService"],
+          "typeOnly": false,
+          "kind": "reexport",
+          "line": 2
+        },
+        {
+          "specifier": "./user-service.js",
+          "importedNames": ["UserService", "formatUser"],
+          "typeOnly": false,
+          "kind": "esm",
+          "line": 3
+        }
+      ],
+      "calls": [
+        {
+          "callee": "UserService",
+          "enclosingQualifiedName": "bootstrap",
+          "line": 6,
+          "callKind": "new"
+        },
+        {
+          "callee": "svc.addUser",
+          "enclosingQualifiedName": "bootstrap",
+          "line": 7,
+          "callKind": "member"
+        },
+        {
+          "callee": "formatUser",
+          "enclosingQualifiedName": "bootstrap",
+          "line": 8,
+          "callKind": "call"
+        }
+      ]
+    }
+  }
+}

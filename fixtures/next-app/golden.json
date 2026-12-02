@@ -1,0 +1,62 @@
+{
+  "fixture": "next-app",
+  "entrypoints": ["src/app/page.tsx"],
+  "files": {
+    "src/components/UserBadge.tsx": {
+      "language": "tsx",
+      "symbols": [
+        {
+          "name": "BadgeProps",
+          "qualifiedName": "BadgeProps",
+          "kind": "interface",
+          "signature": "export interface BadgeProps {",
+          "startLine": 1,
+          "endLine": 3,
+          "exported": true
+        },
+        {
+          "name": "UserBadge",
+          "qualifiedName": "UserBadge",
+          "kind": "function",
+          "signature": "export function UserBadge({ name }: BadgeProps) {",
+          "startLine": 5,
+          "endLine": 7,
+          "exported": true
+        }
+      ],
+      "imports": [],
+      "calls": []
+    },
+    "src/app/page.tsx": {
+      "language": "tsx",
+      "symbols": [
+        {
+          "name": "HomePage",
+          "qualifiedName": "HomePage",
+          "kind": "function",
+          "signature": "export default function HomePage() {",
+          "startLine": 3,
+          "endLine": 9,
+          "exported": true
+        }
+      ],
+      "imports": [
+        {
+          "specifier": "../components/UserBadge.js",
+          "importedNames": ["UserBadge"],
+          "typeOnly": false,
+          "kind": "esm",
+          "line": 1
+        }
+      ],
+      "calls": [
+        {
+          "callee": "UserBadge",
+          "enclosingQualifiedName": "HomePage",
+          "line": 6,
+          "callKind": "jsx"
+        }
+      ]
+    }
+  }
+}

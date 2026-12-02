@@ -9,7 +9,7 @@
 - Ollama: not installed (optional until Phase 3)
 
 ## Current position
-Phase: 5 — Step: 5.2 — Status: completed
+Phase: 5 — Step: 5.3 — Status: completed
 
 ## Completed steps
 | Step | Title | Date | Commit | Tests added | Notes |
@@ -58,7 +58,8 @@ Phase: 5 — Step: 5.2 — Status: completed
 | 4.8 | Limits and error taxonomy | 2026-12-03 | `8081fce` | 4 (`packages/core/src/ingestion/limits.test.ts`) | `maxFileCount`, `maxTotalBytes` (`REPO_TOO_LARGE`), and `subpath` confinement |
 | 4.9 | Ingest CLI and E2E | 2026-12-03 | `141b56c` | 2 (`packages/core/src/ingestion/ingest-repo.test.ts`) | `ingestRepository`, `scripts/ingest.ts` (`pnpm ingest`), E2E fixture + manual `octocat/Hello-World` run (`7fd1a60`) |
 | 5.1 | Spike: choose the tree-sitter binding | 2026-12-03 | `f63e9bc` | n/a | Compared `web-tree-sitter@0.22.6` + `tree-sitter-wasms@0.1.13` (150 ms / 500 files, 0 build scripts) vs native `tree-sitter` (101 ms, `ERESOLVE`/4 `node-gyp-build` scripts); recorded `D-005` |
-| 5.2 | Parser infrastructure | 2026-12-03 | pending | 3 (`packages/core/src/parsing/infrastructure.test.ts`) | `LanguageRegistry`, `loadGrammar` WASM cache, `withParsedTree` + `parseFile` tolerant partial-tree handling |
+| 5.2 | Parser infrastructure | 2026-12-03 | `2290ee1` | 3 (`packages/core/src/parsing/infrastructure.test.ts`) | `LanguageRegistry`, `loadGrammar` WASM cache, `withParsedTree` + `parseFile` tolerant partial-tree handling |
+| 5.3 | Fixture corpus with golden outputs | 2026-12-03 | pending | 1 (`packages/core/src/parsing/fixtures.test.ts`) | Hand-authored `fixtures/{ts-basic,ts-express,next-app,py-basic,py-fastapi}` + `golden.json` cross-checked against source |
 
 ## Gate reports
 ### Gate 0 — Preflight (2026-11-30)

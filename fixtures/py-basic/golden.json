@@ -1,0 +1,152 @@
+{
+  "fixture": "py-basic",
+  "entrypoints": ["pkg/runner.py"],
+  "files": {
+    "pkg/__init__.py": {
+      "language": "python",
+      "symbols": [
+        {
+          "name": "__all__",
+          "qualifiedName": "__all__",
+          "kind": "const",
+          "signature": "__all__ = [\"Task\"]",
+          "startLine": 3,
+          "endLine": 3,
+          "exported": true
+        }
+      ],
+      "imports": [
+        {
+          "specifier": ".models",
+          "importedNames": ["Task"],
+          "typeOnly": false,
+          "kind": "python",
+          "relativeLevel": 1,
+          "line": 1
+        }
+      ],
+      "calls": []
+    },
+    "pkg/models.py": {
+      "language": "python",
+      "symbols": [
+        {
+          "name": "TASK_PREFIX",
+          "qualifiedName": "TASK_PREFIX",
+          "kind": "const",
+          "signature": "TASK_PREFIX = \"T-\"",
+          "startLine": 3,
+          "endLine": 3,
+          "exported": true
+        },
+        {
+          "name": "Task",
+          "qualifiedName": "Task",
+          "kind": "class",
+          "signature": "class Task:",
+          "startLine": 7,
+          "endLine": 15,
+          "exported": true,
+          "docHint": "Represents a unit of onboarding work."
+        },
+        {
+          "name": "label",
+          "qualifiedName": "Task.label",
+          "kind": "method",
+          "signature": "def label(self) -> str:",
+          "startLine": 13,
+          "endLine": 15,
+          "exported": true,
+          "parentQualifiedName": "Task",
+          "docHint": "Return formatted task label."
+        }
+      ],
+      "imports": [
+        {
+          "specifier": "dataclasses",
+          "importedNames": ["dataclass"],
+          "typeOnly": false,
+          "kind": "python",
+          "relativeLevel": 0,
+          "line": 1
+        }
+      ],
+      "calls": [
+        {
+          "callee": "dataclass",
+          "enclosingQualifiedName": "Task",
+          "line": 6,
+          "callKind": "decorator"
+        }
+      ]
+    },
+    "pkg/runner.py": {
+      "language": "python",
+      "symbols": [
+        {
+          "name": "_format",
+          "qualifiedName": "_format",
+          "kind": "function",
+          "signature": "def _format(text: str) -> str:",
+          "startLine": 5,
+          "endLine": 6,
+          "exported": false
+        },
+        {
+          "name": "run_task",
+          "qualifiedName": "run_task",
+          "kind": "function",
+          "signature": "async def run_task(task: Task) -> str:",
+          "startLine": 9,
+          "endLine": 12,
+          "exported": true,
+          "docHint": "Execute a task and return its formatted label."
+        }
+      ],
+      "imports": [
+        {
+          "specifier": "os",
+          "importedNames": ["os"],
+          "typeOnly": false,
+          "kind": "python",
+          "relativeLevel": 0,
+          "line": 1
+        },
+        {
+          "specifier": ".models",
+          "importedNames": ["Task"],
+          "typeOnly": false,
+          "kind": "python",
+          "relativeLevel": 1,
+          "line": 2
+        }
+      ],
+      "calls": [
+        {
+          "callee": "text.strip",
+          "enclosingQualifiedName": "_format",
+          "line": 6,
+          "callKind": "member"
+        },
+        {
+          "callee": "os.getenv",
+          "enclosingQualifiedName": "run_task",
+          "line": 11,
+          "callKind": "member"
+        },
+        {
+          "callee": "_format",
+          "enclosingQualifiedName": "run_task",
+          "line": 12,
+          "callKind": "call"
+        },
+        {
+          "callee": "task.label",
+          "enclosingQualifiedName": "run_task",
+          "line": 12,
+          "callKind": "member"
+        }
+      ]
+    }
+  }
+}
