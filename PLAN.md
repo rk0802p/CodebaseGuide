@@ -301,7 +301,7 @@ Every step has the same fields:
   - Test: Each limit triggers the right error; `subpath` restricts the walk and rejects traversal.
   - Done when: Tests green.
 
-- [ ] **4.9 Ingest CLI and E2E**
+- [x] **4.9 Ingest CLI and E2E**
   - Do: `pnpm ingest <url>` runs steps 4.1–4.8 and prints a summary (files kept/skipped by reason, languages, package roots, SHA).
   - Verify: Run on the fixture (automated) and one small public repo (manual); inspect DB.
   - Test: E2E on a local fixture repo through the CLI entry.

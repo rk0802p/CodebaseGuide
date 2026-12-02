@@ -31,6 +31,7 @@ export {
   type UpdateRepoPinInput,
   UpdateRepoPinInputSchema,
   updateRepoPin,
+  updateRepoStatus,
   upsertFiles,
   upsertLlmCache,
 } from './db/repositories.js';
@@ -67,6 +68,12 @@ export {
   type WalkReport,
   walkRepoFiles,
 } from './ingestion/file-walker.js';
+export {
+  formatIngestSummary,
+  type IngestRepositoryOptions,
+  type IngestSummary,
+  ingestRepository,
+} from './ingestion/ingest-repo.js';
 export {
   type CloneRefInfo,
   GitRefResolutionError,

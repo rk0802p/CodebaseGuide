@@ -9,7 +9,7 @@
 - Ollama: not installed (optional until Phase 3)
 
 ## Current position
-Phase: 4 — Step: 4.9 — Status: in progress
+Phase: 4 — Step: Gate 4 — Status: awaiting gate approval
 
 ## Completed steps
 | Step | Title | Date | Commit | Tests added | Notes |
@@ -55,7 +55,8 @@ Phase: 4 — Step: 4.9 — Status: in progress
 | 4.5 | Language detection | 2026-12-03 | `7f744b5` | 4 (`packages/core/src/ingestion/language-detect.test.ts`) | `detectLanguage` (extension + shebang) and `isTestFile` conventions |
 | 4.6 | Monorepo and workspace detection | 2026-12-03 | `bf6b6f2` | 3 (`packages/core/src/ingestion/workspace-detect.test.ts`) | `detectWorkspaces` for pnpm/npm/yarn/Turbo/Nx/Python + single-root fallback |
 | 4.7 | Persist files idempotently | 2026-12-03 | `8077685` | 2 (`packages/core/src/ingestion/persist-files.test.ts`) | `persistIngestedFiles`, `deleteFilesByPaths`, SHA-256 disk content store |
-| 4.8 | Limits and error taxonomy | 2026-12-03 | pending | 4 (`packages/core/src/ingestion/limits.test.ts`) | `maxFileCount`, `maxTotalBytes` (`REPO_TOO_LARGE`), and `subpath` confinement |
+| 4.8 | Limits and error taxonomy | 2026-12-03 | `8081fce` | 4 (`packages/core/src/ingestion/limits.test.ts`) | `maxFileCount`, `maxTotalBytes` (`REPO_TOO_LARGE`), and `subpath` confinement |
+| 4.9 | Ingest CLI and E2E | 2026-12-03 | pending | 2 (`packages/core/src/ingestion/ingest-repo.test.ts`) | `ingestRepository`, `scripts/ingest.ts` (`pnpm ingest`), E2E fixture + manual `octocat/Hello-World` run (`7fd1a60`) |
 
 ## Gate reports
 ### Gate 0 — Preflight (2026-11-30)
@@ -80,6 +81,12 @@ Phase: 4 — Step: 4.9 — Status: in progress
 - 2,000-call bulk pool simulation with injected 429s verified: `nvidia <= 800`, `groq <= 700`, `ollama` handled overflow; zero limits exceeded.
 - `pnpm llm:check` verified with zero API keys (reports `not configured`, leaks zero secrets).
 - Manual Ollama embedding check (`3.11`) and live-key `pnpm llm:check` (`3.13`) pending user adding keys / installing Ollama.
+
+### Gate 4 — Ingestion (2026-12-03)
+- `pnpm check` green: typecheck (`core`, `worker`, `web`), Biome lint (97 files, 0 issues), 141 tests passed (`core`: 139 across 33 files, `worker`: 1, `web`: 1).
+- `pnpm build` verified cleanly across workspace.
+- Security audit: 36 URL-fuzz rejection cases (`repo-url.test.ts`), `shell: false` argument-array `git clone` with `core.hooksPath=/dev/null` (hook marker test), `lstat`/`realpath` symlink confinement + `subpath` traversal rejection, `.clones/` empty after both success and failure, and `maxFileCount`/`maxTotalBytes`/`maxRepoSizeBytes` limits enforced.
+- Manual public-repo ingest verified: `pnpm ingest https://github.com/octocat/Hello-World` (`master @ 7fd1a60`, 1 file kept, `.clones/` cleaned up).
 
 ## Metrics log
 (none yet)

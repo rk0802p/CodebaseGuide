@@ -157,6 +157,38 @@ export async function updateRepoPin(db: AppDatabase, repoId: string, input: Upda
 }
 
 /**
+ * Updates a repository's lifecycle `status` and optional `errorCode`.
+ *
+ * @param db - Drizzle database handle.
+ * @param repoId - Target repository UUID.
+ * @param status - New status string.
+ * @param errorCode - Optional error code when status indicates failure.
+ * @returns The updated repo row.
+ */
+export async function updateRepoStatus(
+  db: AppDatabase,
+  repoId: string,
+  status: string,
+  errorCode?: string | null,
+) {
+  const id = z.string().uuid().parse(repoId);
+  const validStatus = z.string().min(1).parse(status);
+  const [row] = await db
+    .update(repos)
+    .set({
+      status: validStatus,
+      errorCode: errorCode ?? null,
+      updatedAt: new Date(),
+    })
+    .where(eq(repos.id, id))
+    .returning();
+  if (!row) {
+    throw new Error(`Repo not found for status update: ${id}`);
+  }
+  return row;
+}
+
+/**
  * Upserts file rows for a repository in bounded batches.
  *
  * @param db - Drizzle database handle.
