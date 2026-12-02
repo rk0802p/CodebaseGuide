@@ -376,7 +376,7 @@ Every step has the same fields:
   - Test: Invariants over all fixtures — every symbol range lies within its file's line count; no overlapping siblings of same kind with same name; parent ranges contain child ranges.
   - Done when: Invariant tests green.
 
-- [ ] **5.12 Parser audit on a real repo**
+- [x] **5.12 Parser audit on a real repo**
   - Do: Run on one small real public TS repo and one Python repo. Report: files parsed, failures, symbols per file distribution. Manually spot-check **20 random symbols** (open the file, confirm name/lines).
   - Verify: Spot-check table in `PROGRESS.md`; ≥ 95% of sampled symbols correct, parse failure rate < 2%.
   - Test: n/a (audit).

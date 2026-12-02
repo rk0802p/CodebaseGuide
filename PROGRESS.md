@@ -9,7 +9,7 @@
 - Ollama: not installed (optional until Phase 3)
 
 ## Current position
-Phase: 5 — Step: 5.11 — Status: completed
+Phase: 5 — Step: Gate 5 — Status: awaiting gate approval
 
 ## Completed steps
 | Step | Title | Date | Commit | Tests added | Notes |
@@ -67,7 +67,8 @@ Phase: 5 — Step: 5.11 — Status: completed
 | 5.8 | Python imports | 2026-12-03 | `ade8c10` | 2 (`packages/core/src/parsing/py-imports.test.ts`) | `extractPyImports`: `import`, `from ... import`, relative levels, star unresolved, conditional flags; goldens exact |
 | 5.9 | Python call sites | 2026-12-03 | `ade8c10` | 2 (`packages/core/src/parsing/py-calls.test.ts`) | `extractPyCalls`: calls, attributes, decorators, comprehensions & lambdas; goldens exact |
 | 5.10 | Parse orchestrator | 2026-12-03 | `9856f7f` | 2 (`packages/core/src/parsing/orchestrator.test.ts`) | `parseFilesBatch`: bounded concurrency, per-file timeout, isolated failure capture, path-sorted determinism |
-| 5.11 | Persist symbols; invariants | 2026-12-03 | pending | 2 (`packages/core/src/parsing/persist-symbols.test.ts`) | Migration `0005` (`parse_status`, `parse_error`, `parsed_content_hash`), `persistParsedRepoFiles` hash-skip idempotency, `checkSymbolInvariants` |
+| 5.11 | Persist symbols; invariants | 2026-12-03 | `6cd30bf` | 2 (`packages/core/src/parsing/persist-symbols.test.ts`) | Migration `0005` (`parse_status`, `parse_error`, `parsed_content_hash`), `persistParsedRepoFiles` hash-skip idempotency, `checkSymbolInvariants` |
+| 5.12 | Parser audit on a real repo | 2026-12-03 | pending | n/a (audit) | Audited `sindresorhus/p-limit` (6 files, 47 symbols, 0% failed) and `pallets/itsdangerous` (15 files, 169 symbols, 0% failed); 20/20 (100%) sampled symbols accurate |
 
 ## Gate reports
 ### Gate 0 — Preflight (2026-11-30)
@@ -98,6 +99,16 @@ Phase: 5 — Step: 5.11 — Status: completed
 - `pnpm build` verified cleanly across workspace.
 - Security audit: 36 URL-fuzz rejection cases (`repo-url.test.ts`), `shell: false` argument-array `git clone` with `core.hooksPath=/dev/null` (hook marker test), `lstat`/`realpath` symlink confinement + `subpath` traversal rejection, `.clones/` empty after both success and failure, and `maxFileCount`/`maxTotalBytes`/`maxRepoSizeBytes` limits enforced.
 - Manual public-repo ingest verified: `pnpm ingest https://github.com/octocat/Hello-World` (`master @ 7fd1a60`, 1 file kept, `.clones/` cleaned up).
+
+### Gate 5 — Parsing (tree-sitter) (2026-12-03)
+- `pnpm check` green: typecheck (`core`, `worker`, `web`), Biome lint (131 files, 0 issues), 161 tests passed (`core`: 159 across 43 files, `worker`: 1, `web`: 1).
+- `pnpm build` verified cleanly across workspace.
+- Decision `D-005`: chose `web-tree-sitter@0.22.6` + `tree-sitter-wasms@0.1.13` (zero native C++ builds, WASM isolation, 150 ms / 500 files).
+- Real-repo audit (Step 5.12):
+  - `sindresorhus/p-limit`: 6 parseable files (5 ok, 1 partial, 0 failed — 0.00% failure rate), 47 symbols (min 0 / median 9 / max 13).
+  - `pallets/itsdangerous`: 15 parseable files (15 ok, 0 failed — 0.00% failure rate), 169 symbols (min 0 / median 12 / max 24).
+  - Spot-check (20/20 = 100% accurate): `benchmark.js:25` `simulateApiCall`, `benchmark.js:135` `ioIntensiveTask`, `benchmark.js:206` `adaptiveTask`, `index.d.ts:135` `limitFunction`, `index.js:32` `pLimit.run`, `index.js:94` `pLimit.set`, `index.js:144` `validateConcurrency`, `scripts/benchmarker.js:54` `Benchmarker.run`, `scripts/benchmarker.js:122` `BenchmarkSuite.scenarios`, `scripts/benchmarker.js:214` `cpuWork`, `docs/conf.py:6` `project`, `docs/conf.py:51` `html_static_path`, `src/itsdangerous/encoding.py:53` `bytes_to_int`, `src/itsdangerous/serializer.py:33` `is_text_serializer`, `src/itsdangerous/serializer.py:345` `Serializer.load`, `src/itsdangerous/signer.py:176` `Signer.secret_key`, `src/itsdangerous/timed.py:177` `TimedSerializer.iter_unsigners`, `tests/test_itsdangerous/test_serializer.py:37` `TestSerializer.serializer_factory`, `tests/test_itsdangerous/test_serializer.py:155` `TestSerializer.test_fallback_signers`, `tests/test_itsdangerous/test_signer.py:80` `TestSigner.test_digest_method`.
+- Gate 5 audit: goldens intact, per-file timeout + bounded concurrency + failure isolation verified (`orchestrator.test.ts`), zero network dependencies in extractors/tests, idempotent hash-skip & range/sibling/parent invariants verified (`persist-symbols.test.ts`).
 
 ## Metrics log
 (none yet)
