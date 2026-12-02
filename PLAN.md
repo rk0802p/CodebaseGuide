@@ -438,7 +438,7 @@ Every step has the same fields:
   - Verify/Test: Determinism (two runs identical); on a fixture with two clear subsystems, they separate; clusters within size bounds; every file in exactly one module.
   - Done when: Tests green.
 
-- [ ] **6.11 Git analytics**
+- [x] **6.11 Git analytics**
   - Do: From the clone (before cleanup) compute per-file churn, distinct authors, last-changed date, co-change pairs. Note: shallow clone lacks history — define a bounded deeper fetch (e.g. last N commits, configurable) and handle failure gracefully (analytics marked unavailable).
   - Verify/Test: Fixture repo built with a scripted commit history; churn counts exact; co-change detects a known pair; shallow-only repo returns "unavailable" without error.
   - Done when: Tests green.

@@ -9,7 +9,7 @@
 - Ollama: not installed (optional until Phase 3)
 
 ## Current position
-Phase: 6 — Step: 6.10 — Status: completed
+Phase: 6 — Step: 6.11 — Status: completed
 
 ## Completed steps
 | Step | Title | Date | Commit | Tests added | Notes |
@@ -78,7 +78,8 @@ Phase: 6 — Step: 6.10 — Status: completed
 | 6.7 | Entrypoint detection | 2026-12-03 | `cbd4cf6` | 2 (`packages/core/src/graph/entrypoints.test.ts`) | `detectEntrypoints`: Next.js app/pages, Express/Fastify/Koa, FastAPI/Flask, `package.json` `bin`/`main`, Python `__main__`, CLI parsers + `routes_to` edges; goldens match, 0 false positives in `ts-basic` |
 | 6.8 | Graph query API | 2026-12-03 | `921b69a` | 3 (`packages/core/src/graph/query.test.ts`) | `RepoGraph`: bounded, cycle-safe `neighbors`, `subgraph`, `trace` (with `fanOutCap` & `minConfidence`), `shortestPath` |
 | 6.9 | Importance (centrality) | 2026-12-03 | `b231c29` | 2 (`packages/core/src/graph/centrality.test.ts`) | Migration `0006` (`files.centrality`), deterministic PageRank excluding test/generated files + `persistFileCentrality` |
-| 6.10 | Module clustering | 2026-12-03 | pending | 3 (`packages/core/src/graph/clustering.test.ts`) | `clusterFilesIntoModules` (deterministic Louvain + directory affinity + size bounds) & `persistModules` |
+| 6.10 | Module clustering | 2026-12-03 | `ec318d0` | 3 (`packages/core/src/graph/clustering.test.ts`) | `clusterFilesIntoModules` (deterministic Louvain + directory affinity + size bounds) & `persistModules` |
+| 6.11 | Git analytics | 2026-12-03 | pending | 2 (`packages/core/src/graph/git-analytics.test.ts`) | `computeGitAnalytics` & `persistGitStats`: churn, distinct authors, last-changed date, co-change pairs, bounded `--deepen` + graceful `unavailable` |
 
 ## Gate reports
 ### Gate 0 — Preflight (2026-11-30)
