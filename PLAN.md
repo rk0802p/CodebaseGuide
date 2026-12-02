@@ -253,7 +253,7 @@ Every step has the same fields:
 
 ## Phase 4 — Ingestion
 
-- [ ] **4.1 Repo URL parsing and validation**
+- [x] **4.1 Repo URL parsing and validation**
   - Do: Accept `https://github.com/{owner}/{repo}` (optionally `.git`, trailing slash, `/tree/branch`). Normalize to `{owner, repo, ref?}`. Reject other hosts, `file://`, `ssh://`, IPs, credentials in URL, odd characters.
   - Verify: Table of accepted/rejected examples.
   - Test: ≥ 25 cases including unicode lookalikes, `@` tricks (`https://github.com@evil.com/...`), ports, uppercase hosts, path traversal.

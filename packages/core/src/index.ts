@@ -56,6 +56,12 @@ export {
 } from './domain/schemas.js';
 export { AppError, ConfigError } from './errors.js';
 export {
+  InvalidRepoUrlError,
+  MAX_REPO_URL_LENGTH,
+  type ParsedRepoUrl,
+  parseRepoUrl,
+} from './ingestion/repo-url.js';
+export {
   CachedLlmClient,
   type CachedLlmClientOptions,
   computeLlmCacheKey,
