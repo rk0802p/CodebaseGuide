@@ -9,7 +9,7 @@
 - Ollama: not installed (optional until Phase 3)
 
 ## Current position
-Phase: 6 — Step: 6.5 — Status: completed
+Phase: 6 — Step: 6.6 — Status: completed
 
 ## Completed steps
 | Step | Title | Date | Commit | Tests added | Notes |
@@ -73,7 +73,8 @@ Phase: 6 — Step: 6.5 — Status: completed
 | 6.2 | Import edges | 2026-12-03 | `97666f8` | 2 (`packages/core/src/graph/import-edges.test.ts`) | `buildImportEdges`: deterministic `file -> file` & `file -> external` edges, `typeOnly` meta flags, cycle-safe linear pass, 5 fixture goldens |
 | 6.3 | Call resolution heuristics | 2026-12-03 | `fca6219` | 3 (`packages/core/src/graph/call-resolver.test.ts`) | `resolveCalls`: priority order (`same_scope` 1.0 > `imported_symbol` 0.9+ > `member_instance` 0.75 > `name_fallback` <= 0.4), capped ambiguous candidates, `py-basic` golden |
 | 6.4 | Call edges persisted | 2026-12-03 | `853caaf` | 2 (`packages/core/src/graph/persist-edges.test.ts`) | `persistRepoEdgesByKind` & `persistCallEdges`: transactional idempotent replacement on `edges`, verified against `ts-basic` and `py-basic` |
-| 6.5 | Inheritance edges | 2026-12-03 | pending | 2 (`packages/core/src/graph/inheritance-edges.test.ts`) | `extractInheritanceFromAst` & `buildInheritanceEdges`: TS `extends`/`implements` & Python multiple inheritance, unresolved/external base recording |
+| 6.5 | Inheritance edges | 2026-12-03 | `dc20a80` | 2 (`packages/core/src/graph/inheritance-edges.test.ts`) | `extractInheritanceFromAst` & `buildInheritanceEdges`: TS `extends`/`implements` & Python multiple inheritance, unresolved/external base recording |
+| 6.6 | Test-to-code links | 2026-12-03 | pending | 2 (`packages/core/src/graph/test-links.test.ts`) | `buildTestLinks`: `tests` edges from test files to imported files/symbols + low-confidence naming-heuristic fallback |
 
 ## Gate reports
 ### Gate 0 — Preflight (2026-11-30)

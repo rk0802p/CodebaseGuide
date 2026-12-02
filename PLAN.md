@@ -413,7 +413,7 @@ Every step has the same fields:
   - Verify/Test: Golden edges; unresolved bases recorded; multiple inheritance handled.
   - Done when: Tests green.
 
-- [ ] **6.6 Test-to-code links**
+- [x] **6.6 Test-to-code links**
   - Do: Link test files to the files/symbols they import (`tests` edges); naming heuristics as a low-confidence fallback.
   - Verify/Test: Fixture tests link to the right targets; test files excluded from "importance" later.
   - Done when: Tests green.
