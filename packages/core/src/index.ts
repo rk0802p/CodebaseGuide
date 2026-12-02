@@ -8,6 +8,7 @@ export {
 } from './db/client.js';
 export {
   createRepo,
+  deleteFilesByPaths,
   getFilesByRepo,
   getLlmCache,
   getRepoById,
@@ -82,6 +83,13 @@ export {
   detectLanguage,
   isTestFile,
 } from './ingestion/language-detect.js';
+export {
+  ContentStoreError,
+  type PersistFilesSummary,
+  persistIngestedFiles,
+  readFromContentStore,
+  writeToContentStore,
+} from './ingestion/persist-files.js';
 export {
   InvalidRepoUrlError,
   MAX_REPO_URL_LENGTH,

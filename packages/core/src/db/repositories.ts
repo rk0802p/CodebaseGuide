@@ -224,6 +224,38 @@ export async function getFilesByRepo(db: AppDatabase, repoId: string) {
 }
 
 /**
+ * Deletes file rows for a repository matching the given relative paths in batches.
+ *
+ * @param db - Drizzle database handle.
+ * @param repoId - Owning repository UUID.
+ * @param paths - Relative file paths to remove.
+ * @returns Number of deleted rows.
+ * @throws {z.ZodError} When `repoId` or `paths` fail validation.
+ */
+export async function deleteFilesByPaths(
+  db: AppDatabase,
+  repoId: string,
+  paths: readonly string[],
+): Promise<number> {
+  const validRepoId = z.string().uuid().parse(repoId);
+  if (paths.length === 0) {
+    return 0;
+  }
+  const validPaths = z.array(z.string().min(1)).parse(paths);
+  let deleted = 0;
+
+  for (const batch of chunkArray(validPaths, INSERT_BATCH_SIZE)) {
+    const rows = await db
+      .delete(files)
+      .where(and(eq(files.repoId, validRepoId), inArray(files.path, batch)))
+      .returning({ id: files.id });
+    deleted += rows.length;
+  }
+
+  return deleted;
+}
+
+/**
  * Inserts symbol rows in bounded batches.
  *
  * @param db - Drizzle database handle.

@@ -21,5 +21,6 @@ test-results/
 
 # Runtime / clones / local data
 .clones/
+.content-store/
 .tmp/
 *.log

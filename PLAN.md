@@ -289,7 +289,7 @@ Every step has the same fields:
   - Test: Roots found; nested package names resolved; non-monorepo returns a single root.
   - Done when: Tests green.
 
-- [ ] **4.7 Persist files idempotently**
+- [x] **4.7 Persist files idempotently**
   - Do: Store file rows with `content_hash` (sha256) and line counts; upsert by `(repo_id, path)`; mark removed files; persist the file **contents** to a content store (disk dir keyed by hash for MVP) so later phases don't need the clone.
   - Verify: Ingest twice; row counts unchanged; hashes stable.
   - Test: Idempotent re-ingest; changed file → new hash; removed file marked.

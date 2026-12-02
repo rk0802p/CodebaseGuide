@@ -9,7 +9,7 @@
 - Ollama: not installed (optional until Phase 3)
 
 ## Current position
-Phase: 4 — Step: 4.7 — Status: in progress
+Phase: 4 — Step: 4.8 — Status: in progress
 
 ## Completed steps
 | Step | Title | Date | Commit | Tests added | Notes |
@@ -53,7 +53,8 @@ Phase: 4 — Step: 4.7 — Status: in progress
 | 4.3 | SHA pinning and branch resolution | 2026-12-03 | `4570ef8` | 4 (`packages/core/src/ingestion/git-ref.test.ts`) | `resolveCloneRefInfo` (`HEAD` SHA + default branch) + `updateRepoPin` DB persistence |
 | 4.4 | File walker and ignore rules | 2026-12-03 | `eadb0fe` | 2 (`packages/core/src/ingestion/file-walker.test.ts`) | `walkRepoFiles` with `.gitignore`, binary/minified/generated/lockfile/size filters, symlink confinement, skip report |
 | 4.5 | Language detection | 2026-12-03 | `7f744b5` | 4 (`packages/core/src/ingestion/language-detect.test.ts`) | `detectLanguage` (extension + shebang) and `isTestFile` conventions |
-| 4.6 | Monorepo and workspace detection | 2026-12-03 | pending | 3 (`packages/core/src/ingestion/workspace-detect.test.ts`) | `detectWorkspaces` for pnpm/npm/yarn/Turbo/Nx/Python + single-root fallback |
+| 4.6 | Monorepo and workspace detection | 2026-12-03 | `bf6b6f2` | 3 (`packages/core/src/ingestion/workspace-detect.test.ts`) | `detectWorkspaces` for pnpm/npm/yarn/Turbo/Nx/Python + single-root fallback |
+| 4.7 | Persist files idempotently | 2026-12-03 | pending | 2 (`packages/core/src/ingestion/persist-files.test.ts`) | `persistIngestedFiles`, `deleteFilesByPaths`, SHA-256 disk content store |
 
 ## Gate reports
 ### Gate 0 — Preflight (2026-11-30)
