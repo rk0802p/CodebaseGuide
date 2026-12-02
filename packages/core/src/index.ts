@@ -62,6 +62,16 @@ export {
   parseRepoUrl,
 } from './ingestion/repo-url.js';
 export {
+  CloneTimeoutError,
+  getDirectorySizeBytes,
+  RepoNotFoundError,
+  RepoPrivateOrMissingError,
+  RepoTooLargeError,
+  type SafeCloneOptions,
+  type SafeCloneResult,
+  safeClone,
+} from './ingestion/safe-clone.js';
+export {
   CachedLlmClient,
   type CachedLlmClientOptions,
   computeLlmCacheKey,

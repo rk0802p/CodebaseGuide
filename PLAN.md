@@ -259,7 +259,7 @@ Every step has the same fields:
   - Test: ≥ 25 cases including unicode lookalikes, `@` tricks (`https://github.com@evil.com/...`), ports, uppercase hosts, path traversal.
   - Done when: All cases behave; rejections return a typed `INVALID_REPO_URL`.
 
-- [ ] **4.2 Safe clone service**
+- [x] **4.2 Safe clone service**
   - Do: Shallow clone (`--depth 1`) into `.clones/<uuid>` using an argument array. Disable hooks (`core.hooksPath=/dev/null`), submodules, LFS smudge, and credential helpers. Enforce timeout and a size check (abort if exceeding the limit). Clean up on failure.
   - Verify: Clone a **local bare fixture repo** (test) and one small public repo (manual).
   - Test: Success; timeout; oversize abort; nonexistent repo → `REPO_NOT_FOUND`; cleanup after failure; hooks in the fixture repo do **not** execute (fixture hook writes a marker file; assert it's absent).
