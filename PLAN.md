@@ -490,7 +490,7 @@ Every step has the same fields:
   - Verify/Test: Expansion adds expected neighbors on fixtures; respects budget; no cycles/dupes.
   - Done when: Tests green.
 
-- [ ] **7.8 Retrieval evaluation harness**
+- [x] **7.8 Retrieval evaluation harness**
   - Do: In `eval/`, create a golden set (≥ 20 questions per fixture-like real repo, with expected files/symbols), a runner computing **recall@5, recall@10, MRR**, and a stored baseline JSON.
   - Verify: `pnpm eval:retrieval` prints a table; baseline committed.
   - Test: Harness unit-tested with a stub retriever.

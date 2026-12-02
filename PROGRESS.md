@@ -9,7 +9,7 @@
 - Ollama: not installed (optional until Phase 3)
 
 ## Current position
-Phase: 7 — Step: 7.7 — Status: complete
+Phase: 7 — Step: 7.8 — Status: complete
 
 ## Completed steps
 | Step | Title | Date | Commit | Tests added | Notes |
@@ -87,7 +87,8 @@ Phase: 7 — Step: 7.7 — Status: complete
 | 7.4 | Full-text search | 2026-12-03 | `9c279e8` | 2 (`packages/core/src/retrieval/fts.test.ts`) | `populateChunkTsvectors` & `searchChunksFts` with camelCase/snake_case tokenization, ranked results, SQL-injection-safe parameterization |
 | 7.5 | Vector search | 2026-12-03 | `f094ef1` | 1 (`packages/core/src/retrieval/vector-search.test.ts`) | `searchChunksVector` & `searchChunksByTextVector` with pgvector cosine distance, repo isolation, top-k limit, empty-repo safety |
 | 7.6 | Hybrid fusion (RRF) | 2026-12-03 | `e43dd23` | 3 (`packages/core/src/retrieval/hybrid-rrf.test.ts`) | `fuseRrf` & `searchChunksHybrid` with weighted Reciprocal Rank Fusion, chunk deduplication, empty-source handling |
-| 7.7 | Graph expansion | 2026-12-03 | pending | 1 (`packages/core/src/retrieval/graph-expansion.test.ts`) | `expandHitsWithGraph` adding callers/callees/tests with confidence filter, deduplication, cycle safety, and token budget |
+| 7.7 | Graph expansion | 2026-12-03 | `cabda97` | 1 (`packages/core/src/retrieval/graph-expansion.test.ts`) | `expandHitsWithGraph` adding callers/callees/tests with confidence filter, deduplication, cycle safety, and token budget |
+| 7.8 | Retrieval evaluation harness | 2026-12-03 | pending | 2 (`packages/core/src/retrieval/eval-harness.test.ts`) | `eval/repos/shop-api`, `eval/golden/shop-api.json` (22 questions), `eval/run-retrieval.ts`, `eval/baseline.json`, `pnpm eval:retrieval` |
 
 ## Gate reports
 ### Gate 0 — Preflight (2026-11-30)
@@ -137,7 +138,7 @@ Phase: 7 — Step: 7.7 — Status: complete
 - Entrypoint false-positive review on 2 real library repos (`pallets/itsdangerous`, `sindresorhus/p-limit`): 0 false-positive entrypoints detected (`[]` on both).
 
 ## Metrics log
-(none yet)
+- **Retrieval Baseline (Step 7.8, `shop-api`, 22 questions)**: `Recall@5 = 0.409`, `Recall@10 = 0.773`, `MRR = 0.293` (default `plainto_tsquery` + `FakeEmbedder`, `ftsWeight = 1`, `vectorWeight = 1`)
 
 ## Ideas parked (not in scope yet)
 - Multi-provider capacity-aware pooling + circuit breaker + NVIDIA NIM endpoints (integrated into PLAN.md Steps 3.6–3.8)

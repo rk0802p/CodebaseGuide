@@ -1,0 +1,132 @@
+{
+  "dataset": "shop-api",
+  "questions": [
+    {
+      "id": "q01",
+      "query": "how does loginUser authenticate a user and issue a session token",
+      "expectedFiles": ["src/auth/login.ts"],
+      "expectedSymbols": ["loginUser"]
+    },
+    {
+      "id": "q02",
+      "query": "where are user passwords hashed with scrypt",
+      "expectedFiles": ["src/auth/password.ts"],
+      "expectedSymbols": ["hashPassword"]
+    },
+    {
+      "id": "q03",
+      "query": "verifyPassword timingSafeEqual password check",
+      "expectedFiles": ["src/auth/password.ts"],
+      "expectedSymbols": ["verifyPassword"]
+    },
+    {
+      "id": "q04",
+      "query": "how are session tokens created with hmac sha256",
+      "expectedFiles": ["src/auth/session.ts"],
+      "expectedSymbols": ["createSessionToken"]
+    },
+    {
+      "id": "q05",
+      "query": "how does verifySessionToken validate and check revoked tokens",
+      "expectedFiles": ["src/auth/session.ts"],
+      "expectedSymbols": ["verifySessionToken"]
+    },
+    {
+      "id": "q06",
+      "query": "logoutUser revoke session token",
+      "expectedFiles": ["src/auth/login.ts", "src/auth/session.ts"]
+    },
+    {
+      "id": "q07",
+      "query": "how is sales tax calculated by state code",
+      "expectedFiles": ["src/billing/tax.ts"],
+      "expectedSymbols": ["calculateSalesTax"]
+    },
+    {
+      "id": "q08",
+      "query": "formatCurrencyCents dollar formatting",
+      "expectedFiles": ["src/billing/tax.ts"],
+      "expectedSymbols": ["formatCurrencyCents"]
+    },
+    {
+      "id": "q09",
+      "query": "where is an invoice created with subtotal and tax",
+      "expectedFiles": ["src/billing/invoice.ts"],
+      "expectedSymbols": ["createInvoice"]
+    },
+    {
+      "id": "q10",
+      "query": "markInvoicePaid set paid true",
+      "expectedFiles": ["src/billing/invoice.ts"],
+      "expectedSymbols": ["markInvoicePaid"]
+    },
+    {
+      "id": "q11",
+      "query": "submitCheckoutOrder checkout rate limit and invoice creation",
+      "expectedFiles": ["src/orders/checkout.ts"],
+      "expectedSymbols": ["submitCheckoutOrder"]
+    },
+    {
+      "id": "q12",
+      "query": "how can an order be cancelled cancelOrder",
+      "expectedFiles": ["src/orders/checkout.ts"],
+      "expectedSymbols": ["cancelOrder"]
+    },
+    {
+      "id": "q13",
+      "query": "how does checkRateLimit track request counts per bucket",
+      "expectedFiles": ["src/middleware/rate-limit.ts"],
+      "expectedSymbols": ["checkRateLimit"]
+    },
+    {
+      "id": "q14",
+      "query": "resetRateLimitBucket clear bucket",
+      "expectedFiles": ["src/middleware/rate-limit.ts"],
+      "expectedSymbols": ["resetRateLimitBucket"]
+    },
+    {
+      "id": "q15",
+      "query": "verifyStripeSignature webhook hmac signature",
+      "expectedFiles": ["src/webhooks/stripe.ts"],
+      "expectedSymbols": ["verifyStripeSignature"]
+    },
+    {
+      "id": "q16",
+      "query": "handleStripeWebhook mark invoice paid on payment event",
+      "expectedFiles": ["src/webhooks/stripe.ts"],
+      "expectedSymbols": ["handleStripeWebhook"]
+    },
+    {
+      "id": "q17",
+      "query": "loadShopConfig environment variables port sessionSecret",
+      "expectedFiles": ["src/config.ts"],
+      "expectedSymbols": ["loadShopConfig"]
+    },
+    {
+      "id": "q18",
+      "query": "ShopConfig stripeWebhookSecret defaultTaxRate",
+      "expectedFiles": ["src/config.ts"]
+    },
+    {
+      "id": "q19",
+      "query": "testCheckoutFlow integration test",
+      "expectedFiles": ["tests/checkout.test.ts"],
+      "expectedSymbols": ["testCheckoutFlow"]
+    },
+    {
+      "id": "q20",
+      "query": "Shop API architecture overview modules",
+      "expectedFiles": ["README.md"]
+    },
+    {
+      "id": "q21",
+      "query": "state tax rates CA NY TX OR",
+      "expectedFiles": ["src/billing/tax.ts"]
+    },
+    {
+      "id": "q22",
+      "query": "checkout rate limit exceeded error",
+      "expectedFiles": ["src/orders/checkout.ts"]
+    }
+  ]
+}

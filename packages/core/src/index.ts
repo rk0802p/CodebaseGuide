@@ -63,6 +63,22 @@ export {
   type GraphExpansionOptions,
   type GraphExpansionResult,
 } from './retrieval/graph-expansion.js';
+export {
+  checkEvalRegression,
+  type EvalBaseline,
+  EvalBaselineSchema,
+  type EvalDataset,
+  EvalDatasetSchema,
+  type EvalMetrics,
+  type EvalQuestion,
+  EvalQuestionSchema,
+  type EvalQuestionResult,
+  type EvalRetrievedHit,
+  type EvalRetriever,
+  type EvalRunReport,
+  evaluateRetrieval,
+  formatEvalTable,
+} from './retrieval/eval-harness.js';
 export { type AppConfig, type AppLimits, loadConfig } from './config.js';
 export {
   type AppDatabase,

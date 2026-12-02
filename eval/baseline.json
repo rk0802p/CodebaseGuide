@@ -1,0 +1,10 @@
+{
+  "dataset": "shop-api",
+  "recordedAt": "2026-12-02T21:42:04.743Z",
+  "metrics": {
+    "questionCount": 22,
+    "recallAt5": 0.4091,
+    "recallAt10": 0.7727,
+    "mrr": 0.2927
+  }
+}
