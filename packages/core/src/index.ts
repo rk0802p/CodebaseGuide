@@ -17,6 +17,12 @@ export {
   type PersistChunksSummary,
   persistChunks,
 } from './chunking/persist-chunks.js';
+export {
+  DEFAULT_EMBED_BATCH_SIZE,
+  type EmbedChunksOptions,
+  type EmbedChunksSummary,
+  embedRepoChunks,
+} from './chunking/embed-chunks.js';
 export { type AppConfig, type AppLimits, loadConfig } from './config.js';
 export {
   type AppDatabase,

@@ -465,7 +465,7 @@ Every step has the same fields:
   - Verify/Test: Re-run is a no-op; edit one function → only its chunk changes.
   - Done when: Tests green.
 
-- [ ] **7.3 Embedding job**
+- [x] **7.3 Embedding job**
   - Do: Batch-embed missing chunks via `Embedder`; store vectors; cache by chunk hash; resumable.
   - Verify/Test: Fake embedder: only new chunks embedded; crash mid-way then resume completes without duplicates; dimension mismatch aborts early.
   - Done when: Tests green.
