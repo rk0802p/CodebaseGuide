@@ -43,3 +43,17 @@ Benchmark (500 files: 125 TS, 125 TSX, 125 JS, 125 Python = 59,000 AST nodes on 
 Decision: Chose `web-tree-sitter@0.22.6` + `tree-sitter-wasms@0.1.13`. (Note: `web-tree-sitter@0.27.x` has a dylink ABI mismatch with `tree-sitter-wasms@0.1.13`, so `0.22.6` is pinned.)
 Consequences: Zero native C++ compilation or `pnpm` build-script approval needed; identical behavior across Windows/macOS/Linux/CI; WASM linear-memory isolation when parsing untrusted repos; explicit `tree.delete()` required after extracting AST data. Only ~49 ms slower over 500 files.
 Revisit when: Supporting languages not included in `tree-sitter-wasms` or if multi-million-LOC throughput requires native C++ bindings.
+
+## D-006 — Graph edge confidence semantics and traversal bounds (Gate 6, 2026-12-03)
+Context: Graph edges (`imports`, `calls`, `extends`, `implements`, `tests`, `routes_to`) come from both exact static resolution and heuristic fallbacks. Downstream queries (`trace`, flow extraction, RAG expansion) and UI citations must distinguish verified links from guesses.
+Decision:
+- **Confidence tiers (`[0.0, 1.0]`)**:
+  - `1.0`: Exact same-file resolution (`same_scope` calls/inheritance), unambiguous `imports` (relative / `tsconfig` / workspace / Python), direct test-to-file `tests` imports, exact framework/manifest entrypoints (`routes_to`).
+  - `0.90–0.95`: Exact `imported_symbol` call/inheritance/test-symbol links (`0.95`), or ambiguous multi-extension import resolution resolved by documented priority (`0.90`, logged).
+  - `0.65–0.75`: Simple `member_instance` heuristic (method on a class in same-file or imported scope: `0.75` unique, `0.65` multi-candidate capped).
+  - `0.25–0.40` (low confidence): Global `name_fallback` (`0.35` unique, `0.25` multi-candidate capped at `N=5`), test `naming_heuristic` fallback (`0.35` unique, `0.25` multi-candidate capped at `N=3`), inheritance `name_fallback` (`0.40`).
+- **Traversal bounds (`RepoGraph`)**:
+  - `HARD_MAX_DEPTH = 20` on `subgraph`, `trace`, and `shortestPath`; cycle-safe `visited` sets.
+  - `DEFAULT_MAX_NODES = 500`, `DEFAULT_MAX_EDGES = 2000`, and `trace` `fanOutCap` (default `10`, top-K by confidence descending) with explicit `truncated` + `truncatedNodes` flags.
+Consequences: High-confidence edges (`>= 0.8`) can be trusted for architectural flows and verification, while low-confidence heuristic edges (`<= 0.4`) remain filterable via `minConfidence` without losing recall.
+Revisit when: Type-inference / LSP-backed call resolution is added in a future phase.

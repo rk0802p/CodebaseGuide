@@ -443,7 +443,7 @@ Every step has the same fields:
   - Verify/Test: Fixture repo built with a scripted commit history; churn counts exact; co-change detects a known pair; shallow-only repo returns "unavailable" without error.
   - Done when: Tests green.
 
-- [ ] **6.12 Graph audit and visual dump**
+- [x] **6.12 Graph audit and visual dump**
   - Do: Export graph to Mermaid/JSON for a real small repo; inspect by eye. Report counts: nodes, edges by kind, % calls with confidence ≥ 0.8, unresolved imports.
   - Verify: Manually check 15 random edges against the source; ≥ 90% of high-confidence edges correct.
   - Test: n/a (audit).

@@ -9,7 +9,7 @@
 - Ollama: not installed (optional until Phase 3)
 
 ## Current position
-Phase: 6 — Step: 6.11 — Status: completed
+Phase: 6 — Step: Gate 6 — Status: awaiting gate approval
 
 ## Completed steps
 | Step | Title | Date | Commit | Tests added | Notes |
@@ -79,7 +79,8 @@ Phase: 6 — Step: 6.11 — Status: completed
 | 6.8 | Graph query API | 2026-12-03 | `921b69a` | 3 (`packages/core/src/graph/query.test.ts`) | `RepoGraph`: bounded, cycle-safe `neighbors`, `subgraph`, `trace` (with `fanOutCap` & `minConfidence`), `shortestPath` |
 | 6.9 | Importance (centrality) | 2026-12-03 | `b231c29` | 2 (`packages/core/src/graph/centrality.test.ts`) | Migration `0006` (`files.centrality`), deterministic PageRank excluding test/generated files + `persistFileCentrality` |
 | 6.10 | Module clustering | 2026-12-03 | `ec318d0` | 3 (`packages/core/src/graph/clustering.test.ts`) | `clusterFilesIntoModules` (deterministic Louvain + directory affinity + size bounds) & `persistModules` |
-| 6.11 | Git analytics | 2026-12-03 | pending | 2 (`packages/core/src/graph/git-analytics.test.ts`) | `computeGitAnalytics` & `persistGitStats`: churn, distinct authors, last-changed date, co-change pairs, bounded `--deepen` + graceful `unavailable` |
+| 6.11 | Git analytics | 2026-12-03 | `fec6f1d` | 2 (`packages/core/src/graph/git-analytics.test.ts`) | `computeGitAnalytics` & `persistGitStats`: churn, distinct authors, last-changed date, co-change pairs, bounded `--deepen` + graceful `unavailable` |
+| 6.12 | Graph audit and visual dump | 2026-12-03 | pending | n/a (audit) | Audited `pallets/itsdangerous` (15 files, 169 symbols, 73 imports, 241 calls, 18 inheritance, 34 tests, 5 modules, 0 unresolved imports); 15/15 (100%) high-conf edges verified |
 
 ## Gate reports
 ### Gate 0 — Preflight (2026-11-30)
@@ -120,6 +121,13 @@ Phase: 6 — Step: 6.11 — Status: completed
   - `pallets/itsdangerous`: 15 parseable files (15 ok, 0 failed — 0.00% failure rate), 169 symbols (min 0 / median 12 / max 24).
   - Spot-check (20/20 = 100% accurate): `benchmark.js:25` `simulateApiCall`, `benchmark.js:135` `ioIntensiveTask`, `benchmark.js:206` `adaptiveTask`, `index.d.ts:135` `limitFunction`, `index.js:32` `pLimit.run`, `index.js:94` `pLimit.set`, `index.js:144` `validateConcurrency`, `scripts/benchmarker.js:54` `Benchmarker.run`, `scripts/benchmarker.js:122` `BenchmarkSuite.scenarios`, `scripts/benchmarker.js:214` `cpuWork`, `docs/conf.py:6` `project`, `docs/conf.py:51` `html_static_path`, `src/itsdangerous/encoding.py:53` `bytes_to_int`, `src/itsdangerous/serializer.py:33` `is_text_serializer`, `src/itsdangerous/serializer.py:345` `Serializer.load`, `src/itsdangerous/signer.py:176` `Signer.secret_key`, `src/itsdangerous/timed.py:177` `TimedSerializer.iter_unsigners`, `tests/test_itsdangerous/test_serializer.py:37` `TestSerializer.serializer_factory`, `tests/test_itsdangerous/test_serializer.py:155` `TestSerializer.test_fallback_signers`, `tests/test_itsdangerous/test_signer.py:80` `TestSigner.test_digest_method`.
 - Gate 5 audit: goldens intact, per-file timeout + bounded concurrency + failure isolation verified (`orchestrator.test.ts`), zero network dependencies in extractors/tests, idempotent hash-skip & range/sibling/parent invariants verified (`persist-symbols.test.ts`).
+
+### Gate 6 — Graph, Entrypoints, Modules, Git Analytics (2026-12-03)
+- `pnpm check` & `pnpm build` green across `core`, `worker`, and `web` (188 tests in `core` across 54 files, 1 in `worker`, 1 in `web`; 154 Biome files clean).
+- Determinism: two independent full-graph runs on `pallets/itsdangerous` produced byte-identical JSON (`DETERMINISTIC_RUNS_EQUAL: true`).
+- Traversal bounds & confidence semantics: documented in `DECISIONS.md` (`D-006`): `HARD_MAX_DEPTH = 20`, `DEFAULT_MAX_NODES = 500`, `DEFAULT_MAX_EDGES = 2000`, `fanOutCap = 10` with truncation flags; confidence tiers `1.0` (exact) -> `0.90–0.95` (imported) -> `0.65–0.75` (member) -> `0.25–0.40` (fallback).
+- Real-repo audit (`pallets/itsdangerous`, Step 6.12): 15 file nodes, 169 symbol nodes, 73 import edges (0 unresolved), 241 call edges (94 / 39.0% with confidence >= 0.8), 18 inheritance edges, 34 test edges, 5 modules, 15/15 (100%) sampled high-confidence edges verified.
+- Entrypoint false-positive review on 2 real library repos (`pallets/itsdangerous`, `sindresorhus/p-limit`): 0 false-positive entrypoints detected (`[]` on both).
 
 ## Metrics log
 (none yet)
