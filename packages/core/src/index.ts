@@ -1,3 +1,15 @@
+export {
+  type ChunkFileInput,
+  type ChunkOptions,
+  chunkFile,
+  type CodeChunk,
+  DEFAULT_MAX_CHUNK_CHARS,
+  DEFAULT_MIN_CHUNK_CHARS,
+  DEFAULT_OVERLAP_LINES,
+  DEFAULT_OVERLAP_STATEMENTS,
+  deriveChunkId,
+  formatChunkHeader,
+} from './chunking/chunker.js';
 export { type AppConfig, type AppLimits, loadConfig } from './config.js';
 export {
   type AppDatabase,

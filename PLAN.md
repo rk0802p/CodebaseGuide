@@ -455,7 +455,7 @@ Every step has the same fields:
 
 ## Phase 7 — Chunking, indexing, and retrieval
 
-- [ ] **7.1 AST-based chunker**
+- [x] **7.1 AST-based chunker**
   - Do: One chunk per function/class/method; large classes split by method; tiny adjacent symbols merged up to a min size; very large functions split on statement boundaries with overlap. Each chunk text begins with a header: `// path: …  // symbol: …  // lines: a-b`. Non-code files (README, config) chunked by sections/size.
   - Verify/Test: No chunk cuts mid-statement; every source line covered exactly once (or documented overlap); size bounds respected; header present; deterministic ids from content hash.
   - Done when: Tests green over all fixtures.
