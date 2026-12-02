@@ -423,7 +423,7 @@ Every step has the same fields:
   - Verify/Test: Golden entrypoint lists for `ts-express`, `next-app`, `py-fastapi`; no false entrypoints in `ts-basic`.
   - Done when: Goldens match.
 
-- [ ] **6.8 Graph query API**
+- [x] **6.8 Graph query API**
   - Do: Functions: `neighbors(node, dir, kinds)`, `subgraph(nodes, depth)`, `trace(entry, maxDepth, minConfidence, fanOutCap)`, `shortestPath(a,b)`. Cycle-safe, bounded.
   - Verify/Test: Synthetic graphs: cycle, diamond, disconnected, fan-out above cap (truncated and flagged), confidence filter, depth limit.
   - Done when: Tests green; no unbounded traversals.
