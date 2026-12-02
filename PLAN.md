@@ -460,7 +460,7 @@ Every step has the same fields:
   - Verify/Test: No chunk cuts mid-statement; every source line covered exactly once (or documented overlap); size bounds respected; header present; deterministic ids from content hash.
   - Done when: Tests green over all fixtures.
 
-- [ ] **7.2 Chunk persistence**
+- [x] **7.2 Chunk persistence**
   - Do: Persist chunks idempotently keyed by `content_hash`; unchanged chunks keep embeddings.
   - Verify/Test: Re-run is a no-op; edit one function → only its chunk changes.
   - Done when: Tests green.

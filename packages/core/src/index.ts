@@ -10,6 +10,13 @@ export {
   deriveChunkId,
   formatChunkHeader,
 } from './chunking/chunker.js';
+export {
+  deriveRepoChunkId,
+  type FileChunksInput,
+  type PersistChunksOptions,
+  type PersistChunksSummary,
+  persistChunks,
+} from './chunking/persist-chunks.js';
 export { type AppConfig, type AppLimits, loadConfig } from './config.js';
 export {
   type AppDatabase,

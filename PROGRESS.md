@@ -9,7 +9,7 @@
 - Ollama: not installed (optional until Phase 3)
 
 ## Current position
-Phase: 7 — Step: 7.1 — Status: complete
+Phase: 7 — Step: 7.2 — Status: complete
 
 ## Completed steps
 | Step | Title | Date | Commit | Tests added | Notes |
@@ -81,7 +81,8 @@ Phase: 7 — Step: 7.1 — Status: complete
 | 6.10 | Module clustering | 2026-12-03 | `ec318d0` | 3 (`packages/core/src/graph/clustering.test.ts`) | `clusterFilesIntoModules` (deterministic Louvain + directory affinity + size bounds) & `persistModules` |
 | 6.11 | Git analytics | 2026-12-03 | `fec6f1d` | 2 (`packages/core/src/graph/git-analytics.test.ts`) | `computeGitAnalytics` & `persistGitStats`: churn, distinct authors, last-changed date, co-change pairs, bounded `--deepen` + graceful `unavailable` |
 | 6.12 | Graph audit and visual dump | 2026-12-03 | `d12817f` | n/a (audit) | Audited `pallets/itsdangerous` (15 files, 169 symbols, 73 imports, 241 calls, 18 inheritance, 34 tests, 5 modules, 0 unresolved imports); 15/15 (100%) high-conf edges verified |
-| 7.1 | AST-based chunker | 2026-12-03 | pending | 9 (`packages/core/src/chunking/chunker.test.ts`) | `chunkFile` with AST statement/class splitting, tiny symbol merging, overlap on oversized functions, markdown/config chunking, canonical headers, deterministic IDs across all 5 fixtures |
+| 7.1 | AST-based chunker | 2026-12-03 | `bf6ac16` | 9 (`packages/core/src/chunking/chunker.test.ts`) | `chunkFile` with AST statement/class splitting, tiny symbol merging, overlap on oversized functions, markdown/config chunking, canonical headers, deterministic IDs across all 5 fixtures |
+| 7.2 | Chunk persistence | 2026-12-03 | pending | 1 (`packages/core/src/chunking/persist-chunks.test.ts`) | `persistChunks` idempotent keyed by `content_hash`, preserves existing embeddings/tsv on unchanged chunks, updates only changed chunks |
 
 ## Gate reports
 ### Gate 0 — Preflight (2026-11-30)
