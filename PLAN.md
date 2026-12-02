@@ -319,7 +319,7 @@ Every step has the same fields:
   - Test: n/a (decision step).
   - Done when: Choice recorded in `DECISIONS.md` with reasoning. **Ask the human only if results are close.**
 
-- [ ] **5.2 Parser infrastructure**
+- [x] **5.2 Parser infrastructure**
   - Do: Language registry; grammar loader; `LanguageAdapter` interface (`extractSymbols`, `extractImports`, `extractCalls`); tolerant parsing (syntax errors don't crash; partial trees are used and flagged).
   - Verify: Parse a file with deliberate syntax errors.
   - Test: Unsupported language returns a typed skip; syntax-error file yields a flagged partial result; grammar loads once (cached).

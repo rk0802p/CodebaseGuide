@@ -24,6 +24,8 @@
     "ignore": "^7.0.17",
     "pg": "^8.14.1",
     "pino": "^9.6.0",
+    "tree-sitter-wasms": "0.1.13",
+    "web-tree-sitter": "0.22.6",
     "zod": "^4.6.6"
   },
   "devDependencies": {
