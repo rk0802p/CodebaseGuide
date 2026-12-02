@@ -9,6 +9,23 @@ export function isSupportedParseLanguage(language: string): language is Supporte
   return (SUPPORTED_PARSE_LANGUAGES as readonly string[]).includes(language);
 }
 
+/**
+ * Normalizes ingestion DetectedLanguage aliases (`typescript`, `javascript`)
+ * to canonical SupportedParseLanguage keys (`ts`, `js`, `tsx`, `jsx`, `python`).
+ */
+export function normalizeParseLanguage(language: string): SupportedParseLanguage | null {
+  if (language === 'typescript') {
+    return 'ts';
+  }
+  if (language === 'javascript') {
+    return 'js';
+  }
+  if (isSupportedParseLanguage(language)) {
+    return language;
+  }
+  return null;
+}
+
 export interface ParsedSymbol {
   name: string;
   qualifiedName: string;

@@ -370,7 +370,7 @@ Every step has the same fields:
   - Test: Timeout enforced; failure isolated; concurrency limit respected; output deterministic regardless of completion order (sort before persist).
   - Done when: Tests green.
 
-- [ ] **5.11 Persist symbols; invariants**
+- [x] **5.11 Persist symbols; invariants**
   - Do: Persist symbols/imports/calls idempotently (by file `content_hash`: unchanged files skip re-parse).
   - Verify: Run twice; second run parses 0 files.
   - Test: Invariants over all fixtures — every symbol range lies within its file's line count; no overlapping siblings of same kind with same name; parent ranges contain child ranges.

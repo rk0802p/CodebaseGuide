@@ -14,7 +14,7 @@ import {
   type ParsedSymbol,
   SUPPORTED_PARSE_LANGUAGES,
   type SupportedParseLanguage,
-  isSupportedParseLanguage,
+  normalizeParseLanguage,
 } from './types.js';
 
 /**
@@ -90,15 +90,14 @@ export interface ParseFileOptions {
  * Unsupported languages return a typed skip; syntax errors produce a flagged partial result.
  */
 export async function parseFile(options: ParseFileOptions): Promise<ParseFileResult> {
-  if (!isSupportedParseLanguage(options.language)) {
+  const language = normalizeParseLanguage(options.language);
+  if (!language) {
     return {
       status: 'skipped',
       reason: 'unsupported_language',
       language: options.language,
     };
   }
-
-  const language = options.language;
   const registry = options.registry ?? defaultLanguageRegistry;
   const adapter = registry.get(language);
 

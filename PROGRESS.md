@@ -9,7 +9,7 @@
 - Ollama: not installed (optional until Phase 3)
 
 ## Current position
-Phase: 5 — Step: 5.10 — Status: completed
+Phase: 5 — Step: 5.11 — Status: completed
 
 ## Completed steps
 | Step | Title | Date | Commit | Tests added | Notes |
@@ -66,7 +66,8 @@ Phase: 5 — Step: 5.10 — Status: completed
 | 5.7 | Python symbol extraction | 2026-12-03 | `ade8c10` | 2 (`packages/core/src/parsing/py-symbols.test.ts`) | `extractPySymbols`: defs, async defs, classes, methods, constants, docstrings, lambdas ignored; goldens exact |
 | 5.8 | Python imports | 2026-12-03 | `ade8c10` | 2 (`packages/core/src/parsing/py-imports.test.ts`) | `extractPyImports`: `import`, `from ... import`, relative levels, star unresolved, conditional flags; goldens exact |
 | 5.9 | Python call sites | 2026-12-03 | `ade8c10` | 2 (`packages/core/src/parsing/py-calls.test.ts`) | `extractPyCalls`: calls, attributes, decorators, comprehensions & lambdas; goldens exact |
-| 5.10 | Parse orchestrator | 2026-12-03 | pending | 2 (`packages/core/src/parsing/orchestrator.test.ts`) | `parseFilesBatch`: bounded concurrency, per-file timeout, isolated failure capture, path-sorted determinism |
+| 5.10 | Parse orchestrator | 2026-12-03 | `9856f7f` | 2 (`packages/core/src/parsing/orchestrator.test.ts`) | `parseFilesBatch`: bounded concurrency, per-file timeout, isolated failure capture, path-sorted determinism |
+| 5.11 | Persist symbols; invariants | 2026-12-03 | pending | 2 (`packages/core/src/parsing/persist-symbols.test.ts`) | Migration `0005` (`parse_status`, `parse_error`, `parsed_content_hash`), `persistParsedRepoFiles` hash-skip idempotency, `checkSymbolInvariants` |
 
 ## Gate reports
 ### Gate 0 — Preflight (2026-11-30)

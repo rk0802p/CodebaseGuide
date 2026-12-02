@@ -51,6 +51,9 @@ export const files = pgTable(
     contentHash: text('content_hash').notNull(),
     isTest: boolean('is_test').notNull().default(false),
     isGenerated: boolean('is_generated').notNull().default(false),
+    parseStatus: text('parse_status'),
+    parseError: text('parse_error'),
+    parsedContentHash: text('parsed_content_hash'),
   },
   (table) => [uniqueIndex('files_repo_id_path_uidx').on(table.repoId, table.path)],
 );
