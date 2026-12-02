@@ -51,6 +51,18 @@ export {
   type RrfOptions,
   searchChunksHybrid,
 } from './retrieval/hybrid-rrf.js';
+export {
+  DEFAULT_EXPANSION_MAX_ADDED,
+  DEFAULT_EXPANSION_MAX_SEEDS,
+  DEFAULT_EXPANSION_MIN_CONFIDENCE,
+  DEFAULT_EXPANSION_TOKEN_BUDGET,
+  defaultEstimateTokens,
+  type ExpandedChunk,
+  type ExpansionRelation,
+  expandHitsWithGraph,
+  type GraphExpansionOptions,
+  type GraphExpansionResult,
+} from './retrieval/graph-expansion.js';
 export { type AppConfig, type AppLimits, loadConfig } from './config.js';
 export {
   type AppDatabase,

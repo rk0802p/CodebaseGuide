@@ -485,7 +485,7 @@ Every step has the same fields:
   - Verify/Test: Known rankings fuse to the expected order; duplicates merged; one empty source still works.
   - Done when: Tests green.
 
-- [ ] **7.7 Graph expansion**
+- [x] **7.7 Graph expansion**
   - Do: Expand top hits with callers/callees/tests (bounded, confidence-filtered, de-duplicated, token-budgeted).
   - Verify/Test: Expansion adds expected neighbors on fixtures; respects budget; no cycles/dupes.
   - Done when: Tests green.
