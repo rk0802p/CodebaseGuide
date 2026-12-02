@@ -265,7 +265,7 @@ Every step has the same fields:
   - Test: Success; timeout; oversize abort; nonexistent repo → `REPO_NOT_FOUND`; cleanup after failure; hooks in the fixture repo do **not** execute (fixture hook writes a marker file; assert it's absent).
   - Done when: Tests green including the hook test.
 
-- [ ] **4.3 SHA pinning and branch resolution**
+- [x] **4.3 SHA pinning and branch resolution**
   - Do: Resolve the checked-out commit SHA and default branch; store `indexed_sha` and `default_branch`.
   - Verify: Compare with `git rev-parse HEAD`.
   - Test: SHA matches the fixture's known commit; specific branch/ref honored.

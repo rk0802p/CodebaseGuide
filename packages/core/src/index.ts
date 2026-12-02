@@ -27,6 +27,9 @@ export {
   UpsertLlmCacheInputSchema,
   type UpsertRepoInput,
   UpsertRepoInputSchema,
+  type UpdateRepoPinInput,
+  UpdateRepoPinInputSchema,
+  updateRepoPin,
   upsertFiles,
   upsertLlmCache,
 } from './db/repositories.js';
@@ -55,6 +58,11 @@ export {
   TourStepSchema,
 } from './domain/schemas.js';
 export { AppError, ConfigError } from './errors.js';
+export {
+  type CloneRefInfo,
+  GitRefResolutionError,
+  resolveCloneRefInfo,
+} from './ingestion/git-ref.js';
 export {
   InvalidRepoUrlError,
   MAX_REPO_URL_LENGTH,

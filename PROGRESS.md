@@ -9,7 +9,7 @@
 - Ollama: not installed (optional until Phase 3)
 
 ## Current position
-Phase: 4 — Step: 4.3 — Status: in progress
+Phase: 4 — Step: 4.4 — Status: in progress
 
 ## Completed steps
 | Step | Title | Date | Commit | Tests added | Notes |
@@ -49,7 +49,8 @@ Phase: 4 — Step: 4.3 — Status: in progress
 | 3.12 | Prompt registry | 2026-11-30 | pending | 3 (`packages/core/src/llm/prompts.test.ts`) | `packages/core/prompts/*.md` with `version` header + `{{variables}}` |
 | 3.13 | Provider health-check CLI | 2026-11-30 | pending | 1 (`packages/core/src/llm/health-check.test.ts`) | `pnpm llm:check` (`scripts/llm-check.ts`), secret-safe output |
 | 4.1 | Repo URL parsing and validation | 2026-12-03 | `359967d` | 45 (`packages/core/src/ingestion/repo-url.test.ts`) | `parseRepoUrl` + `InvalidRepoUrlError` (`INVALID_REPO_URL`), raw traversal/authority checks |
-| 4.2 | Safe clone service | 2026-12-03 | pending | 6 (`packages/core/src/ingestion/safe-clone.test.ts`) | `safeClone` with `--depth 1`, disabled hooks/submodules/LFS/symlinks, timeout + size abort + cleanup |
+| 4.2 | Safe clone service | 2026-12-03 | `e953458` | 6 (`packages/core/src/ingestion/safe-clone.test.ts`) | `safeClone` with `--depth 1`, disabled hooks/submodules/LFS/symlinks, timeout + size abort + cleanup |
+| 4.3 | SHA pinning and branch resolution | 2026-12-03 | pending | 4 (`packages/core/src/ingestion/git-ref.test.ts`) | `resolveCloneRefInfo` (`HEAD` SHA + default branch) + `updateRepoPin` DB persistence |
 
 ## Gate reports
 ### Gate 0 — Preflight (2026-11-30)

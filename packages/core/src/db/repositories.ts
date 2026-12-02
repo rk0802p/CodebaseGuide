@@ -123,6 +123,39 @@ export async function getRepoById(db: AppDatabase, repoId: string) {
   return row;
 }
 
+export const UpdateRepoPinInputSchema = z.object({
+  indexedSha: z.string().regex(/^[0-9a-f]{40}$/i, 'indexedSha must be a 40-char hex SHA'),
+  defaultBranch: z.string().min(1),
+});
+export type UpdateRepoPinInput = z.infer<typeof UpdateRepoPinInputSchema>;
+
+/**
+ * Stores the pinned commit SHA and resolved default branch on a repository row.
+ *
+ * @param db - Drizzle database handle.
+ * @param repoId - Target repository UUID.
+ * @param input - Validated `indexedSha` and `defaultBranch`.
+ * @returns The updated repo row.
+ * @throws {z.ZodError} When `repoId` or pin metadata is invalid.
+ */
+export async function updateRepoPin(db: AppDatabase, repoId: string, input: UpdateRepoPinInput) {
+  const id = z.string().uuid().parse(repoId);
+  const parsed = UpdateRepoPinInputSchema.parse(input);
+  const [row] = await db
+    .update(repos)
+    .set({
+      indexedSha: parsed.indexedSha.toLowerCase(),
+      defaultBranch: parsed.defaultBranch,
+      updatedAt: new Date(),
+    })
+    .where(eq(repos.id, id))
+    .returning();
+  if (!row) {
+    throw new Error(`Repo not found for pin update: ${id}`);
+  }
+  return row;
+}
+
 /**
  * Upserts file rows for a repository in bounded batches.
  *
