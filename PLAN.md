@@ -398,7 +398,7 @@ Every step has the same fields:
   - Verify/Test: Golden edge sets for fixtures; type-only imports flagged in `meta`; cyclic imports are represented without infinite loops.
   - Done when: Goldens match.
 
-- [ ] **6.3 Call resolution heuristics**
+- [x] **6.3 Call resolution heuristics**
   - Do: Resolve callee to a symbol using, in order: same-scope symbol, imported symbol (via 6.1), member on a known class instance (simple), then name-match fallback with **low confidence**. Record the resolution method in `meta`.
   - Verify/Test: Goldens; confidence ordering (exact import 0.9+, name-only ≤ 0.4); ambiguous multi-candidates produce multiple low-confidence edges capped at N.
   - Done when: Tests green.
