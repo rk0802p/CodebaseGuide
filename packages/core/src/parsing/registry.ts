@@ -1,4 +1,10 @@
 import { withParsedTree } from './grammar-loader.js';
+import { extractPyCalls } from './py-calls.js';
+import { extractPyImports } from './py-imports.js';
+import { extractPySymbols } from './py-symbols.js';
+import { extractTsCalls } from './ts-calls.js';
+import { extractTsImports } from './ts-imports.js';
+import { extractTsSymbols } from './ts-symbols.js';
 import {
   type LanguageAdapter,
   type ParseContext,
@@ -48,7 +54,29 @@ export class LanguageRegistry {
   }
 }
 
-export const defaultLanguageRegistry = new LanguageRegistry();
+export function createDefaultRegistry(): LanguageRegistry {
+  const tsAdapter = (language: 'ts' | 'tsx' | 'js' | 'jsx'): LanguageAdapter => ({
+    language,
+    extractSymbols: extractTsSymbols,
+    extractImports: extractTsImports,
+    extractCalls: extractTsCalls,
+  });
+
+  return new LanguageRegistry([
+    tsAdapter('ts'),
+    tsAdapter('tsx'),
+    tsAdapter('js'),
+    tsAdapter('jsx'),
+    {
+      language: 'python',
+      extractSymbols: extractPySymbols,
+      extractImports: extractPyImports,
+      extractCalls: extractPyCalls,
+    },
+  ]);
+}
+
+export const defaultLanguageRegistry = createDefaultRegistry();
 
 export interface ParseFileOptions {
   filePath: string;

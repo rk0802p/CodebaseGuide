@@ -349,17 +349,17 @@ Every step has the same fields:
   - Test: Plain call, member call, chained call, `new`, JSX element, call inside callback attributed to the enclosing named symbol.
   - Done when: Goldens match.
 
-- [ ] **5.7 Python symbol extraction**
+- [x] **5.7 Python symbol extraction**
   - Do: Functions, async functions, classes, methods, decorators, module-level constants; docstring first line captured as hint.
   - Verify/Test: Golden match on `py-basic`; nested defs, `@staticmethod`/`@property`, lambdas ignored.
   - Done when: Goldens match.
 
-- [ ] **5.8 Python imports**
+- [x] **5.8 Python imports**
   - Do: `import x`, `from x import y as z`, relative imports (`from . import a`, `from ..pkg import b`), `__init__.py` re-exports, conditional imports flagged.
   - Verify/Test: Each form; relative-level counting; star imports recorded as unresolved-star.
   - Done when: Goldens match.
 
-- [ ] **5.9 Python call sites**
+- [x] **5.9 Python call sites**
   - Do: Call expressions, method calls, decorators as calls, class instantiations.
   - Verify/Test: Golden match; calls inside comprehensions and lambdas attributed correctly.
   - Done when: Goldens match.
