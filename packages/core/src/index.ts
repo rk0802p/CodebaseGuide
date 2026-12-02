@@ -72,6 +72,11 @@ export {
   resolveCloneRefInfo,
 } from './ingestion/git-ref.js';
 export {
+  type DetectedLanguage,
+  detectLanguage,
+  isTestFile,
+} from './ingestion/language-detect.js';
+export {
   InvalidRepoUrlError,
   MAX_REPO_URL_LENGTH,
   type ParsedRepoUrl,

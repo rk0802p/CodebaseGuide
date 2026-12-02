@@ -277,7 +277,7 @@ Every step has the same fields:
   - Test: Each category skipped; symlink escape blocked; normal files kept; counts by reason reported.
   - Done when: Tests green; a "skipped reason" report exists.
 
-- [ ] **4.5 Language detection**
+- [x] **4.5 Language detection**
   - Do: Map extensions/shebangs to languages (MVP: TS, TSX, JS, JSX, Python; others recorded as `other`). Flag test files by path conventions.
   - Verify: Run on fixtures.
   - Test: Extension map; shebang detection; test-file heuristics (`*.test.ts`, `test_*.py`, `__tests__/`).
