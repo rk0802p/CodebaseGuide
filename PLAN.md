@@ -480,7 +480,7 @@ Every step has the same fields:
   - Verify/Test: Fake embedder with crafted vectors returns expected order; repo isolation (another repo's chunks never leak); empty repo returns empty.
   - Done when: Tests green.
 
-- [ ] **7.6 Hybrid fusion (RRF)**
+- [x] **7.6 Hybrid fusion (RRF)**
   - Do: Reciprocal Rank Fusion over FTS + vector results; dedupe by chunk; configurable k and weights.
   - Verify/Test: Known rankings fuse to the expected order; duplicates merged; one empty source still works.
   - Done when: Tests green.

@@ -41,6 +41,16 @@ export {
   type VectorSearchOptions,
   type VectorTextSearchOptions,
 } from './retrieval/vector-search.js';
+export {
+  DEFAULT_FTS_WEIGHT,
+  DEFAULT_RRF_K,
+  DEFAULT_VECTOR_WEIGHT,
+  fuseRrf,
+  type HybridSearchHit,
+  type HybridSearchOptions,
+  type RrfOptions,
+  searchChunksHybrid,
+} from './retrieval/hybrid-rrf.js';
 export { type AppConfig, type AppLimits, loadConfig } from './config.js';
 export {
   type AppDatabase,
