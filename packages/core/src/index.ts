@@ -142,6 +142,11 @@ export {
   type SummarizeRepoResult,
   summarizeRepository,
 } from './summarization/pipeline.js';
+export {
+  type JobBudgetConfig,
+  JobBudgetGuard,
+  type JobBudgetSnapshot,
+} from './summarization/budget.js';
 export { type AppConfig, type AppLimits, loadConfig } from './config.js';
 export {
   type AppDatabase,

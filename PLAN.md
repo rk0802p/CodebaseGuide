@@ -538,7 +538,7 @@ Every step has the same fields:
   - Verify/Test: Change one file in a fixture → only that file's summary, its module's, and the system's invalidate; sibling modules untouched (assert via fake-LLM call counts).
   - Done when: Tests green.
 
-- [ ] **8.7 Budget guard**
+- [x] **8.7 Budget guard**
   - Do: Per-job limits on LLM calls and tokens; when exceeded, degrade gracefully (template summaries for low-importance files, flag `partial`) instead of failing.
   - Verify/Test: Low budget → partial result with flag; importance ordering respected (high-centrality summarized first).
   - Done when: Tests green.
