@@ -9,7 +9,7 @@
 - Ollama: not installed (optional until Phase 3)
 
 ## Current position
-Phase: 7 — Step: 7.4 — Status: complete
+Phase: 7 — Step: 7.5 — Status: complete
 
 ## Completed steps
 | Step | Title | Date | Commit | Tests added | Notes |
@@ -84,7 +84,8 @@ Phase: 7 — Step: 7.4 — Status: complete
 | 7.1 | AST-based chunker | 2026-12-03 | `bf6ac16` | 9 (`packages/core/src/chunking/chunker.test.ts`) | `chunkFile` with AST statement/class splitting, tiny symbol merging, overlap on oversized functions, markdown/config chunking, canonical headers, deterministic IDs across all 5 fixtures |
 | 7.2 | Chunk persistence | 2026-12-03 | `8cac13e` | 1 (`packages/core/src/chunking/persist-chunks.test.ts`) | `persistChunks` idempotent keyed by `content_hash`, preserves existing embeddings/tsv on unchanged chunks, updates only changed chunks |
 | 7.3 | Embedding job | 2026-12-03 | `d300e90` | 3 (`packages/core/src/chunking/embed-chunks.test.ts`) | `embedRepoChunks` resumable batch embedding with content-hash cache hits and early dimension mismatch abort |
-| 7.4 | Full-text search | 2026-12-03 | pending | 2 (`packages/core/src/retrieval/fts.test.ts`) | `populateChunkTsvectors` & `searchChunksFts` with camelCase/snake_case tokenization, ranked results, SQL-injection-safe parameterization |
+| 7.4 | Full-text search | 2026-12-03 | `9c279e8` | 2 (`packages/core/src/retrieval/fts.test.ts`) | `populateChunkTsvectors` & `searchChunksFts` with camelCase/snake_case tokenization, ranked results, SQL-injection-safe parameterization |
+| 7.5 | Vector search | 2026-12-03 | pending | 1 (`packages/core/src/retrieval/vector-search.test.ts`) | `searchChunksVector` & `searchChunksByTextVector` with pgvector cosine distance, repo isolation, top-k limit, empty-repo safety |
 
 ## Gate reports
 ### Gate 0 — Preflight (2026-11-30)

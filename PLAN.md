@@ -475,7 +475,7 @@ Every step has the same fields:
   - Verify/Test: Query `login` finds `loginUser`, `handle_login`; ranking sane on fixtures; SQL-injection-safe parameterization.
   - Done when: Tests green.
 
-- [ ] **7.5 Vector search**
+- [x] **7.5 Vector search**
   - Do: Nearest-neighbor query with repo filter and top-k.
   - Verify/Test: Fake embedder with crafted vectors returns expected order; repo isolation (another repo's chunks never leak); empty repo returns empty.
   - Done when: Tests green.

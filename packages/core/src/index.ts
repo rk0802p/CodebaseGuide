@@ -33,6 +33,14 @@ export {
   splitCodeIdentifier,
   tokenizeForSearch,
 } from './retrieval/fts.js';
+export {
+  DEFAULT_VECTOR_LIMIT,
+  searchChunksByTextVector,
+  searchChunksVector,
+  type VectorSearchHit,
+  type VectorSearchOptions,
+  type VectorTextSearchOptions,
+} from './retrieval/vector-search.js';
 export { type AppConfig, type AppLimits, loadConfig } from './config.js';
 export {
   type AppDatabase,
