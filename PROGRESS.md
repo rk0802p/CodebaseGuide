@@ -9,7 +9,7 @@
 - Ollama: not installed (optional until Phase 3)
 
 ## Current position
-Phase: 4 — Step: 4.8 — Status: in progress
+Phase: 4 — Step: 4.9 — Status: in progress
 
 ## Completed steps
 | Step | Title | Date | Commit | Tests added | Notes |
@@ -54,7 +54,8 @@ Phase: 4 — Step: 4.8 — Status: in progress
 | 4.4 | File walker and ignore rules | 2026-12-03 | `eadb0fe` | 2 (`packages/core/src/ingestion/file-walker.test.ts`) | `walkRepoFiles` with `.gitignore`, binary/minified/generated/lockfile/size filters, symlink confinement, skip report |
 | 4.5 | Language detection | 2026-12-03 | `7f744b5` | 4 (`packages/core/src/ingestion/language-detect.test.ts`) | `detectLanguage` (extension + shebang) and `isTestFile` conventions |
 | 4.6 | Monorepo and workspace detection | 2026-12-03 | `bf6b6f2` | 3 (`packages/core/src/ingestion/workspace-detect.test.ts`) | `detectWorkspaces` for pnpm/npm/yarn/Turbo/Nx/Python + single-root fallback |
-| 4.7 | Persist files idempotently | 2026-12-03 | pending | 2 (`packages/core/src/ingestion/persist-files.test.ts`) | `persistIngestedFiles`, `deleteFilesByPaths`, SHA-256 disk content store |
+| 4.7 | Persist files idempotently | 2026-12-03 | `8077685` | 2 (`packages/core/src/ingestion/persist-files.test.ts`) | `persistIngestedFiles`, `deleteFilesByPaths`, SHA-256 disk content store |
+| 4.8 | Limits and error taxonomy | 2026-12-03 | pending | 4 (`packages/core/src/ingestion/limits.test.ts`) | `maxFileCount`, `maxTotalBytes` (`REPO_TOO_LARGE`), and `subpath` confinement |
 
 ## Gate reports
 ### Gate 0 — Preflight (2026-11-30)

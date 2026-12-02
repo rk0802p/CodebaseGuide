@@ -295,7 +295,7 @@ Every step has the same fields:
   - Test: Idempotent re-ingest; changed file → new hash; removed file marked.
   - Done when: Tests green.
 
-- [ ] **4.8 Limits and error taxonomy**
+- [x] **4.8 Limits and error taxonomy**
   - Do: Enforce max file count/size and total size with typed errors (`REPO_TOO_LARGE`, `REPO_NOT_FOUND`, `REPO_PRIVATE_OR_MISSING`, `CLONE_TIMEOUT`). Provide a "partial index" option stub (`subpath`) that restricts to a subdirectory.
   - Verify: Fixtures just over/under limits.
   - Test: Each limit triggers the right error; `subpath` restricts the walk and rejects traversal.

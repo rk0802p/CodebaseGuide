@@ -4,8 +4,11 @@ import { lstat, readFile, readdir, realpath } from 'node:fs/promises';
 import { extname, join, posix, relative, resolve, sep } from 'node:path';
 import ignore, { type Ignore } from 'ignore';
 import { AppError } from '../errors.js';
+import { RepoNotFoundError, RepoTooLargeError } from './safe-clone.js';
 
 const DEFAULT_MAX_FILE_BYTES = 524_288;
+const DEFAULT_MAX_FILE_COUNT = 10_000;
+const DEFAULT_MAX_TOTAL_BYTES = 200 * 1024 * 1024;
 const MINIFIED_MAX_LINE_LENGTH = 2_000;
 const BINARY_PROBE_BYTES = 8_192;
 const GENERATED_HEADER_BYTES = 1_024;
@@ -126,6 +129,12 @@ export interface WalkReport {
 export interface WalkRepoOptions {
   /** Maximum allowed file size in bytes (defaults to 512 KiB). */
   maxFileBytes?: number;
+  /** Maximum number of kept files before aborting with `REPO_TOO_LARGE`. */
+  maxFileCount?: number;
+  /** Maximum total kept bytes before aborting with `REPO_TOO_LARGE`. */
+  maxTotalBytes?: number;
+  /** Optional subdirectory (relative to repo root) to restrict the walk to. */
+  subpath?: string;
   /** Whether to respect `.gitignore` files (defaults to `true`). */
   respectGitignore?: boolean;
 }
@@ -259,22 +268,91 @@ function isGitignored(
   return false;
 }
 
+function normalizeSubpath(rawSubpath: string): string {
+  const normalized = rawSubpath
+    .trim()
+    .replaceAll('\\', '/')
+    .replace(/^\/+|\/+$/g, '');
+  if (normalized.length === 0 || normalized === '.') {
+    return '';
+  }
+  if (rawSubpath.trim().startsWith('/') || /^[a-zA-Z]:/.test(rawSubpath.trim())) {
+    throw new PathConfinementError(`Subpath must be relative: ${rawSubpath}`);
+  }
+  if (normalized.includes('%') || normalized.includes('..')) {
+    throw new PathConfinementError(`Subpath must not contain traversal segments: ${rawSubpath}`);
+  }
+  const segments = normalized.split('/');
+  if (segments.some((s) => s.length === 0 || s === '.' || s === '..')) {
+    throw new PathConfinementError(`Invalid subpath: ${rawSubpath}`);
+  }
+  return normalized;
+}
+
 /**
  * Walks a cloned repository tree deterministically, applying ignore rules,
  * binary/minified/generated/size filters, `.gitignore` rules, and symlink confinement.
  *
  * @param rootDir - Absolute or relative path to the repository root.
- * @param options - Optional walk configuration (`maxFileBytes`, `respectGitignore`).
+ * @param options - Optional walk configuration (`maxFileBytes`, `maxFileCount`, `maxTotalBytes`, `subpath`, `respectGitignore`).
  * @returns Kept files and a detailed skipped-reason report.
+ * @throws {RepoTooLargeError} When `maxFileCount` or `maxTotalBytes` is exceeded.
+ * @throws {PathConfinementError} When `subpath` attempts traversal or escapes root.
+ * @throws {RepoNotFoundError} When `subpath` does not exist or is not a directory.
  */
 export async function walkRepoFiles(
   rootDir: string,
   options: WalkRepoOptions = {},
 ): Promise<WalkReport> {
   const maxFileBytes = options.maxFileBytes ?? DEFAULT_MAX_FILE_BYTES;
+  const maxFileCount = options.maxFileCount ?? DEFAULT_MAX_FILE_COUNT;
+  const maxTotalBytes = options.maxTotalBytes ?? DEFAULT_MAX_TOTAL_BYTES;
   const respectGitignore = options.respectGitignore ?? true;
   const resolvedRoot = resolve(rootDir);
   const rootRealPath = await realpath(resolvedRoot);
+
+  const normalizedSubpath = options.subpath !== undefined ? normalizeSubpath(options.subpath) : '';
+  let startDir = resolvedRoot;
+  const initialMatchers: ScopedMatcher[] = [];
+
+  if (normalizedSubpath.length > 0) {
+    startDir = resolve(resolvedRoot, normalizedSubpath);
+    const relCheck = relative(resolvedRoot, startDir);
+    if (relCheck.startsWith('..')) {
+      throw new PathConfinementError(`Subpath escapes repository root: ${options.subpath}`);
+    }
+
+    let subStat: import('node:fs').Stats;
+    try {
+      subStat = await lstat(startDir);
+    } catch {
+      throw new RepoNotFoundError(`Subpath does not exist in repository: ${normalizedSubpath}`);
+    }
+    if (subStat.isSymbolicLink() || !subStat.isDirectory()) {
+      throw new PathConfinementError(
+        `Subpath must be a non-symlink directory: ${normalizedSubpath}`,
+      );
+    }
+    const subRealPath = await realpath(startDir);
+    if (!isInsideRoot(subRealPath, rootRealPath)) {
+      throw new PathConfinementError(`Subpath escapes repository root: ${options.subpath}`);
+    }
+
+    if (respectGitignore) {
+      const rootMatcher = await loadGitignoreMatcher(resolvedRoot);
+      if (rootMatcher) {
+        initialMatchers.push({ baseRelDir: '', matcher: rootMatcher });
+      }
+      const subParts = normalizedSubpath.split('/');
+      for (let i = 0; i < subParts.length - 1; i++) {
+        const prefixRel = subParts.slice(0, i + 1).join('/');
+        const parentMatcher = await loadGitignoreMatcher(resolve(resolvedRoot, prefixRel));
+        if (parentMatcher) {
+          initialMatchers.push({ baseRelDir: prefixRel, matcher: parentMatcher });
+        }
+      }
+    }
+  }
 
   const files: WalkedFile[] = [];
   const skippedCounts = createEmptySkipCounts();
@@ -408,6 +486,17 @@ export async function walkRepoFiles(
       const contentHash = createHash('sha256').update(buf).digest('hex');
       const lineCount = countLines(text);
 
+      if (files.length >= maxFileCount) {
+        throw new RepoTooLargeError(
+          `Repository kept file count exceeds maximum limit of ${maxFileCount}`,
+        );
+      }
+      if (totalKeptBytes + buf.length > maxTotalBytes) {
+        throw new RepoTooLargeError(
+          `Repository kept size exceeds maximum limit of ${maxTotalBytes} bytes`,
+        );
+      }
+
       files.push({
         relativePath: relPath,
         absolutePath: absPath,
@@ -420,7 +509,7 @@ export async function walkRepoFiles(
     }
   }
 
-  await walkDir(resolvedRoot, '', []);
+  await walkDir(startDir, normalizedSubpath, initialMatchers);
 
   let totalSkipped = 0;
   for (const count of Object.values(skippedCounts)) {
