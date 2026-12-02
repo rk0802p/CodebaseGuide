@@ -23,6 +23,16 @@ export {
   type EmbedChunksSummary,
   embedRepoChunks,
 } from './chunking/embed-chunks.js';
+export {
+  DEFAULT_FTS_LIMIT,
+  type FtsSearchHit,
+  type FtsSearchOptions,
+  type PopulateTsvOptions,
+  populateChunkTsvectors,
+  searchChunksFts,
+  splitCodeIdentifier,
+  tokenizeForSearch,
+} from './retrieval/fts.js';
 export { type AppConfig, type AppLimits, loadConfig } from './config.js';
 export {
   type AppDatabase,

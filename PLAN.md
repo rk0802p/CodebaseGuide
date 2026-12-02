@@ -470,7 +470,7 @@ Every step has the same fields:
   - Verify/Test: Fake embedder: only new chunks embedded; crash mid-way then resume completes without duplicates; dimension mismatch aborts early.
   - Done when: Tests green.
 
-- [ ] **7.4 Full-text search**
+- [x] **7.4 Full-text search**
   - Do: Populate `tsv` with code-aware tokenization (split camelCase/snake_case into tokens, keep original identifiers); query function returning ranked chunks.
   - Verify/Test: Query `login` finds `loginUser`, `handle_login`; ranking sane on fixtures; SQL-injection-safe parameterization.
   - Done when: Tests green.
