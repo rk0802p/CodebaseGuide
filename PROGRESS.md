@@ -9,7 +9,7 @@
 - Ollama: not installed (optional until Phase 3)
 
 ## Current position
-Phase: 8 — Step: 8.5 — Status: complete
+Phase: 8 — Step: 8.6 — Status: complete
 
 ## Completed steps
 | Step | Title | Date | Commit | Tests added | Notes |
@@ -94,7 +94,8 @@ Phase: 8 — Step: 8.5 — Status: complete
 | 8.2 | Symbol summarizer (lazy) | 2026-12-03 | `ffdc6d0` | 1 (`packages/core/src/summarization/symbol-summarizer.test.ts`) | `summarizeSymbol` lazy on-demand summarizer with `input_hash + prompt_version` caching, invalidation on code change, and budget guard degradation |
 | 8.3 | File summarizer | 2026-12-03 | `4d1a2fe` | 2 (`packages/core/src/summarization/file-summarizer.test.ts`) | `summarizeFile` with barrel/tiny-config skip rules, Merkle dependency-hash caching, and budget guard fallback |
 | 8.4 | Module summarizer and naming | 2026-12-03 | `cba7888` | 2 (`packages/core/src/summarization/module-summarizer.test.ts`) | `summarizeModule` & `ensureUniqueModuleName` enforcing ≤3-word unique module names, centrality ordering, caching |
-| 8.5 | System overview | 2026-12-03 | pending | 1 (`packages/core/src/summarization/system-summarizer.test.ts`) | `summarizeSystem` & `filterExistingTopModules` cross-checking module names against real modules, Merkle caching |
+| 8.5 | System overview | 2026-12-03 | `8715671` | 1 (`packages/core/src/summarization/system-summarizer.test.ts`) | `summarizeSystem` & `filterExistingTopModules` cross-checking module names against real modules, Merkle caching |
+| 8.6 | Invalidation (Merkle-style) | 2026-12-03 | pending | 1 (`packages/core/src/summarization/merkle-invalidation.test.ts`) | `summarizeRepository` Merkle DAG (`file -> module -> system`), verified single-file edit invalidates only owning module + system |
 
 ## Gate reports
 ### Gate 0 — Preflight (2026-11-30)

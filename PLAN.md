@@ -533,7 +533,7 @@ Every step has the same fields:
   - Verify/Test: Schema; includes only modules that exist (cross-check names).
   - Done when: Tests green.
 
-- [ ] **8.6 Invalidation (Merkle-style)**
+- [x] **8.6 Invalidation (Merkle-style)**
   - Do: Summary `input_hash` combines the item's content hash and its inputs' hashes so changes propagate upward only as far as needed.
   - Verify/Test: Change one file in a fixture → only that file's summary, its module's, and the system's invalidate; sibling modules untouched (assert via fake-LLM call counts).
   - Done when: Tests green.

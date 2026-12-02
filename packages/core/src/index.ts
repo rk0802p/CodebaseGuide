@@ -134,6 +134,14 @@ export {
   type SystemModuleSummaryInput,
   summarizeSystem,
 } from './summarization/system-summarizer.js';
+export {
+  type RepoFileInput,
+  type RepoModuleInput,
+  type SummarizeRepoInput,
+  type SummarizeRepoOptions,
+  type SummarizeRepoResult,
+  summarizeRepository,
+} from './summarization/pipeline.js';
 export { type AppConfig, type AppLimits, loadConfig } from './config.js';
 export {
   type AppDatabase,
