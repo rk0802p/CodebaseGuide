@@ -9,7 +9,7 @@
 - Ollama: not installed (optional until Phase 3)
 
 ## Current position
-Phase: 8 — Step: 8.2 — Status: complete
+Phase: 8 — Step: 8.3 — Status: complete
 
 ## Completed steps
 | Step | Title | Date | Commit | Tests added | Notes |
@@ -91,7 +91,8 @@ Phase: 8 — Step: 8.2 — Status: complete
 | 7.8 | Retrieval evaluation harness | 2026-12-03 | `ecab7e0` | 2 (`packages/core/src/retrieval/eval-harness.test.ts`) | `eval/repos/shop-api`, `eval/golden/shop-api.json` (22 questions), `eval/run-retrieval.ts`, `eval/baseline.json`, `pnpm eval:retrieval` |
 | 7.9 | Retrieval quality bar | 2026-12-03 | `e818bd1` | CI check (`pnpm eval:retrieval -- --enforce-bar`) | FTS stopword filtering + multi-word OR query + deterministic tie-breaking raised `Recall@5` 0.409→0.909, `Recall@10` 0.773→1.000, `MRR` 0.293→0.549; CI regression gate added |
 | 8.1 | Summary prompts and schemas | 2026-12-03 | `8688773` | 3 (`packages/core/src/summarization/prompts.test.ts`) | Versioned `v1` prompts (`summary-{symbol,file,module,system}.md`) with delimited untrusted data blocks, sanitizer, Zod schemas, snapshots |
-| 8.2 | Symbol summarizer (lazy) | 2026-12-03 | pending | 1 (`packages/core/src/summarization/symbol-summarizer.test.ts`) | `summarizeSymbol` lazy on-demand summarizer with `input_hash + prompt_version` caching, invalidation on code change, and budget guard degradation |
+| 8.2 | Symbol summarizer (lazy) | 2026-12-03 | `ffdc6d0` | 1 (`packages/core/src/summarization/symbol-summarizer.test.ts`) | `summarizeSymbol` lazy on-demand summarizer with `input_hash + prompt_version` caching, invalidation on code change, and budget guard degradation |
+| 8.3 | File summarizer | 2026-12-03 | pending | 2 (`packages/core/src/summarization/file-summarizer.test.ts`) | `summarizeFile` with barrel/tiny-config skip rules, Merkle dependency-hash caching, and budget guard fallback |
 
 ## Gate reports
 ### Gate 0 — Preflight (2026-11-30)

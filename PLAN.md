@@ -518,7 +518,7 @@ Every step has the same fields:
   - Verify/Test: Fake LLM: second call = cache hit; changed code → new summary; budget guard consulted.
   - Done when: Tests green.
 
-- [ ] **8.3 File summarizer**
+- [x] **8.3 File summarizer**
   - Do: Summarize each file from its symbols' signatures (and symbol summaries when available), imports, and exports. Skip trivial files (tiny config, barrel files) with a template summary.
   - Verify/Test: Skip rules; cache; input hash includes dependencies' hashes appropriately.
   - Done when: Tests green.

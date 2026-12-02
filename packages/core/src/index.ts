@@ -106,6 +106,16 @@ export {
   type SummaryBudgetGuard,
   summarizeSymbol,
 } from './summarization/symbol-summarizer.js';
+export {
+  computeFileSummaryInputHash,
+  evaluateFileSkipRule,
+  type FileDependencyInput,
+  type FileSymbolSummaryInput,
+  type SummarizeFileInput,
+  type SummarizeFileOptions,
+  type SummarizeFileResult,
+  summarizeFile,
+} from './summarization/file-summarizer.js';
 export { type AppConfig, type AppLimits, loadConfig } from './config.js';
 export {
   type AppDatabase,
