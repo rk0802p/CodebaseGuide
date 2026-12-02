@@ -1,0 +1,1 @@
+ALTER TABLE "files" ADD COLUMN "centrality" double precision DEFAULT 0 NOT NULL;

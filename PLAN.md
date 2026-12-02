@@ -428,7 +428,7 @@ Every step has the same fields:
   - Verify/Test: Synthetic graphs: cycle, diamond, disconnected, fan-out above cap (truncated and flagged), confidence filter, depth limit.
   - Done when: Tests green; no unbounded traversals.
 
-- [ ] **6.9 Importance (centrality)**
+- [x] **6.9 Importance (centrality)**
   - Do: PageRank over the file-level import+call graph, excluding tests and generated files; store `centrality` per file.
   - Verify/Test: On a synthetic hub-and-spoke graph the hub ranks highest; deterministic across runs; disconnected nodes get baseline score.
   - Done when: Tests green.
