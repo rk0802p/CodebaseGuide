@@ -403,7 +403,7 @@ Every step has the same fields:
   - Verify/Test: Goldens; confidence ordering (exact import 0.9+, name-only ≤ 0.4); ambiguous multi-candidates produce multiple low-confidence edges capped at N.
   - Done when: Tests green.
 
-- [ ] **6.4 Call edges persisted**
+- [x] **6.4 Call edges persisted**
   - Do: Persist `calls` edges symbol→symbol with confidence and method; idempotent.
   - Verify/Test: Re-run is idempotent; counts per fixture match goldens.
   - Done when: Tests green.

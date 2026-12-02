@@ -9,7 +9,7 @@
 - Ollama: not installed (optional until Phase 3)
 
 ## Current position
-Phase: 6 — Step: 6.3 — Status: completed
+Phase: 6 — Step: 6.4 — Status: completed
 
 ## Completed steps
 | Step | Title | Date | Commit | Tests added | Notes |
@@ -71,7 +71,8 @@ Phase: 6 — Step: 6.3 — Status: completed
 | 5.12 | Parser audit on a real repo | 2026-12-03 | `921b1ca` | n/a (audit) | Audited `sindresorhus/p-limit` (6 files, 47 symbols, 0% failed) and `pallets/itsdangerous` (15 files, 169 symbols, 0% failed); 20/20 (100%) sampled symbols accurate |
 | 6.1 | Import resolution | 2026-12-03 | `937d254` | 6 (`packages/core/src/graph/import-resolver.test.ts`) | `ImportResolver`: relative, ext/`index`, TS-ESM `.js` remap, `tsconfig` `paths`/`baseUrl`, workspace packages, Python relative/absolute, external/unresolved, ambiguity logging |
 | 6.2 | Import edges | 2026-12-03 | `97666f8` | 2 (`packages/core/src/graph/import-edges.test.ts`) | `buildImportEdges`: deterministic `file -> file` & `file -> external` edges, `typeOnly` meta flags, cycle-safe linear pass, 5 fixture goldens |
-| 6.3 | Call resolution heuristics | 2026-12-03 | pending | 3 (`packages/core/src/graph/call-resolver.test.ts`) | `resolveCalls`: priority order (`same_scope` 1.0 > `imported_symbol` 0.9+ > `member_instance` 0.75 > `name_fallback` <= 0.4), capped ambiguous candidates, `py-basic` golden |
+| 6.3 | Call resolution heuristics | 2026-12-03 | `fca6219` | 3 (`packages/core/src/graph/call-resolver.test.ts`) | `resolveCalls`: priority order (`same_scope` 1.0 > `imported_symbol` 0.9+ > `member_instance` 0.75 > `name_fallback` <= 0.4), capped ambiguous candidates, `py-basic` golden |
+| 6.4 | Call edges persisted | 2026-12-03 | pending | 2 (`packages/core/src/graph/persist-edges.test.ts`) | `persistRepoEdgesByKind` & `persistCallEdges`: transactional idempotent replacement on `edges`, verified against `ts-basic` and `py-basic` |
 
 ## Gate reports
 ### Gate 0 — Preflight (2026-11-30)
