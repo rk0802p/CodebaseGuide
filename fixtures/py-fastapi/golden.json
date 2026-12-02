@@ -8,7 +8,7 @@
         {
           "name": "app",
           "qualifiedName": "app",
-          "kind": "const",
+          "kind": "constant",
           "signature": "app = FastAPI()",
           "startLine": 3,
           "endLine": 3,

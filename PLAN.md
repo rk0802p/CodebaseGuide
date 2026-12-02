@@ -331,19 +331,19 @@ Every step has the same fields:
   - Test: A fixture sanity test ensures every golden file path exists.
   - Done when: Goldens committed and cross-checked.
 
-- [ ] **5.4 TS/JS symbol extraction**
+- [x] **5.4 TS/JS symbol extraction**
   - Do: Functions, arrow functions assigned to consts, classes, methods, interfaces, type aliases, enums, exported consts; record name, qualified name, kind, signature (first line), `exported`, start/end lines, parent.
   - Verify: Compare to goldens.
   - Test: Golden match on `ts-basic`; edge cases: default exports, overloads, nested functions, class expressions, decorators, TSX components.
   - Done when: Goldens match exactly.
 
-- [ ] **5.5 TS/JS imports and exports**
+- [x] **5.5 TS/JS imports and exports**
   - Do: ESM `import`/`export … from`, re-exports, `import type`, CommonJS `require`, dynamic `import('literal')`. Record specifier, imported names, type-only flag.
   - Verify: Compare to goldens.
   - Test: Each import form; `export * from`; side-effect imports; non-literal dynamic import recorded as unresolved.
   - Done when: Goldens match.
 
-- [ ] **5.6 TS/JS call sites**
+- [x] **5.6 TS/JS call sites**
   - Do: Record call expressions with callee text, enclosing symbol, line; capture member calls (`a.b()`), `new X()`, tagged templates, JSX component usage as calls.
   - Verify: Compare to goldens.
   - Test: Plain call, member call, chained call, `new`, JSX element, call inside callback attributed to the enclosing named symbol.

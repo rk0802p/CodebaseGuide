@@ -35,7 +35,7 @@
         {
           "name": "DEFAULT_ROLE",
           "qualifiedName": "DEFAULT_ROLE",
-          "kind": "const",
+          "kind": "constant",
           "signature": "export const DEFAULT_ROLE = Role.Member;",
           "startLine": 14,
           "endLine": 14,

@@ -9,7 +9,7 @@
 - Ollama: not installed (optional until Phase 3)
 
 ## Current position
-Phase: 5 — Step: 5.3 — Status: completed
+Phase: 5 — Step: 5.6 — Status: completed
 
 ## Completed steps
 | Step | Title | Date | Commit | Tests added | Notes |
@@ -59,7 +59,10 @@ Phase: 5 — Step: 5.3 — Status: completed
 | 4.9 | Ingest CLI and E2E | 2026-12-03 | `141b56c` | 2 (`packages/core/src/ingestion/ingest-repo.test.ts`) | `ingestRepository`, `scripts/ingest.ts` (`pnpm ingest`), E2E fixture + manual `octocat/Hello-World` run (`7fd1a60`) |
 | 5.1 | Spike: choose the tree-sitter binding | 2026-12-03 | `f63e9bc` | n/a | Compared `web-tree-sitter@0.22.6` + `tree-sitter-wasms@0.1.13` (150 ms / 500 files, 0 build scripts) vs native `tree-sitter` (101 ms, `ERESOLVE`/4 `node-gyp-build` scripts); recorded `D-005` |
 | 5.2 | Parser infrastructure | 2026-12-03 | `2290ee1` | 3 (`packages/core/src/parsing/infrastructure.test.ts`) | `LanguageRegistry`, `loadGrammar` WASM cache, `withParsedTree` + `parseFile` tolerant partial-tree handling |
-| 5.3 | Fixture corpus with golden outputs | 2026-12-03 | pending | 1 (`packages/core/src/parsing/fixtures.test.ts`) | Hand-authored `fixtures/{ts-basic,ts-express,next-app,py-basic,py-fastapi}` + `golden.json` cross-checked against source |
+| 5.3 | Fixture corpus with golden outputs | 2026-12-03 | `991d309` | 1 (`packages/core/src/parsing/fixtures.test.ts`) | Hand-authored `fixtures/{ts-basic,ts-express,next-app,py-basic,py-fastapi}` + `golden.json` cross-checked against source |
+| 5.4 | TS/JS symbol extraction | 2026-12-03 | pending | 2 (`packages/core/src/parsing/ts-symbols.test.ts`) | `extractTsSymbols`: functions, arrow consts, classes, methods, interfaces, type aliases, enums, exported consts; goldens exact |
+| 5.5 | TS/JS imports and exports | 2026-12-03 | pending | 2 (`packages/core/src/parsing/ts-imports.test.ts`) | `extractTsImports`: ESM, `import type`, re-exports, `require()`, literal & unresolved dynamic `import()`; goldens exact |
+| 5.6 | TS/JS call sites | 2026-12-03 | pending | 2 (`packages/core/src/parsing/ts-calls.test.ts`) | `extractTsCalls`: plain, member, chained, `new`, tagged templates, JSX, callback enclosure; goldens exact |
 
 ## Gate reports
 ### Gate 0 — Preflight (2026-11-30)

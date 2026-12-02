@@ -8,7 +8,7 @@
         {
           "name": "__all__",
           "qualifiedName": "__all__",
-          "kind": "const",
+          "kind": "constant",
           "signature": "__all__ = [\"Task\"]",
           "startLine": 3,
           "endLine": 3,
@@ -33,7 +33,7 @@
         {
           "name": "TASK_PREFIX",
           "qualifiedName": "TASK_PREFIX",
-          "kind": "const",
+          "kind": "constant",
           "signature": "TASK_PREFIX = \"T-\"",
           "startLine": 3,
           "endLine": 3,
