@@ -418,7 +418,7 @@ Every step has the same fields:
   - Verify/Test: Fixture tests link to the right targets; test files excluded from "importance" later.
   - Done when: Tests green.
 
-- [ ] **6.7 Entrypoint detection**
+- [x] **6.7 Entrypoint detection**
   - Do: Detect: Next.js app/pages routes and route handlers; Express/Fastify/Koa routes (`app.get('/x', handler)`); FastAPI/Flask decorators; `package.json` `bin`/`main`; Python `if __name__ == "__main__"` and `console_scripts`; CLI parsers (commander/yargs/click/argparse) where simple. Store as `routes_to` edges and an `entrypoints` view with type + label (e.g. `POST /login`).
   - Verify/Test: Golden entrypoint lists for `ts-express`, `next-app`, `py-fastapi`; no false entrypoints in `ts-basic`.
   - Done when: Goldens match.

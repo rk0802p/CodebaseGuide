@@ -9,7 +9,7 @@
 - Ollama: not installed (optional until Phase 3)
 
 ## Current position
-Phase: 6 — Step: 6.6 — Status: completed
+Phase: 6 — Step: 6.7 — Status: completed
 
 ## Completed steps
 | Step | Title | Date | Commit | Tests added | Notes |
@@ -74,7 +74,8 @@ Phase: 6 — Step: 6.6 — Status: completed
 | 6.3 | Call resolution heuristics | 2026-12-03 | `fca6219` | 3 (`packages/core/src/graph/call-resolver.test.ts`) | `resolveCalls`: priority order (`same_scope` 1.0 > `imported_symbol` 0.9+ > `member_instance` 0.75 > `name_fallback` <= 0.4), capped ambiguous candidates, `py-basic` golden |
 | 6.4 | Call edges persisted | 2026-12-03 | `853caaf` | 2 (`packages/core/src/graph/persist-edges.test.ts`) | `persistRepoEdgesByKind` & `persistCallEdges`: transactional idempotent replacement on `edges`, verified against `ts-basic` and `py-basic` |
 | 6.5 | Inheritance edges | 2026-12-03 | `dc20a80` | 2 (`packages/core/src/graph/inheritance-edges.test.ts`) | `extractInheritanceFromAst` & `buildInheritanceEdges`: TS `extends`/`implements` & Python multiple inheritance, unresolved/external base recording |
-| 6.6 | Test-to-code links | 2026-12-03 | pending | 2 (`packages/core/src/graph/test-links.test.ts`) | `buildTestLinks`: `tests` edges from test files to imported files/symbols + low-confidence naming-heuristic fallback |
+| 6.6 | Test-to-code links | 2026-12-03 | `873f7e8` | 2 (`packages/core/src/graph/test-links.test.ts`) | `buildTestLinks`: `tests` edges from test files to imported files/symbols + low-confidence naming-heuristic fallback |
+| 6.7 | Entrypoint detection | 2026-12-03 | pending | 2 (`packages/core/src/graph/entrypoints.test.ts`) | `detectEntrypoints`: Next.js app/pages, Express/Fastify/Koa, FastAPI/Flask, `package.json` `bin`/`main`, Python `__main__`, CLI parsers + `routes_to` edges; goldens match, 0 false positives in `ts-basic` |
 
 ## Gate reports
 ### Gate 0 — Preflight (2026-11-30)
