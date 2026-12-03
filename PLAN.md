@@ -560,7 +560,7 @@ Every step has the same fields:
   - Verify/Test: Legal transitions allowed, illegal rejected; terminal states final.
   - Done when: Tests green.
 
-- [ ] **9.2 Queue and worker process**
+- [x] **9.2 Queue and worker process**
   - Do: `pg-boss` queue on Postgres; worker consumes jobs; concurrency from config; graceful shutdown (`boss.stop({ graceful: true })` finishes active jobs or leaves queued jobs persisted).
   - Verify/Test: Enqueue → worker runs stub stages → job done (integration test with `codetour_test`); shutdown mid-job leaves no stuck job and jobs survive restart.
   - Done when: Tests green.

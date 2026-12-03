@@ -38,6 +38,7 @@ const envSchema = z.object({
   CLONE_TIMEOUT_MS: z.coerce.number().int().positive().default(60_000),
   PARSE_TIMEOUT_MS: z.coerce.number().int().positive().default(5_000),
   PER_JOB_LLM_TOKEN_BUDGET: z.coerce.number().int().positive().default(500_000),
+  WORKER_CONCURRENCY: z.coerce.number().int().positive().max(32).default(2),
   LOG_LEVEL: z.enum(['fatal', 'error', 'warn', 'info', 'debug', 'trace', 'silent']).default('info'),
 });
 
@@ -66,6 +67,7 @@ export interface AppConfig {
     readonly cerebras: string | undefined;
   };
   readonly limits: AppLimits;
+  readonly workerConcurrency: number;
   readonly logLevel: 'fatal' | 'error' | 'warn' | 'info' | 'debug' | 'trace' | 'silent';
 }
 
@@ -110,6 +112,7 @@ export function loadConfig(env: Record<string, string | undefined> = process.env
       parseTimeoutMs: d.PARSE_TIMEOUT_MS,
       perJobLlmTokenBudget: d.PER_JOB_LLM_TOKEN_BUDGET,
     },
+    workerConcurrency: d.WORKER_CONCURRENCY,
     logLevel: d.LOG_LEVEL,
   };
 }

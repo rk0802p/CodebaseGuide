@@ -187,6 +187,29 @@ export {
   type UpdateJobProgressInput,
   UpdateJobProgressInputSchema,
 } from './jobs/job-store.js';
+export {
+  createJobQueue,
+  INDEX_REPO_QUEUE,
+  type IndexRepoJobPayload,
+  IndexRepoJobPayloadSchema,
+  type JobQueueClient,
+  type JobQueueOptions,
+  type JobQueueStopOptions,
+} from './jobs/queue.js';
+export {
+  ACTIVE_EXECUTION_STAGES,
+  type ActiveExecutionStage,
+  createStubStageHandlers,
+  runJobPipeline,
+  type RunJobPipelineOptions,
+  type StageContext,
+  type StageHandler,
+  type StageHandlers,
+  startWorkerConsumer,
+  type StartWorkerConsumerOptions,
+  type StubStageHandlersOptions,
+  type WorkerConsumerHandle,
+} from './jobs/worker-runner.js';
 export { type AppConfig, type AppLimits, loadConfig } from './config.js';
 export {
   type AppDatabase,
