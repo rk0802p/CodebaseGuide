@@ -555,7 +555,7 @@ Every step has the same fields:
 
 ## Phase 9 — Pipeline orchestration and jobs
 
-- [ ] **9.1 Job model and state machine**
+- [x] **9.1 Job model and state machine**
   - Do: States: `queued → cloning → parsing → graphing → indexing → summarizing → planning → verifying → done | failed | cancelled`. Persist state, stage progress, error code, timestamps.
   - Verify/Test: Legal transitions allowed, illegal rejected; terminal states final.
   - Done when: Tests green.

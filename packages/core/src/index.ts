@@ -157,6 +157,36 @@ export {
   type RepoMentionCorpus,
   type RepoMentionIndex,
 } from './summarization/mention-checker.js';
+export {
+  assertLegalJobTransition,
+  InvalidJobTransitionError,
+  isLegalJobTransition,
+  isTerminalJobStatus,
+  JOB_STATES,
+  type JobStage,
+  JobStageSchema,
+  type JobStatus,
+  JobStatusSchema,
+  LEGAL_JOB_TRANSITIONS,
+  PIPELINE_STAGES,
+  STAGE_DEFAULT_PROGRESS,
+  TERMINAL_JOB_STATES,
+} from './jobs/state-machine.js';
+export {
+  createJob,
+  type CreateJobInput,
+  CreateJobInputSchema,
+  getJobById,
+  JobNotFoundError,
+  type JobRecord,
+  listJobsByRepo,
+  transitionJob,
+  type TransitionJobOptions,
+  TransitionJobOptionsSchema,
+  updateJobProgress,
+  type UpdateJobProgressInput,
+  UpdateJobProgressInputSchema,
+} from './jobs/job-store.js';
 export { type AppConfig, type AppLimits, loadConfig } from './config.js';
 export {
   type AppDatabase,
