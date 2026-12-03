@@ -275,6 +275,56 @@ export {
   upsertLlmCache,
 } from './db/repositories.js';
 export {
+  type CitationParseErrorCode,
+  formatCitation,
+  InvalidCitationError,
+  normalizeCitation,
+  normalizeCitationPath,
+  parseCitation,
+  type ParseCitationOptions,
+} from './citations/citation.js';
+export {
+  buildCitationVerificationCorpus,
+  type CitationVerificationCorpus,
+  type CitationVerificationFailureCode,
+  type CitationVerificationResult,
+  DEFAULT_MAX_CITATION_RANGE_LINES,
+  type VerifiedFileEntry,
+  type VerifiedSymbolEntry,
+  type VerifyCitationOptions,
+  verifyCitation,
+  verifyCitations,
+} from './citations/verifier.js';
+export {
+  type ChatAnswer,
+  ChatAnswerSchema,
+  type RawLlmChatAnswer,
+  RawLlmChatAnswerSchema,
+  type RawLlmClaim,
+  RawLlmClaimSchema,
+  renderChatAnswer,
+  type VerifiedChatAnswer,
+} from './chat/schemas.js';
+export {
+  CHAT_GROUNDED_PROMPT_NAME,
+  type ChatContextBlock,
+  type ChatHistoryTurn,
+  formatChatContextBlocks,
+  type RenderChatPromptInput,
+  type RenderedChatPrompt,
+  renderChatPrompt,
+} from './chat/prompts.js';
+export {
+  answerRepoQuestion,
+  type AnswerRepoQuestionOptions,
+  type AnswerRepoQuestionResult,
+  applyUnverifiedClaimPolicy,
+  DEFAULT_CHAT_CONTEXT_TOKEN_BUDGET,
+  DEFAULT_CHAT_TOP_K,
+  renderVerifiedChatAnswer,
+  rewriteFollowUpQuery,
+} from './chat/orchestrator.js';
+export {
   type Citation,
   CitationSchema,
   type Claim,

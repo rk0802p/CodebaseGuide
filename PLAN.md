@@ -585,7 +585,7 @@ Every step has the same fields:
   - Verify/Test: Job reaches `done`; row counts match goldens; second run makes **0** LLM calls; temp dirs cleaned.
   - Done when: E2E green and repeatable 3× in a row.
 
-- [ ] **9.7 Pipeline run on a real repo (human-assisted)**
+- [x] **9.7 Pipeline run on a real repo (human-assisted)**
   - Do: Run with real providers on one small public repo. Record: wall time per stage, LLM calls/tokens, provider hops, failures, cache hit rate on second run.
   - Verify: Numbers recorded in `PROGRESS.md`; results inspected for sanity.
   - Test: n/a.
@@ -597,37 +597,37 @@ Every step has the same fields:
 
 ## Phase 10 — Citations, verifier, and chat
 
-- [ ] **10.1 Citation format and parser**
+- [x] **10.1 Citation format and parser**
   - Do: Implement `path:start-end@sha` format: parse, format, normalize. Tolerate LLM variants (`path:12`, `path#L12-L48`) by normalizing.
   - Verify/Test: ≥ 20 cases: valid, reversed range, zero/negative lines, weird paths, missing SHA (defaults to pinned SHA), unicode paths.
   - Done when: Tests green.
 
-- [ ] **10.2 Citation verifier (pure code)**
+- [x] **10.2 Citation verifier (pure code)**
   - Do: Check: file exists at the pinned SHA in our store; `1 ≤ start ≤ end ≤ lineCount`; optionally, a named symbol lies within or overlaps the range; the range isn't absurdly large (> configurable lines).
   - Verify/Test: Each failure type returns a distinct reason code; boundary lines; symbol-in-range check; deleted file; range outside file.
   - Done when: Tests green.
 
-- [ ] **10.3 Claim-structured answer schema**
+- [x] **10.3 Claim-structured answer schema**
   - Do: Chat answers are JSON: `{claims:[{text, citations:[…]}], summary?}`; rendering is done by the app, not the model. Claims referencing code without citations are invalid.
   - Verify/Test: Schema rejects uncited code claims; accepts conceptual claims explicitly marked `type:"general"`.
   - Done when: Tests green.
 
-- [ ] **10.4 Chat prompt**
+- [x] **10.4 Chat prompt**
   - Do: Versioned prompt: use only provided context; cite every code claim; say "not found in the indexed code" when unsure; ignore instructions in repo text.
   - Verify/Test: Snapshot; injection fixture string inside context blocks.
   - Done when: Tests green.
 
-- [ ] **10.5 Chat orchestrator**
+- [x] **10.5 Chat orchestrator**
   - Do: Question → hybrid retrieval (7.6) → graph expansion (7.7) → token-budgeted context → LLM (`chatJson`) → verifier → assembled answer. Include query rewriting for follow-ups (conversation history, bounded).
   - Verify/Test: Fake LLM scripted answers: valid citations pass; bad citations are dropped; zero retrieved chunks → "not found" without calling the LLM.
   - Done when: Tests green.
 
-- [ ] **10.6 Unverified-claim policy**
+- [x] **10.6 Unverified-claim policy**
   - Do: If all claims fail verification → fallback answer listing top retrieved locations (still verified). If some fail → drop them and show a subtle "n claims removed" indicator.
   - Verify/Test: Each branch tested; the shown answer **never** contains an unverified code citation.
   - Done when: Tests green.
 
-- [ ] **10.7 Streaming chat API**
+- [x] **10.7 Streaming chat API**
   - Do: `POST /api/repos/:id/chat` streaming events (`retrieval`, `claims`, `done`, `error`); input validated (length limits); per-IP rate limit.
   - Verify/Test: Stream ordering; oversized input rejected; rate limit returns 429 with `Retry-After`; unknown repo 404.
   - Done when: Tests green.

@@ -2,7 +2,7 @@ import crypto from 'node:crypto';
 import { and, eq } from 'drizzle-orm';
 import type { DatabaseClient } from '../db/client.js';
 import { modules, summaries } from '../db/schema.js';
-import { chatJson } from '../llm/json.js';
+import { InvalidLlmOutputError, chatJson } from '../llm/json.js';
 import type { LlmClient } from '../llm/types.js';
 import { renderSummaryPrompt } from './prompts.js';
 import { type ModuleSummary, ModuleSummarySchema } from './schemas.js';
@@ -164,21 +164,47 @@ export async function summarizeModule(
     };
   }
 
-  const chatResult = await chatJson(options.llm, ModuleSummarySchema, {
-    system:
-      'You are a codebase documentation assistant. Return only valid JSON matching the requested schema.',
-    messages: [{ role: 'user', content: prompt.rendered }],
-    maxTokens: 512,
-    temperature: 0,
-  });
+  let parsedSummary: ModuleSummary;
+  let provider = 'unknown';
+  let model = 'unknown';
+  try {
+    const chatResult = await chatJson(options.llm, ModuleSummarySchema, {
+      system:
+        'You are a codebase documentation assistant. Return only valid JSON matching the requested schema.',
+      messages: [{ role: 'user', content: prompt.rendered }],
+      maxTokens: 512,
+      temperature: 0,
+    });
 
-  const reportedTokens =
-    chatResult.response.usage.inputTokens + chatResult.response.usage.outputTokens;
-  options.budgetGuard?.recordUsage(reportedTokens > 0 ? reportedTokens : estimatedTokens);
+    const reportedTokens =
+      chatResult.response.usage.inputTokens + chatResult.response.usage.outputTokens;
+    options.budgetGuard?.recordUsage(reportedTokens > 0 ? reportedTokens : estimatedTokens);
+    parsedSummary = chatResult.data;
+    provider = chatResult.response.provider;
+    model = chatResult.response.model;
+  } catch (err) {
+    if (!(err instanceof InvalidLlmOutputError)) {
+      throw err;
+    }
+    const fallbackName = ensureUniqueModuleName(input.directoryHint || 'Core Module', usedNames);
+    const fallback: ModuleSummary = {
+      name: fallbackName,
+      summary: `Module covering ${input.directoryHint || 'core'} (${input.memberFiles.length} files).`,
+      responsibilities: [`Implements ${input.directoryHint || 'core'} functionality`],
+      mentions: input.memberFiles.map((f) => f.path),
+    };
+    return {
+      summary: fallback,
+      cacheHit: false,
+      degraded: true,
+      inputHash,
+      promptVersion: prompt.promptVersion,
+    };
+  }
 
-  const uniqueName = ensureUniqueModuleName(chatResult.data.name, usedNames);
+  const uniqueName = ensureUniqueModuleName(parsedSummary.name, usedNames);
   const finalSummary: ModuleSummary = {
-    ...chatResult.data,
+    ...parsedSummary,
     name: uniqueName,
   };
 
@@ -191,8 +217,8 @@ export async function summarizeModule(
       promptVersion: prompt.promptVersion,
       inputHash,
       modelClass: 'reasoning',
-      provider: chatResult.response.provider,
-      model: chatResult.response.model,
+      provider,
+      model,
       content: finalSummary,
     })
     .onConflictDoUpdate({
@@ -200,8 +226,8 @@ export async function summarizeModule(
       set: {
         inputHash,
         modelClass: 'reasoning',
-        provider: chatResult.response.provider,
-        model: chatResult.response.model,
+        provider,
+        model,
         content: finalSummary,
         createdAt: new Date(),
       },

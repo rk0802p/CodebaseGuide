@@ -9,7 +9,7 @@
 - Ollama: not installed (optional until Phase 3)
 
 ## Current position
-Phase: 9 — Step: 9.7 (human-assisted) / Gate 9 — Status: awaiting human-assisted real-repo run & gate approval
+Phase: 10 — Step: 10.8 — Status: in progress
 
 ## Completed steps
 | Step | Title | Date | Commit | Tests added | Notes |
@@ -103,7 +103,15 @@ Phase: 9 — Step: 9.7 (human-assisted) / Gate 9 — Status: awaiting human-assi
 | 9.3 | Stage wiring | 2026-12-03 | `383073d` | 2 (`packages/core/src/jobs/stage-wiring.test.ts`) | Idempotent `runCloningStage`..`runSummarizingStage` + `createPipelineStageHandlers`, `existingRepoId` support, crash-resume verified |
 | 9.4 | Progress events and SSE | 2026-12-03 | `7654e40` | 4 (`progress-events.test.ts`, `events/route.test.ts`) | Postgres `LISTEN`/`NOTIFY` + DB fallback (`subscribeJobProgressEvents`) and `GET /api/jobs/:id/events` SSE endpoint |
 | 9.5 | Failure, retry, partial results, cancellation | 2026-12-03 | `5c2c4c5` | 5 (`failure-cancel.test.ts`, `cancel/route.test.ts`) | Typed per-stage failure codes (`StageExecutionError`), `pg-boss` bounded retries, `partial` flags, `cancelJob` + `POST /api/jobs/:id/cancel` |
-| 9.6 | Pipeline E2E (offline) | 2026-12-03 | pending | 1 (`packages/core/src/jobs/pipeline-e2e.test.ts`) | Full `pg-boss` pipeline E2E on `ts-express` with Fake LLM/Embedder; repeatable 3× in a row; 0 LLM calls on rerun; `.clones/` cleaned |
+| 9.6 | Pipeline E2E (offline) | 2026-12-03 | `a621288` | 1 (`packages/core/src/jobs/pipeline-e2e.test.ts`) | Full `pg-boss` pipeline E2E on `ts-express` with Fake LLM/Embedder; repeatable 3× in a row; 0 LLM calls on rerun; `.clones/` cleaned |
+| 9.7 | Pipeline run on a real repo | 2026-12-03 | pending | n/a | Ran `https://github.com/rk0802p/RealCollab` (114 files, 283 symbols, 509 edges, 36 modules, 430 chunks) with live `groq`+`gemini` (`32` calls, `9,173` in / `2,549` out tokens, `0` failures); fixed `InvalidLlmOutputError` module fallback & updated `DEFAULT_PROVIDER_ENTRIES` |
+| 10.1 | Citation format and parser | 2026-12-03 | pending | 3 (`packages/core/src/citations/citation.test.ts`) | `parseCitation`, `formatCitation`, `normalizeCitation` supporting `path:start-end@sha` + LLM variants across ≥20 cases |
+| 10.2 | Citation verifier (pure code) | 2026-12-03 | pending | 3 (`packages/core/src/citations/verifier.test.ts`) | Pure `verifyCitation` / `verifyCitations` checking pinned SHA, file existence, bounds, range size, and overlapping symbol |
+| 10.3 | Claim-structured answer schema | 2026-12-03 | pending | 2 (`packages/core/src/chat/schemas.test.ts`) | `ChatAnswerSchema`, `RawLlmChatAnswerSchema`, `renderChatAnswer` rejecting uncited code claims |
+| 10.4 | Chat prompt | 2026-12-03 | pending | 2 (`packages/core/src/chat/prompts.test.ts`) | Versioned `chat-grounded.md` (`v1`) + `renderChatPrompt` with delimiter containment snapshot |
+| 10.5 | Chat orchestrator | 2026-12-03 | pending | 3 (`packages/core/src/chat/orchestrator.test.ts`) | `answerRepoQuestion` + `rewriteFollowUpQuery` (hybrid retrieval -> graph expansion -> `chatJson` -> verifier; 0-hit short-circuit) |
+| 10.6 | Unverified-claim policy | 2026-12-03 | pending | 2 (`packages/core/src/chat/orchestrator.test.ts`) | `applyUnverifiedClaimPolicy` & `renderVerifiedChatAnswer` (partial drop notice + verified fallback) |
+| 10.7 | Streaming chat API | 2026-12-03 | pending | 3 (`apps/web/src/app/api/repos/[id]/chat/route.test.ts`) | `POST /api/repos/:id/chat` SSE (`retrieval`, `claims`, `done`, `error`), length validation, `429` + `Retry-After`, `404` |
 
 ## Gate reports
 ### Gate 0 — Preflight (2026-11-30)
