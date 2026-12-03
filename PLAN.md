@@ -580,7 +580,7 @@ Every step has the same fields:
   - Verify/Test: Injected failure in each stage yields the right state/error code; cancel stops promptly and cleans `.clones/`.
   - Done when: Tests green.
 
-- [ ] **9.6 Pipeline E2E (offline)**
+- [x] **9.6 Pipeline E2E (offline)**
   - Do: Full pipeline on `ts-express` fixture with Fake LLM/Embedder.
   - Verify/Test: Job reaches `done`; row counts match goldens; second run makes **0** LLM calls; temp dirs cleaned.
   - Done when: E2E green and repeatable 3× in a row.

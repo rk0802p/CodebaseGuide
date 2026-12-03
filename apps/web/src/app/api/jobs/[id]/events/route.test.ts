@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { handleGetJobEvents } from './route.js';
+import { handleGetJobEvents } from '../../../../../lib/jobs-handlers.js';
 
 const mockClose = vi.fn(async () => undefined);
 const mockDbClose = vi.fn(async () => undefined);
