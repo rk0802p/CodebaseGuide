@@ -28,6 +28,8 @@ export interface IngestRepositoryOptions {
   contentStoreDir?: string;
   /** Test-only flag allowing a local bare repo path instead of `https://github.com/...`. */
   allowLocalPathForTests?: boolean;
+  /** Optional existing repo row UUID to update instead of inserting a new repo row. */
+  existingRepoId?: string;
 }
 
 /**
@@ -89,12 +91,19 @@ export async function ingestRepository(options: IngestRepositoryOptions): Promis
     ref = parsed.ref;
   }
 
-  const repoRow = await createRepo(options.db, {
-    url: canonicalUrl,
-    owner,
-    name: repo,
-    status: 'cloning',
-  });
+  let repoId: string;
+  if (options.existingRepoId) {
+    await updateRepoStatus(options.db, options.existingRepoId, 'cloning');
+    repoId = options.existingRepoId;
+  } else {
+    const repoRow = await createRepo(options.db, {
+      url: canonicalUrl,
+      owner,
+      name: repo,
+      status: 'cloning',
+    });
+    repoId = repoRow.id;
+  }
 
   const maxRepoSizeBytes = (options.limits?.maxRepoSizeMb ?? 200) * 1024 * 1024;
   const timeoutMs = options.limits?.cloneTimeoutMs ?? 60_000;
@@ -112,7 +121,7 @@ export async function ingestRepository(options: IngestRepositoryOptions): Promis
 
     try {
       const refInfo = await resolveCloneRefInfo(cloned.cloneDir, ref);
-      await updateRepoPin(options.db, repoRow.id, {
+      await updateRepoPin(options.db, repoId, {
         indexedSha: refInfo.indexedSha,
         defaultBranch: refInfo.defaultBranch,
       });
@@ -127,12 +136,12 @@ export async function ingestRepository(options: IngestRepositoryOptions): Promis
       const workspaces = detectWorkspaces(walkReport.files);
       const persistSummary = await persistIngestedFiles(
         options.db,
-        repoRow.id,
+        repoId,
         walkReport.files,
         options.contentStoreDir,
       );
 
-      await updateRepoStatus(options.db, repoRow.id, 'ingested');
+      await updateRepoStatus(options.db, repoId, 'ingested');
 
       const languages = createEmptyLanguageCounts();
       for (const file of walkReport.files) {
@@ -141,7 +150,7 @@ export async function ingestRepository(options: IngestRepositoryOptions): Promis
       }
 
       return {
-        repoId: repoRow.id,
+        repoId,
         owner,
         repo,
         canonicalUrl,
@@ -160,7 +169,7 @@ export async function ingestRepository(options: IngestRepositoryOptions): Promis
     }
   } catch (err) {
     const code = err instanceof AppError ? err.code : 'INGEST_FAILED';
-    await updateRepoStatus(options.db, repoRow.id, 'failed', code).catch(() => undefined);
+    await updateRepoStatus(options.db, repoId, 'failed', code).catch(() => undefined);
     throw err;
   }
 }

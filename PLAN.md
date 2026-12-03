@@ -565,7 +565,7 @@ Every step has the same fields:
   - Verify/Test: Enqueue → worker runs stub stages → job done (integration test with `codetour_test`); shutdown mid-job leaves no stuck job and jobs survive restart.
   - Done when: Tests green.
 
-- [ ] **9.3 Stage wiring**
+- [x] **9.3 Stage wiring**
   - Do: Wire Phases 4–8 as idempotent stages with explicit inputs/outputs; each stage can be re-run alone.
   - Verify/Test: Re-running any single stage leaves data identical; killing the worker between stages and restarting resumes from the failed stage.
   - Done when: Tests green.

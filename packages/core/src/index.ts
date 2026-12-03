@@ -210,6 +210,17 @@ export {
   type StubStageHandlersOptions,
   type WorkerConsumerHandle,
 } from './jobs/worker-runner.js';
+export {
+  createPipelineStageHandlers,
+  type GraphingStageSummary,
+  type IndexingStageSummary,
+  type PipelineRuntimeDeps,
+  runCloningStage,
+  runGraphingStage,
+  runIndexingStage,
+  runParsingStage,
+  runSummarizingStage,
+} from './jobs/pipeline-stages.js';
 export { type AppConfig, type AppLimits, loadConfig } from './config.js';
 export {
   type AppDatabase,

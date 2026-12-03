@@ -9,7 +9,7 @@
 - Ollama: not installed (optional until Phase 3)
 
 ## Current position
-Phase: 9 — Step: 9.3 — Status: in progress
+Phase: 9 — Step: 9.4 — Status: in progress
 
 ## Completed steps
 | Step | Title | Date | Commit | Tests added | Notes |
@@ -99,7 +99,8 @@ Phase: 9 — Step: 9.3 — Status: in progress
 | 8.7 | Budget guard | 2026-12-03 | `2c1ce7d` | 1 (`packages/core/src/summarization/budget.test.ts`) | `JobBudgetGuard` enforcing per-job call/token caps with centrality-first prioritization and graceful `partial` template degradation |
 | 8.8 | Mention checker and quality audit | 2026-12-03 | `7863dd5` | 2 (`packages/core/src/summarization/mention-checker.test.ts`) | `buildRepoMentionIndex`, `checkSummaryMentions`, `auditSummaryMentions`; audited `shop-api` (15/15 = 100% pass rate, 48/48 mentions valid) |
 | 9.1 | Job model and state machine | 2026-12-03 | `03695e0` | 7 (`packages/core/src/jobs/job-model.test.ts`) | `JOB_STATES`, `PIPELINE_STAGES`, `isLegalJobTransition`, `assertLegalJobTransition`, `createJob`, `transitionJob`, `updateJobProgress` |
-| 9.2 | Queue and worker process | 2026-12-03 | pending | 2 (`packages/core/src/jobs/queue-worker.test.ts`) | `pg-boss` queue (`createJobQueue`), `startWorkerConsumer`, `runJobPipeline`, `WORKER_CONCURRENCY`, graceful shutdown in `apps/worker` |
+| 9.2 | Queue and worker process | 2026-12-03 | `896440d` | 2 (`packages/core/src/jobs/queue-worker.test.ts`) | `pg-boss` queue (`createJobQueue`), `startWorkerConsumer`, `runJobPipeline`, `WORKER_CONCURRENCY`, graceful shutdown in `apps/worker` |
+| 9.3 | Stage wiring | 2026-12-03 | pending | 2 (`packages/core/src/jobs/stage-wiring.test.ts`) | Idempotent `runCloningStage`..`runSummarizingStage` + `createPipelineStageHandlers`, `existingRepoId` support, crash-resume verified |
 
 ## Gate reports
 ### Gate 0 — Preflight (2026-11-30)
