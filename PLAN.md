@@ -570,7 +570,7 @@ Every step has the same fields:
   - Verify/Test: Re-running any single stage leaves data identical; killing the worker between stages and restarting resumes from the failed stage.
   - Done when: Tests green.
 
-- [ ] **9.4 Progress events and SSE**
+- [x] **9.4 Progress events and SSE**
   - Do: Emit `{stage, pct, message}` events via Postgres `LISTEN`/`NOTIFY` (with DB state fallback); `GET /api/jobs/:id/events` streams SSE; late subscribers get the current state first.
   - Verify/Test: Client receives ordered events; reconnect receives current state; unknown job → 404; no data from other jobs.
   - Done when: Tests green.

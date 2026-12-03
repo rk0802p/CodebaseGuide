@@ -221,6 +221,17 @@ export {
   runParsingStage,
   runSummarizingStage,
 } from './jobs/pipeline-stages.js';
+export {
+  emitJobProgressNotification,
+  formatSseProgressFrame,
+  JOB_PROGRESS_CHANNEL,
+  type JobProgressEvent,
+  JobProgressEventSchema,
+  type JobProgressSubscription,
+  jobRecordToProgressEvent,
+  type SubscribeJobProgressOptions,
+  subscribeJobProgressEvents,
+} from './jobs/progress-events.js';
 export { type AppConfig, type AppLimits, loadConfig } from './config.js';
 export {
   type AppDatabase,

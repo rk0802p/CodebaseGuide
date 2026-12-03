@@ -1,7 +1,13 @@
+import type pg from 'pg';
 import type { AppDatabase } from '../db/client.js';
 import { AppError } from '../errors.js';
 import type { Logger } from '../logger.js';
 import { JobNotFoundError, type JobRecord, getJobById, transitionJob } from './job-store.js';
+import {
+  type JobProgressEvent,
+  emitJobProgressNotification,
+  jobRecordToProgressEvent,
+} from './progress-events.js';
 import {
   type IndexRepoJobPayload,
   IndexRepoJobPayloadSchema,
@@ -74,6 +80,18 @@ export function createStubStageHandlers(options?: StubStageHandlersOptions): Sta
 export interface RunJobPipelineOptions {
   signal?: AbortSignal;
   logger?: Logger;
+  notifyPool?: pg.Pool;
+  onProgress?: (event: JobProgressEvent) => void | Promise<void>;
+}
+
+async function notifyJobProgress(job: JobRecord, options?: RunJobPipelineOptions): Promise<void> {
+  const event = jobRecordToProgressEvent(job);
+  if (options?.notifyPool) {
+    await emitJobProgressNotification(options.notifyPool, event).catch(() => undefined);
+  }
+  if (options?.onProgress) {
+    await options.onProgress(event);
+  }
 }
 
 /**
@@ -108,6 +126,7 @@ export async function runJobPipeline(
     job = await transitionJob(db, jobId, 'cloning', {
       message: 'Starting cloning stage',
     });
+    await notifyJobProgress(job, options);
   }
 
   const startIndex = ACTIVE_EXECUTION_STAGES.indexOf(job.status as ActiveExecutionStage);
@@ -125,6 +144,7 @@ export async function runJobPipeline(
       job = await transitionJob(db, jobId, stage, {
         message: `Running ${stage} stage`,
       });
+      await notifyJobProgress(job, options);
     }
 
     try {
@@ -133,18 +153,21 @@ export async function runJobPipeline(
       const errorCode = err instanceof AppError ? err.code : 'INTERNAL_ERROR';
       const errorMessage = err instanceof Error ? err.message : String(err);
       options?.logger?.error({ jobId, stage, errorCode, errorMessage }, 'Pipeline stage failed');
-      await transitionJob(db, jobId, 'failed', {
+      const failedJob = await transitionJob(db, jobId, 'failed', {
         errorCode,
         errorMessage,
         message: `Failed during ${stage}`,
       });
+      await notifyJobProgress(failedJob, options);
       throw err;
     }
   }
 
-  return transitionJob(db, jobId, 'done', {
+  const doneJob = await transitionJob(db, jobId, 'done', {
     message: 'Indexing complete',
   });
+  await notifyJobProgress(doneJob, options);
+  return doneJob;
 }
 
 export interface StartWorkerConsumerOptions {
