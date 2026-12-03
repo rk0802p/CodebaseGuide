@@ -575,7 +575,7 @@ Every step has the same fields:
   - Verify/Test: Client receives ordered events; reconnect receives current state; unknown job → 404; no data from other jobs.
   - Done when: Tests green.
 
-- [ ] **9.5 Failure, retry, partial results, cancellation**
+- [x] **9.5 Failure, retry, partial results, cancellation**
   - Do: Typed failure per stage; bounded stage retries via `pg-boss` (`retryLimit`/`retryDelay`); partial results preserved with flags; `POST /api/jobs/:id/cancel` (cancels `pg-boss` job + updates job state).
   - Verify/Test: Injected failure in each stage yields the right state/error code; cancel stops promptly and cleans `.clones/`.
   - Done when: Tests green.

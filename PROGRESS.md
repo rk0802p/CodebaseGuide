@@ -9,7 +9,7 @@
 - Ollama: not installed (optional until Phase 3)
 
 ## Current position
-Phase: 9 — Step: 9.5 — Status: in progress
+Phase: 9 — Step: 9.6 — Status: in progress
 
 ## Completed steps
 | Step | Title | Date | Commit | Tests added | Notes |
@@ -101,7 +101,8 @@ Phase: 9 — Step: 9.5 — Status: in progress
 | 9.1 | Job model and state machine | 2026-12-03 | `03695e0` | 7 (`packages/core/src/jobs/job-model.test.ts`) | `JOB_STATES`, `PIPELINE_STAGES`, `isLegalJobTransition`, `assertLegalJobTransition`, `createJob`, `transitionJob`, `updateJobProgress` |
 | 9.2 | Queue and worker process | 2026-12-03 | `896440d` | 2 (`packages/core/src/jobs/queue-worker.test.ts`) | `pg-boss` queue (`createJobQueue`), `startWorkerConsumer`, `runJobPipeline`, `WORKER_CONCURRENCY`, graceful shutdown in `apps/worker` |
 | 9.3 | Stage wiring | 2026-12-03 | `383073d` | 2 (`packages/core/src/jobs/stage-wiring.test.ts`) | Idempotent `runCloningStage`..`runSummarizingStage` + `createPipelineStageHandlers`, `existingRepoId` support, crash-resume verified |
-| 9.4 | Progress events and SSE | 2026-12-03 | pending | 4 (`progress-events.test.ts`, `events/route.test.ts`) | Postgres `LISTEN`/`NOTIFY` + DB fallback (`subscribeJobProgressEvents`) and `GET /api/jobs/:id/events` SSE endpoint |
+| 9.4 | Progress events and SSE | 2026-12-03 | `7654e40` | 4 (`progress-events.test.ts`, `events/route.test.ts`) | Postgres `LISTEN`/`NOTIFY` + DB fallback (`subscribeJobProgressEvents`) and `GET /api/jobs/:id/events` SSE endpoint |
+| 9.5 | Failure, retry, partial results, cancellation | 2026-12-03 | pending | 5 (`failure-cancel.test.ts`, `cancel/route.test.ts`) | Typed per-stage failure codes (`StageExecutionError`), `pg-boss` bounded retries, `partial` flags, `cancelJob` + `POST /api/jobs/:id/cancel` |
 
 ## Gate reports
 ### Gate 0 — Preflight (2026-11-30)

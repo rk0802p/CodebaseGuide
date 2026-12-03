@@ -29,9 +29,15 @@ export interface JobQueueStopOptions {
 export interface JobQueueClient {
   readonly boss: PgBoss;
   readonly queueName: string;
+  readonly retryLimit: number;
+  readonly retryDelay: number;
   start: () => Promise<void>;
   stop: (options?: JobQueueStopOptions) => Promise<void>;
-  enqueueIndexRepo: (payload: IndexRepoJobPayload) => Promise<string>;
+  enqueueIndexRepo: (
+    payload: IndexRepoJobPayload,
+    sendOptions?: { retryLimit?: number; retryDelay?: number },
+  ) => Promise<string>;
+  cancelJobInQueue: (jobId: string) => Promise<void>;
 }
 
 /**
@@ -42,6 +48,8 @@ export interface JobQueueClient {
  */
 export function createJobQueue(options: JobQueueOptions): JobQueueClient {
   const queueName = options.queueName ?? INDEX_REPO_QUEUE;
+  const retryLimit = options.retryLimit ?? 0;
+  const retryDelay = options.retryDelay ?? 5;
   const boss = new PgBoss({
     connectionString: options.connectionString,
     schema: options.schema ?? 'pgboss',
@@ -51,11 +59,13 @@ export function createJobQueue(options: JobQueueOptions): JobQueueClient {
   return {
     boss,
     queueName,
+    retryLimit,
+    retryDelay,
     start: async () => {
       await boss.start();
       await boss.createQueue(queueName, {
-        retryLimit: options.retryLimit ?? 0,
-        retryDelay: options.retryDelay ?? 5,
+        retryLimit,
+        retryDelay,
       });
     },
     stop: async (stopOptions) => {
@@ -64,13 +74,20 @@ export function createJobQueue(options: JobQueueOptions): JobQueueClient {
         timeout: stopOptions?.timeout ?? 10_000,
       });
     },
-    enqueueIndexRepo: async (payload) => {
+    enqueueIndexRepo: async (payload, sendOptions) => {
       const parsed = IndexRepoJobPayloadSchema.parse(payload);
-      const bossJobId = await boss.send(queueName, parsed);
+      const bossJobId = await boss.send(queueName, parsed, {
+        id: parsed.jobId,
+        retryLimit: sendOptions?.retryLimit ?? retryLimit,
+        retryDelay: sendOptions?.retryDelay ?? retryDelay,
+      });
       if (!bossJobId) {
         throw new AppError('QUEUE_ENQUEUE_FAILED', `Failed to enqueue job ${parsed.jobId}`);
       }
       return bossJobId;
+    },
+    cancelJobInQueue: async (jobId) => {
+      await boss.cancel(queueName, jobId).catch(() => undefined);
     },
   };
 }
