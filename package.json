@@ -19,6 +19,7 @@
     "ingest": "node --env-file-if-exists=.env ./node_modules/tsx/dist/cli.mjs scripts/ingest.ts",
     "llm:check": "node --env-file-if-exists=.env ./node_modules/tsx/dist/cli.mjs scripts/llm-check.ts",
     "eval:retrieval": "node --env-file-if-exists=.env ./node_modules/tsx/dist/cli.mjs eval/run-retrieval.ts",
+    "eval:chat": "node --env-file-if-exists=.env ./node_modules/tsx/dist/cli.mjs eval/run-chat.ts",
     "test:pg-boss": "node --env-file=.env ./node_modules/vitest/vitest.mjs run tests/pg-boss.test.ts"
   },
   "dependencies": {

@@ -325,6 +325,18 @@ export {
   rewriteFollowUpQuery,
 } from './chat/orchestrator.js';
 export {
+  type ChatEvalAsker,
+  type ChatEvalDataset,
+  ChatEvalDatasetSchema,
+  type ChatEvalMetrics,
+  type ChatEvalQuestion,
+  ChatEvalQuestionSchema,
+  type ChatEvalQuestionResult,
+  type ChatEvalReport,
+  evaluateChat,
+  formatChatEvalTable,
+} from './chat/eval-harness.js';
+export {
   type Citation,
   CitationSchema,
   type Claim,

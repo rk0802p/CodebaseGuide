@@ -1,0 +1,130 @@
+{
+  "repo": "shop-api",
+  "questions": [
+    {
+      "id": "c01",
+      "question": "How does loginUser authenticate a user and issue a session token?",
+      "expectedFiles": ["src/auth/login.ts"]
+    },
+    {
+      "id": "c02",
+      "question": "Where are user passwords hashed with scrypt?",
+      "expectedFiles": ["src/auth/password.ts"]
+    },
+    {
+      "id": "c03",
+      "question": "How does verifyPassword use timingSafeEqual to check passwords?",
+      "expectedFiles": ["src/auth/password.ts"]
+    },
+    {
+      "id": "c04",
+      "question": "How are session tokens created with HMAC SHA-256?",
+      "expectedFiles": ["src/auth/session.ts"]
+    },
+    {
+      "id": "c05",
+      "question": "How does verifySessionToken validate and check revoked tokens?",
+      "expectedFiles": ["src/auth/session.ts"]
+    },
+    {
+      "id": "c06",
+      "question": "How does logoutUser revoke a session token?",
+      "expectedFiles": ["src/auth/login.ts", "src/auth/session.ts"]
+    },
+    {
+      "id": "c07",
+      "question": "How is sales tax calculated by state code?",
+      "expectedFiles": ["src/billing/tax.ts"]
+    },
+    {
+      "id": "c08",
+      "question": "How does formatCurrencyCents format dollar amounts?",
+      "expectedFiles": ["src/billing/tax.ts"]
+    },
+    {
+      "id": "c09",
+      "question": "Where is an invoice created with subtotal and tax?",
+      "expectedFiles": ["src/billing/invoice.ts"]
+    },
+    {
+      "id": "c10",
+      "question": "How does markInvoicePaid update an invoice?",
+      "expectedFiles": ["src/billing/invoice.ts"]
+    },
+    {
+      "id": "c11",
+      "question": "How does submitCheckoutOrder enforce rate limits and create an invoice?",
+      "expectedFiles": ["src/orders/checkout.ts"]
+    },
+    {
+      "id": "c12",
+      "question": "How can an order be cancelled via cancelOrder?",
+      "expectedFiles": ["src/orders/checkout.ts"]
+    },
+    {
+      "id": "c13",
+      "question": "How does checkRateLimit track request counts per bucket?",
+      "expectedFiles": ["src/middleware/rate-limit.ts"]
+    },
+    {
+      "id": "c14",
+      "question": "What does resetRateLimitBucket do?",
+      "expectedFiles": ["src/middleware/rate-limit.ts"]
+    },
+    {
+      "id": "c15",
+      "question": "How does verifyStripeSignature validate webhook signatures?",
+      "expectedFiles": ["src/webhooks/stripe.ts"]
+    },
+    {
+      "id": "c16",
+      "question": "How does handleStripeWebhook mark an invoice paid on payment events?",
+      "expectedFiles": ["src/webhooks/stripe.ts"]
+    },
+    {
+      "id": "c17",
+      "question": "How does loadShopConfig read environment variables like port and sessionSecret?",
+      "expectedFiles": ["src/config.ts"]
+    },
+    {
+      "id": "c18",
+      "question": "What fields are defined in ShopConfig?",
+      "expectedFiles": ["src/config.ts"]
+    },
+    {
+      "id": "c19",
+      "question": "What does testCheckoutFlow verify in the integration test?",
+      "expectedFiles": ["tests/checkout.test.ts"]
+    },
+    {
+      "id": "c20",
+      "question": "What is the overall architecture of Shop API?",
+      "expectedFiles": ["README.md"]
+    },
+    {
+      "id": "c21",
+      "question": "Which state tax rates are configured for CA, NY, TX, and OR?",
+      "expectedFiles": ["src/billing/tax.ts"]
+    },
+    {
+      "id": "c22",
+      "question": "What happens when checkout exceeds the rate limit?",
+      "expectedFiles": ["src/orders/checkout.ts", "src/middleware/rate-limit.ts"]
+    },
+    {
+      "id": "c23",
+      "question": "How does session token expiration or revocation work?",
+      "expectedFiles": ["src/auth/session.ts"]
+    },
+    {
+      "id": "c24",
+      "question": "Which webhook event types are handled by Stripe webhook handler?",
+      "expectedFiles": ["src/webhooks/stripe.ts"]
+    },
+    {
+      "id": "c25",
+      "question": "Where is defaultTaxRate configured for billing?",
+      "expectedFiles": ["src/config.ts", "src/billing/tax.ts"]
+    }
+  ]
+}

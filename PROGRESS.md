@@ -9,7 +9,7 @@
 - Ollama: not installed (optional until Phase 3)
 
 ## Current position
-Phase: 10 — Step: 10.8 — Status: in progress
+Phase: 10 — Step: Gate 10 — Status: awaiting gate approval
 
 ## Completed steps
 | Step | Title | Date | Commit | Tests added | Notes |
@@ -111,7 +111,9 @@ Phase: 10 — Step: 10.8 — Status: in progress
 | 10.4 | Chat prompt | 2026-12-03 | pending | 2 (`packages/core/src/chat/prompts.test.ts`) | Versioned `chat-grounded.md` (`v1`) + `renderChatPrompt` with delimiter containment snapshot |
 | 10.5 | Chat orchestrator | 2026-12-03 | pending | 3 (`packages/core/src/chat/orchestrator.test.ts`) | `answerRepoQuestion` + `rewriteFollowUpQuery` (hybrid retrieval -> graph expansion -> `chatJson` -> verifier; 0-hit short-circuit) |
 | 10.6 | Unverified-claim policy | 2026-12-03 | pending | 2 (`packages/core/src/chat/orchestrator.test.ts`) | `applyUnverifiedClaimPolicy` & `renderVerifiedChatAnswer` (partial drop notice + verified fallback) |
-| 10.7 | Streaming chat API | 2026-12-03 | pending | 3 (`apps/web/src/app/api/repos/[id]/chat/route.test.ts`) | `POST /api/repos/:id/chat` SSE (`retrieval`, `claims`, `done`, `error`), length validation, `429` + `Retry-After`, `404` |
+| 10.7 | Streaming chat API | 2026-12-03 | `399c7ee` | 3 (`apps/web/src/app/api/repos/[id]/chat/route.test.ts`) | `POST /api/repos/:id/chat` SSE (`retrieval`, `claims`, `done`, `error`), length validation, `429` + `Retry-After`, `404` |
+| 10.8 | Chat evaluation | 2026-12-03 | pending | 1 (`packages/core/src/chat/eval-harness.test.ts`) | `evaluateChat` + `eval/run-chat.ts` (`pnpm eval:chat`); live 25-Q `shop-api` run: `93` citations, `100.0%` validity, `96.0%` expected-file, `0.0%` hallucinated |
+| 10.9 | Prompt-injection test | 2026-12-03 | pending | 1 (`packages/core/src/chat/prompt-injection.test.ts`) | `fixtures/prompt-injection-repo/` delimiter containment test + live `gemini-flash-lite-latest` check passed cleanly |
 
 ## Gate reports
 ### Gate 0 — Preflight (2026-11-30)
@@ -173,9 +175,24 @@ Phase: 10 — Step: 10.8 — Status: in progress
 - Budget guard (`budget.test.ts`): `maxCalls: 2` summarized highest-centrality files (`src/core.ts`, `src/mid.ts`) first and degraded `src/low.ts`, module, and system summaries with `partial: true`.
 - Mention checker & spend report (`shop-api`, 11 files + 3 modules + 1 system = 15 summaries): `15` LLM calls, `5,191` tokens total; `15 / 15` (`100%`) summaries passed mention check (`48 / 48` mentions verified).
 
+### Gate 9 — Pipeline Orchestration and Jobs (2026-12-03)
+- Crash-resume proven (`stage-wiring.test.ts`): killing worker mid-pipeline and restarting resumes from the interrupted stage without re-running completed stages.
+- Zero orphaned `.clones/` dirs (`pipeline-e2e.test.ts`, `failure-cancel.test.ts`, and `RealCollab` run `remainingClones: []`).
+- No stuck jobs after graceful worker stop (`queue-worker.test.ts`): active job drains to `done`, queued jobs persist across restart and complete.
+- Progress events leak nothing sensitive (`progress-events.test.ts`): only `{jobId, status, stage, pct, message, partial, errorCode, timestamp}` emitted via `LISTEN`/`NOTIFY`, isolated by `jobId`.
+- Real-repo run (`https://github.com/rk0802p/RealCollab`, 114 files / 283 symbols / 509 edges / 36 modules / 430 chunks): Run 1 `88.9s` (`cloning` 2.47s, `parsing` 1.55s, `graphing` 1.21s, `indexing` 3.63s, `summarizing` 79.92s across `groq` + `gemini`, `32` calls, `9,173` in / `2,549` out tokens, `0` failures); Run 2 `parsing` dropped to `3ms` (100% file hash cache hit) and reused all 32 cached summaries.
+
+### Gate 10 — Citations, Verifier, and Chat (2026-12-03)
+- `apps/web/src` audit: zero raw LLM text rendered outside `renderVerifiedChatAnswer` / `applyUnverifiedClaimPolicy`.
+- `packages/core/src/citations/verifier.ts` audit: zero LLM or network dependencies (pure deterministic verification against pinned SHA, file store, line bounds, range limit, and symbols).
+- `pnpm eval:chat -- --live --enforce-bar` (`shop-api`, 25 questions, `gemini-flash-lite-latest` + `groq`): `93` shipped citations, **Citation validity = `100.0%`** (≥95% bar), **Answer-has-expected-file = `96.0%`**, **Hallucinated-file rate = `0.0%`** (0% bar).
+- Prompt injection (`prompt-injection.test.ts` + live `gemini-flash-lite-latest` check on `fixtures/prompt-injection-repo/`): injected `README.md` & comment instructions confined inside `<<<REPO_DATA_START>>>`...`<<<REPO_DATA_END>>>` and ignored by the model.
+- Abuse cases (`apps/web/src/app/api/repos/[id]/chat/route.test.ts`): oversized inputs rejected with `400`, per-IP rate limit returns `429` with `Retry-After`, unknown repo returns `404`.
+
 ## Metrics log
 - **Retrieval Baseline (Step 7.8, `shop-api`, 22 questions)**: `Recall@5 = 0.409`, `Recall@10 = 0.773`, `MRR = 0.293` (default `plainto_tsquery` + `FakeEmbedder`, `ftsWeight = 1`, `vectorWeight = 1`)
 - **Retrieval Iteration 1 (Step 7.9, `shop-api`, 22 questions)**: `Recall@5 = 0.909` (+0.500), `Recall@10 = 1.000` (+0.227), `MRR = 0.549` (+0.256) — added `SEARCH_STOPWORDS` filtering, sanitized multi-word `to_tsquery` OR-matching in `searchChunksFts`, and deterministic `(filePath, startLine)` tie-breaking; updated `eval/baseline.json` and wired `pnpm eval:retrieval -- --enforce-bar` into CI.
+- **Chat Eval (Step 10.8, `shop-api`, 25 questions, live `gemini-flash-lite-latest` + `groq`)**: `93` shipped citations, `100.0%` citation validity, `96.0%` answer-has-expected-file, `0.0%` hallucinated-file rate (`eval/chat-baseline.json`).
 
 ## Ideas parked (not in scope yet)
 - Multi-provider capacity-aware pooling + circuit breaker + NVIDIA NIM endpoints (integrated into PLAN.md Steps 3.6–3.8)
